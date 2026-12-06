@@ -11,13 +11,13 @@
 
    /* <main> background colors */
   --bg-l: var(--color-gray-50);
-  --bg-d: var(--color-sky-950); 
+  --bg-d: rgb(157,14,73); 
   
-  --primary-l: var(--color-amber-500); /* Header + footter + gradients */
-  --primary-d:  var(--color-sky-950); /* gradients textos */
+  --primary-l: rgb(235,0,99); /* Header + footter + gradients */
+  --primary-d:  rgb(255,255,255); /* gradients textos */
 
   --secondary-l:  var(--color-amber-400);
-  --secondary-d: #041926; /* Header + footter + cards */
+  --secondary-d: rgb(157,14,73); /* Header + footter + cards */
 
   --hover-l: var(--color-sky-800);
   --hover-d:  var(--color-amber-400);

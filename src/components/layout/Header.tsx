@@ -3,8 +3,8 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import Image from 'next/image'
-import logoLight from '@/assets/logo/logo-zervired-light.svg'
-import logoDark from '@/assets/logo/logo-zervired-dark.svg'
+import logoLight from '@/assets/logo/logo-tct-light.svg'
+import logoDark from '@/assets/logo/logo-tct-dark.svg'
 import ProvidersSearch from '@/components/providers/ProvidersSearch'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons'
@@ -21,23 +21,23 @@ export default function Header() {
     <>
         
         <header className="bg-(--primary-l) dark:bg-(--secondary-d) fixed z-40 md:z-40 w-full top-0">
-        <div className="mx-auto max-w-7xl px-6 py-2.5 flex items-center justify-between bg-(--primary-l) dark:bg-(--secondary-d) relative z-2">
+        <div className="mx-auto max-w-screen px-6 py-2.5 flex items-center justify-between bg-(--primary-l) dark:bg-(--secondary-d) relative z-2">
           
           {/* Logo */}
-          <div className="h-20 md:me-51.5">
+          <div className="h-12 md:me-51.5">
             <Link href="/">
             <Image
               src={logoLight}
-              alt="Logo Zervired"
-              height={80}
-              className="h-20 dark:hidden"
+              alt="Logo TopClassTrans"
+              height={48}
+              className="h-12 dark:hidden"
               priority
             />
             <Image
               src={logoDark}
               alt="Logo Zervired"
-              height={80}
-              className="h-20 hidden dark:block"
+              height={48}
+              className="h-12 hidden dark:block"
               priority
             />
             </Link>

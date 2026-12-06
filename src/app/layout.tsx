@@ -5,15 +5,15 @@ import './globals.css'
 import { ThemeProvider } from '@/context/ThemeContext'
 import { UIProvider } from '@/context/UIContext'
 import LayoutShell from "@/components/layout/LayoutShell"
-import {poppins} from '@/styles/fonts/fonts'
+import {montserrat, sixCaps} from '@/styles/fonts/fonts'
 import { config } from '@fortawesome/fontawesome-svg-core'
 
 import '@fortawesome/fontawesome-svg-core/styles.css'
 
 config.autoAddCss = false
 export const metadata: Metadata = {
-  title: 'Zervired',
-  description: 'Zervired es el marketplace donde encuentras servicios reales, de personas reales. Explora proveedores confiables en múltiples categorías',
+  title: 'TopClass Trans – Adult Entertainment Network',
+  description: 'Escort Trans y Travestis en Chile: anuncios de chicas trans con fotos, videos y los servicios de cada anunciante. Encuentra tu cita en TopClassClub.',
   icons: {
     icon: [
       {
@@ -36,7 +36,7 @@ export const viewport: Viewport = {
 export default function RootLayout(
   { children }: { children: React.ReactNode}) {
   return (
-    <html lang="es" className={`${poppins.variable}`}>
+    <html lang="es" className={`${montserrat.variable}`}>
 
       <body className="font-sans min-h-screen flex flex-col relative pt-25">
 
