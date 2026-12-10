@@ -10,14 +10,24 @@
   --color-sky-900: #072f4a;
 
    /* <main> background colors */
-  --bg-l: var(--color-gray-50);
-  --bg-d: rgb(157,14,73); 
+  --bg-l: rgb(157,14,73);
+  --bg-d: rgb(4,25,38); 
   
-  --primary-l: rgb(235,0,99); /* Header + footter + gradients */
-  --primary-d:  rgb(255,255,255); /* gradients textos */
+  --primary-l: rgb(157,14,73); /* Header + footter + gradients */
+  --primary-d:  rgb(235,0,99); /* gradients textos */
 
-  --secondary-l:  var(--color-amber-400);
+  /* Btns */
+  --btn-primary-light-bg: rgb(235,0,99); /* Header + footter + gradients */
+  --btn-primary-light-text:  rgb(255,255,255); /* gradients textos */
+
+  /* Text */
+  --text-primary-ligth-color: rgb(235,255,255);
+  --text-secondary-ligth-color: rgb(4,25,38);
+
+  --secondary-l:  rgb(255,255,255);
   --secondary-d: rgb(157,14,73); /* Header + footter + cards */
+
+  --secondary-d-alpha: rgba(157,14,73,0);
 
   --hover-l: var(--color-sky-800);
   --hover-d:  var(--color-amber-400);
@@ -48,7 +58,7 @@
 @layer components {
   
   main{
-    @apply bg-(--bg-l) dark:bg-(--bg-d);
+    @apply bg-(--bg-l) dark:bg-(--bg-d); 
   }
   #advanced-search .text-shadow-white{
     @apply text-shadow-none!
@@ -70,7 +80,7 @@
 
   .bg-s-blend{
     @apply bg-(--primary-l)/70 
-      dark:bg-(--highlight-d)/70;
+      dark:bg-(--primary-l)/70;
   }
 
 
@@ -131,7 +141,7 @@
 
   }
   .txt{
-    @apply text-(--primary-d) 
+    @apply text-(--text-secondary-ligth-color) 
     dark:text-white/80 
       leading-relaxed ;
   }
@@ -171,9 +181,9 @@
       focus:scale-[1.1];
   }
   .cta-bg{
-    @apply bg-(--primary-d) dark:bg-(--primary-l)
+    @apply bg-(--btn-primary-light-bg) dark:bg-(--primary-l)
       hover:bg-(--hover-l) hover:dark:bg-(--hover-d) 
-      text-white dark:text-(--primary-d) ;
+      text-(--btn-primary-light-text) dark:text-(--primary-d) ;
   }
 
   .cta-ol{
@@ -197,7 +207,7 @@
   /* Card */
   .theme-card{
     @apply rounded-lg
-      p-5 
+      p-0 
       bg-white dark:bg-(--secondary-d)
       font-light
       cursor-pointer
@@ -211,8 +221,8 @@
       rounded-lg 
       bg-white/90 
       px-4 py-2.5 md:py-2 
-      placeholder-(--primary-d)/50
-      text-(--primary-d)/90 text-sm
+      placeholder-(--text-secondary-ligth-color)/50
+      text-(--text-secondary-ligth-color)/90 text-sm
       font-light
       focus:outline-none; 
   }
@@ -267,11 +277,11 @@
     w-11 min-h-13 max-w-11
     text-xl
     rounded-l-lg
-    bg-(--primary-d)/20 dark:bg-white/10 backdrop-blur
+    bg-white/12.5 dark:bg-white/10 backdrop-blur
     hover:bg-(--primary-d)/25 dark:hover:bg-white/20 hover:backdrop-blur-3xl
-    text-(--primary-d)/70 
+    text-white/80
     dark:text-white/80 
-    hover:text-(--highlight-d) dark:hover:text-(--primary-l)
+    hover:text-(--bg-d) dark:hover:text-(--primary-l)
     cursor-pointer;
   }
 
@@ -327,6 +337,28 @@ body {
   /* overflow-x: clip; */
   font-weight: 200;
 }
+header::before{
+  content: '';
+  width: 100vw;
+  height:40vh;
+  position:absolute;
+  top: -40vh;
+  background-image: linear-gradient(0deg, var(--secondary-d) 0%, var(--secondary-d-alpha) 80%);
+}
+header::after{
+  content: '';
+  width: 100vw;
+  height:50px;
+  position:absolute;
+  top: 90px;
+  background-image: linear-gradient(180deg, var(--secondary-d) 0%, var(--secondary-d-alpha) 80%);
+}
+html.dark header::before{
+  background-image: linear-gradient(0deg, var(--bg-d) 0%, var(--secondary-d-alpha) 80%);
+}
+html.dark header::after{
+  background-image: linear-gradient(180deg, var(--bg-d) 0%, var(--secondary-d-alpha) 80%);
+}
 .btn-close-half-circle::before{
   content: "";
   position: absolute;
@@ -377,3 +409,260 @@ body {
   100% { transform: translate(0, 0) rotate(0deg); }
 }
 
+
+/* Bubbles*/
+.bubbles-wrapper {
+    pointer-events: none;
+	z-index: 1;
+	position: absolute;
+    top: 0;
+    width: 100vw;
+	height:90vh;
+	overflow: hidden;
+}
+
+/* Ketframes */
+@-webkit-keyframes animateBubble {
+    0% {
+        bottom: -200px;
+    }
+    100% {
+        top: -200px;
+    }
+}
+@-moz-keyframes animateBubble {
+    0% {
+        bottom: -200px;
+    }
+    100% {
+        top: -200px;
+    }
+}
+@keyframes animateBubble {
+    0% {
+        bottom: -200px;
+    }
+    100% {
+        top: -200px;
+    }
+}
+@-webkit-keyframes sideWays { 
+    0% { 
+        margin-left:0px;
+    }
+    100% { 
+        margin-left:50px;
+    }
+}
+@-moz-keyframes sideWays { 
+    0% { 
+        margin-left:0px;
+    }
+    100% { 
+        margin-left:50px;
+    }
+}
+@keyframes sideWays { 
+    0% { 
+        margin-left:0px;
+    }
+    100% { 
+        margin-left:50px;
+    }
+}
+
+/* Animations */
+.bubble[data-speed]{
+	--speed: attr(data-speed s, 4s);
+}
+.x1 {
+	-webkit-animation: animateBubble var(--speed) infinite, sideWays 2s ease-in-out infinite alternate;
+	-moz-animation: animateBubble var(--speed) infinite, sideWays 2s ease-in-out infinite alternate;
+	animation: animateBubble var(--speed) infinite, sideWays 2s ease-in-out infinite alternate;
+	
+	left: -5%;
+	top: 90%;
+	
+	-webkit-transform: scale(0.6);
+	-moz-transform: scale(0.6);
+	transform: scale(0.6);
+}
+
+.x2 {
+	-webkit-animation: animateBubble var(--speed) infinite, sideWays 4s ease-in-out infinite alternate;
+	-moz-animation: animateBubble var(--speed) infinite, sideWays 4s ease-in-out infinite alternate;
+	animation: animateBubble var(--speed) infinite, sideWays 4s ease-in-out infinite alternate;
+	
+	left: 5%;
+	top: 85%;
+	
+	-webkit-transform: scale(0.4);
+	-moz-transform: scale(0.4);
+	transform: scale(0.4);
+}
+
+.x3 {
+	-webkit-animation: animateBubble var(--speed) infinite, sideWays 2s ease-in-out infinite alternate;
+	-moz-animation: animateBubble var(--speed) infinite, sideWays 2s ease-in-out infinite alternate;
+	animation: animateBubble var(--speed) infinite, sideWays 2s ease-in-out infinite alternate;
+	
+	left: 10%;
+	top: 70%;
+	
+	-webkit-transform: scale(0.7);
+	-moz-transform: scale(0.7);
+	transform: scale(0.7);
+}
+
+.x4 {
+	-webkit-animation: animateBubble var(--speed) infinite, sideWays 3s ease-in-out infinite alternate;
+	-moz-animation: animateBubble var(--speed) infinite, sideWays 3s ease-in-out infinite alternate;
+	animation: animateBubble var(--speed) infinite, sideWays 3s ease-in-out infinite alternate;
+	
+	left: 20%;
+	top: 60%;
+	
+	-webkit-transform: scale(0.3);
+	-moz-transform: scale(0.3);
+	transform: scale(0.3);
+}
+
+.x5 {
+	-webkit-animation: animateBubble var(--speed) infinite, sideWays 4s ease-in-out infinite alternate;
+	-moz-animation: animateBubble var(--speed) infinite, sideWays 4s ease-in-out infinite alternate;
+	animation: animateBubble var(--speed) infinite, sideWays 4s ease-in-out infinite alternate;
+	
+	left: 30%;
+	top: 50%;
+	
+	-webkit-transform: scale(0.5);
+	-moz-transform: scale(0.5);
+	transform: scale(0.5);
+}
+
+.x6 {
+	-webkit-animation: animateBubble var(--speed) infinite, sideWays 2s ease-in-out infinite alternate;
+	-moz-animation: animateBubble var(--speed) infinite, sideWays 2s ease-in-out infinite alternate;
+	animation: animateBubble var(--speed) infinite, sideWays 2s ease-in-out infinite alternate;
+	
+	left: 50%;
+	top: 65%;
+	
+	-webkit-transform: scale(0.8);
+	-moz-transform: scale(0.8);
+	transform: scale(0.8);
+}
+
+.x7 {
+	-webkit-animation: animateBubble var(--speed) infinite, sideWays 2s ease-in-out infinite alternate;
+	-moz-animation: animateBubble var(--speed) infinite, sideWays 2s ease-in-out infinite alternate;
+	animation: animateBubble var(--speed) infinite, sideWays 2s ease-in-out infinite alternate;
+	
+	left: 65%;
+	top: 70%;
+	
+	-webkit-transform: scale(0.4);
+	-moz-transform: scale(0.4);
+	transform: scale(0.4);
+}
+
+.x8 {
+	-webkit-animation: animateBubble var(--speed) infinite, sideWays 3s ease-in-out infinite alternate;
+	-moz-animation: animateBubble var(--speed) infinite, sideWays 3s ease-in-out infinite alternate;
+	animation: animateBubble var(--speed) infinite, sideWays 3s ease-in-out infinite alternate;
+	
+	left: 80%;
+	top: 75%;
+	
+	-webkit-transform: scale(0.3);
+	-moz-transform: scale(0.3);
+	transform: scale(0.3);
+}
+
+.x9 {
+	-webkit-animation: animateBubble var(--speed) infinite, sideWays 4s ease-in-out infinite alternate;
+	-moz-animation: animateBubble var(--speed) infinite, sideWays 4s ease-in-out infinite alternate;
+	animation: animateBubble var(--speed) infinite, sideWays 4s ease-in-out infinite alternate;
+	
+	left: 90%;
+	top: 55%;
+	
+	-webkit-transform: scale(0.6);
+	-moz-transform: scale(0.6);
+	transform: scale(0.6);
+}
+
+.x10 {
+	-webkit-animation: animateBubble var(--speed) infinite, sideWays 2s ease-in-out infinite alternate;
+	-moz-animation: animateBubble var(--speed) infinite, sideWays 2s ease-in-out infinite alternate;
+	animation: animateBubble var(--speed) infinite, sideWays 2s ease-in-out infinite alternate;
+	
+	left: 80%;
+	top: 80%;
+	
+	-webkit-transform: scale(0.3);
+	-moz-transform: scale(0.3);
+	transform: scale(0.3);
+}
+
+/* Objects */
+.bubble {
+    -webkit-border-radius: 50%;
+	-moz-border-radius: 50%;
+	border-radius: 50%;
+	
+    -webkit-box-shadow: 0 20px 30px rgba(0, 0, 0, 0.15), inset 0px 10px 30px 5px rgba(255, 255, 255, 0.25);
+	-moz-box-shadow: 0 20px 30px rgba(0, 0, 0, 0.15), inset 0px 10px 30px 5px rgba(255, 255, 255, 0.25);
+	box-shadow: 0 20px 30px rgba(0, 0, 0, 0.15), inset 0px 10px 30px 5px rgba(255, 255, 255, 0.25);
+	
+    height: 200px;
+	position: absolute;
+	width: 200px;
+}
+
+.bubble:after {
+    background: -moz-radial-gradient(center, ellipse cover,  rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 70%); /* FF3.6+ */
+    background: -webkit-gradient(radial, center center, 0px, center center, 100%, color-stop(0%,rgba(255,255,255,0.15)), color-stop(70%,rgba(255,255,255,0))); /* Chrome,Safari4+ */
+    background: -webkit-radial-gradient(center, ellipse cover,  rgba(255,255,255,0.15) 0%,rgba(255,255,255,0) 70%); /* Chrome10+,Safari5.1+ */
+    background: -o-radial-gradient(center, ellipse cover,  rgba(255,255,255,0.15) 0%,rgba(255,255,255,0) 70%); /* Opera 12+ */
+    background: -ms-radial-gradient(center, ellipse cover,  rgba(255,255,255,0.15) 0%,rgba(255,255,255,0) 70%); /* IE10+ */
+    background: radial-gradient(ellipse at center,  rgba(255,255,255,0.15) 0%,rgba(255,255,255,0) 70%); /* W3C */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#80ffffff', endColorstr='#00ffffff',GradientType=1 ); /* IE6-9 fallback on horizontal gradient */
+
+	-webkit-border-radius: 50%;
+	-moz-border-radius: 50%;
+	border-radius: 50%;
+	
+    -webkit-box-shadow: inset 0 20px 30px rgba(255, 255, 255, 0.15);
+	-moz-box-shadow: inset 0 20px 30px rgba(255, 255, 255, 0.15);
+	box-shadow: inset 0 20px 30px rgba(255, 255, 255, 0.15);
+	
+	content: var(--speed);
+    height: 180px;
+	left: 10px;
+	position: absolute;
+	width: 180px;
+}
+
+.smoke-wrapper{
+  mix-blend-mode: difference;
+  -webkit-filter: blur(10px);
+  filter: blur(10px);
+  position: fixed;
+    mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1)); 
+
+ /*  display: block;
+    pointer-events: none;
+    position: relative;
+    bottom: 0;
+   
+     -webkit-filter: blur(10px);
+    filter: blur(10px);
+    mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1)); */
+}
+.bkg-video{
+  object-fit: cover;
+  opacity: .8;
+  height: 100%;
+  width: 100%;
+}

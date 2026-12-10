@@ -5,9 +5,9 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useEffect, useState } from 'react'
 
 const backgrounds = [
-  'https://images.unsplash.com/photo-1521737604893-d14cc237f11d',
-  'https://images.unsplash.com/photo-1522202176988-66273c2fd55f',
-  'https://images.unsplash.com/photo-1504384308090-c894fdcc538d',
+  'https://cdn.topclassclub.com/trans/public/topclasstrans/2026/12/10220325/topclasstrans-1.webp',
+  'https://cdn.topclassclub.com/trans/public/topclasstrans/2026/12/10220323/topclasstrans.webp',
+  'https://cdn.topclassclub.com/trans/public/topclasstrans/2026/12/10220602/topclasstrans-30.webp',
 ]
 
 export default function Hero() {
@@ -22,7 +22,7 @@ export default function Hero() {
   }, [])
 
   return (
-    <section id="hero" data-hero className="relative overflow-hidden bg-s-blend z-1">
+    <section id="hero" data-hero className="overflow-hidden sticky h-[40vh] top-0">
       {/* Background slideshow */}
       <AnimatePresence>
         <motion.div

@@ -5,7 +5,7 @@ import logoWhite from '@/assets/logo/logo-zervired-white.svg'
 import logoBlue from '@/assets/logo/logo-zervired-blue.svg'
 export default function Footer() {
   return (
-    <footer className="bg-(--primary-l) dark:bg-(--secondary-d) relative z-1" data-footer>
+    <footer className="relative z-1" data-footer>
       <div className="mx-auto max-w-7xl px-6 pt-10 pb-24 md:pb-2 text-sm flex flex-col justify-between items-center dark:opacity-75">
         <p className='text-base text-center'><span className="font-semibold">Zervired</span>, el marketplace de servicios reales, para personas reales.</p>
         <div className='rrss mt-4 mb-8 text-center'>

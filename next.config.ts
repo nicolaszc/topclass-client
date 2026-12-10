@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
         hostname: "randomuser.me", 
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "cdn.topclassclub.com", 
+        pathname: "/**",
+      },
     ],
   },
 };

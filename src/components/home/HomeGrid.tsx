@@ -8,24 +8,18 @@ export default function HomeGrid() {
   return (
     <>
     
-        <section className='relative mt-8 z-1'>
-          <Steps />
-        </section>
+       
         
         
-        <section className='relative mt-8 z-1'>
+        <section className='relative z-1'>
           <FeaturedProviders context="section" />
         </section>
-
-        <section className='relative mt-8 z-1'>         
-          <ProviderCategories  context="section" />
-        </section>
        
-        <section className="relative mt-8 z-1" data-grid-sentinel>
+        <section className="relative mt-0 z-1" data-grid-sentinel>
           <ProvidersGrid
             key="home"
             providers={providers}
-            title="Servicios disponibles"
+            title=""
           />
         </section>
        

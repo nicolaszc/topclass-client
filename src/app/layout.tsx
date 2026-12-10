@@ -38,7 +38,7 @@ export default function RootLayout(
   return (
     <html lang="es" className={`${montserrat.variable}`}>
 
-      <body className="font-sans min-h-screen flex flex-col relative pt-25">
+      <body className="font-sans min-h-screen flex flex-col relative">
 
         <ThemeProvider>
           <UIProvider>

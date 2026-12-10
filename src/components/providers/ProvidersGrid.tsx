@@ -19,8 +19,8 @@ export default function ProvidersGrid({
   title,
   }: Props) {   
 
-const INITIAL = 5
-const STEP = 6
+const INITIAL = 9
+const STEP = 10
 
 const computeNextVisible = (current: number) => {
   
@@ -57,7 +57,7 @@ const hasMore = remaining > 1
         <h2 className="inline-block mb-8  basis-full w-full md:w-auto text-2xl font-semibold bg-s-fade">
           {title} ({providers.length})
         </h2>
-      )} */}
+      )} 
       <SectionTitle className={''} title={
           <>
             {title}
@@ -66,9 +66,9 @@ const hasMore = remaining > 1
             </span>
           </>
         } 
-      />
+      /> */}
       
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 basis-full">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 basis-full">
 
         {/* PROVIDERS */}
         {shown.map(provider => (
