@@ -5,8 +5,8 @@ import ProviderCard from '@/components/providers/ProviderCard'
 import type { Provider } from '@/interfaces/provider'
 
 import Image from 'next/image'
-import logoWhite from '@/assets/logo/logo-zervired-white.svg'
-import logoBlue from '@/assets/logo/logo-zervired-blue.svg'
+import logoLight from '@/assets/logo/logo-tct-light.svg'
+import logoDark from '@/assets/logo/logo-tct-dark.svg'
 import SectionTitle  from '@/components/ui/SectionTitle'
 
 interface Props {
@@ -91,18 +91,18 @@ const hasMore = remaining > 1
             "
           >
             <Image
-              src={logoBlue}
-              alt="Logo Zervired"
-              height={60}
-              className="h-15 w-auto text-sky-950 mb-3 opacity-80 dark:hidden"
+              src={logoLight}
+              alt="Logo TopClass"
+              height={30}
+              className="h-9 w-auto text-sky-950 mb-3 opacity-80 dark:hidden"
               priority
             />  
 
             <Image
-              src={logoWhite}
-              alt="Logo Zervired"
-              height={60}
-              className="h-15 w-auto text-sky-950 mb-3 opacity-80 hidden dark:block"
+              src={logoLight}
+              alt="Logo TopClass"
+              height={30}
+              className="h-9 w-auto text-sky-950 mb-3 opacity-80 hidden dark:block"
               priority
             /> 
             Ver más servicios

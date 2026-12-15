@@ -20,8 +20,8 @@ export default function Header() {
   return (
     <>
         
-        <header className="bg-(--primary-l) dark:bg-(--bg-d) sticky z-40 md:z-40 w-full top-0">
-        <div className="mx-auto max-w-screen px-6 py-5 flex items-center justify-between bg-(--primary-l) dark:bg-(--bg-d) relative z-2">
+        <header className="bg-(--primary-l) dark:bg-(--bg-d) sticky z-40 md:z-40 w-full top-0 isolate">
+        <div className="mx-auto max-w-screen px-15 py-5 flex items-center justify-between bg-(--primary-l) dark:bg-(--bg-d) relative z-2">
           
           {/* Logo */}
           <div className="h-12.5 md:me-51.5">

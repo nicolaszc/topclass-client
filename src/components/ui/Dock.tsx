@@ -5,9 +5,10 @@ import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import ThemeSwitch from '@/components/ui/ThemeSwitch'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faEllipsisV, faAngleUp, faSearch } from '@fortawesome/free-solid-svg-icons'
+import { faEllipsisV, faAngleUp, faSearch, faSliders } from '@fortawesome/free-solid-svg-icons'
 import { faEnvelope } from '@fortawesome/free-regular-svg-icons'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
+
 import { useUIVisible, useUI } from '@/context/UIContext'
 import { dockMotionStyle } from "@/lib/uiMotion"
 import { dockRootMotionStyle } from "@/lib/uiMotion"
@@ -134,7 +135,7 @@ useEffect(() => {
     <div
       id="dock"
       className={cn(
-        'flex flex-col fixed bottom-[15%] end-0 z-30',
+        'flex flex-col fixed bottom-[15%] end-0 z-50',
         'transition-transform ease-out',
         dockY
       )}
@@ -194,7 +195,7 @@ useEffect(() => {
         onClick={() => actions.openSearchFromDock()}
         aria-label="Open Search"
       >
-        <FontAwesomeIcon icon={faSearch} />
+        <FontAwesomeIcon icon={faSliders} />
       </button>
     </div>
   )

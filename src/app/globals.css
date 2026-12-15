@@ -271,17 +271,17 @@
   }
 
   /* Dock */
+ 
   #dock button{
     @apply flex justify-center items-center
     ps-3.75 pe-3 py-4 
     w-11 min-h-13 max-w-11
     text-xl
     rounded-l-lg
-    bg-white/12.5 dark:bg-white/10 backdrop-blur
-    hover:bg-(--primary-d)/25 dark:hover:bg-white/20 hover:backdrop-blur-3xl
+    bg-white/12.5 backdrop-blur
     text-white/80
     dark:text-white/80 
-    hover:text-(--bg-d) dark:hover:text-(--primary-l)
+    hover:text-[#6ecdff] dark:hover:text-(--primary-l)
     cursor-pointer;
   }
 
@@ -642,6 +642,42 @@ html.dark header::after{
 	left: 10px;
 	position: absolute;
 	width: 180px;
+}
+
+@keyframes infiniteScroll {
+    from {transform: translateX(0) }
+    to {transform: translateX(calc(0px - 50%));}
+}
+.strip{
+    top: 0;
+    width: 100vw;
+    z-index: 10;
+    letter-spacing:0.675rem;
+    opacity: .75;
+    font-size: 2rem;
+    color: #6ecdff;
+}
+
+.strip .current_site{
+  color: #fff;
+}
+.horizontal-scrolling-items {
+    width: 300%;
+    animation-name: infiniteScroll;
+    animation-duration: 40s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    padding: 5px 0 50px;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .75) 100%);
+}
+.horizontal-scrolling-items.reverse{
+    animation-direction: reverse;
+}
+@media screen and (max-width: 768px) {
+    .horizontal-scrolling-items {
+        width: 1300%;
+    }
+    
 }
 
 .smoke-wrapper{

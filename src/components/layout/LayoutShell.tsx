@@ -16,7 +16,7 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
     <>
       <Hero />
       <Header />
-      <main className="flex-1 pb-16 relative">
+      <main className="flex-1 relative">
       <div className="backdrop-blur-sm relative z-1">
         {children}
         <Footer />
@@ -26,7 +26,7 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
 
       </main>
       <div className="smoke-wrapper h-full w-full z-0">
-          <video id="smoke" className="bkg-video" autoPlay loop >
+          <video id="smoke" className="bkg-video" autoPlay loop muted>
             <source src="https://trans.topclassclub.com/wp-content/themes/topclass/assets/video/smoke.mp4" type="video/mp4" />
           </video>
       </div>

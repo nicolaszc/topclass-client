@@ -5,7 +5,7 @@ import './globals.css'
 import { ThemeProvider } from '@/context/ThemeContext'
 import { UIProvider } from '@/context/UIContext'
 import LayoutShell from "@/components/layout/LayoutShell"
-import {montserrat, sixCaps} from '@/styles/fonts/fonts'
+import {montserrat} from '@/styles/fonts/fonts'
 import { config } from '@fortawesome/fontawesome-svg-core'
 
 import '@fortawesome/fontawesome-svg-core/styles.css'
@@ -36,7 +36,7 @@ export const viewport: Viewport = {
 export default function RootLayout(
   { children }: { children: React.ReactNode}) {
   return (
-    <html lang="es" className={`${montserrat.variable}`}>
+    <html lang="es" className={`${montserrat.className}`}>
 
       <body className="font-sans min-h-screen flex flex-col relative">
 
