@@ -11,6 +11,9 @@ import logoLs from '@/assets/logo/logo-ls.png'
 import logoNn from '@/assets/logo/logo-nn.png'
 import topBanner from '@/assets/img/top-banner.png'
 import topBannerMobile from '@/assets/img/top-banner-mobile.png'
+import { faArrowRight} from '@fortawesome/free-solid-svg-icons'
+import { cn } from '@/lib/utils'
+import { useUI } from "@/context/UIContext"
 export default function Footer() {
   return (
     <footer className="relative z-1" data-footer>
@@ -26,35 +29,61 @@ export default function Footer() {
         </div>
       </section>
 
-      <div className="w-full max-w-7xl mx-auto px-6 flex justify-between items-center mt-12 h-22.5 max-h-22.5 bg-linear-to-l from-[#87053f]/0 from-10% to-[#87053f]/0 to-90% via-[#d5025a] bg-blend-multiply">                                
+      <section id="tcc-banner" className="w-full max-w-7xl mx-auto px-6 flex justify-between items-center mt-12 h-22.5 max-h-22.5 bg-linear-[90deg,#9d0e4900_5%,#87053f_20%,#d5025a_47.5%,#dd357b_50%,#d5025a_57.5%,#87053f_80%,#9d0e4900_95%]">                                
           
-        <Link href="https://topclassclub.com/" className="notranslate flex justify-center items-center h-20 max-h-20 w-full" translate="no">
+        <Link href="https://topclassclub.com/" className="notranslate flex flex-col justify-center items-center h-20 max-h-20 w-full" translate="no">
           
           <Image src={topBanner} alt="..." className="hidden md:block m-auto absolute h-20 max-h-20 mix-blend-luminosity grayscale" height={80} />
           <Image src={topBannerMobile} alt="..." className="block md:hidden m-auto absolute h-20 max-h-20 mix-blend-luminosity grayscale" height={80} />
             
-          <small className="block">NightClub Online</small>
+          <small className="block text-[#61042b]/75 text-xs font-normal">NightClub Online, foros y más</small>
 
-          <h4 className="m-0 text-white relative">
+          <h4 className="m-0 text-center text-white relative flex flex-col text-2xl font-light tracking-[4px]">
 
-              TopClassClub
-              <div className="coming-soon absolute">
-                  <i className="fa-solid fa-certificate absolute"></i>
-                  <i className="fa-solid fa-certificate absolute"></i>
-                  <div className="coming-soon-badge relative">
-                      <i className="fa-solid fa-clock"></i> 
-                      <span>Nuevo!</span>
-                  </div>
+            TopClassClub.com
+            <div className="absolute -right-full">
+              <i className="fa-solid fa-certificate absolute"></i>
+              <i className="fa-solid fa-certificate absolute"></i>
+              <div className="coming-soon-badge relative">
+                <i className="fa-solid fa-clock"></i> 
+                <span className="text-xs text-white font-normal">Nuevo!</span>
               </div>
-              <small>www.topclassclub.com</small>
+            </div>
+            
+            <small className="hidden text-xs text-white/67.5 font-normal">topclassclub.com</small>
 
           </h4>
           
         </Link>
                    
-      </div>
+      </section>
 
-      <div className="mx-auto max-w-7xl px-6 pt-10 pb-24 md:pb-2 text-sm flex flex-col justify-between items-center dark:opacity-75">
+      <section id="newsletter" className='w-full max-w-7xl mx-auto px-6 mt-12'>
+        <div className="flex flex-col items-center">
+          <p className="mb-0 text-sm text-white">Mantente informado</p>
+          <h5 className="mb-3 text-xl text-white font-medium">Suscríbete a nuestro newsletter</h5>
+        </div>
+        <div className="flex w-[25%] justify-center mx-auto">
+          <div className='relative basis-2/3'>
+            <input             
+              type="text"              
+              name="search"              
+              placeholder="@email"
+              className={cn("input rounded-r-none search-input text-[16px] placeholder:text-sm pt-2 pb-2.25 md:text-sm md:py-2 h-10 md:h-auto"
+              )}    
+            />         
+          </div>
+          <button
+            className={cn("px-6 py-2 cta-bg rounded-r-full rounded-l-none basis-1/3 cursor-pointer text-xs"
+            )}
+            >
+            <FontAwesomeIcon icon={faArrowRight} />
+          </button>
+        </div>
+        
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 pt-10 pb-24 md:pb-2 text-sm flex flex-col justify-between items-center dark:opacity-75">
         
         <div className='rrss mt-4 mb-8 text-center text-white'>
           <p className='mb-1'>Siguenos en:</p>
@@ -72,7 +101,7 @@ export default function Footer() {
             src={logoLight}
             alt="Logo TopClass"
             height={40}
-            className="h-11 w-auto text-sky-950 mb-3 opacity-80 dark:hidden"
+            className="h-11 w-auto text-sky-950 mb-12 opacity-80 dark:hidden"
             priority
           />  
 
@@ -80,12 +109,20 @@ export default function Footer() {
           src={logoLight}
           alt="Logo TopClass"
           height={40}
-          className="h-11 w-auto text-sky-950 mb-3 opacity-80 hidden dark:block"
+          className="h-11 w-auto text-sky-950 mb-12 opacity-80 hidden dark:block"
           priority
         /> 
 
-        <small className='text-white'>© {new Date().getFullYear()} TopClassClub</small>
-      </div>
+        <div className="w-full block md:flex items-center justify-center mb-3 text-center text-sm font-normal">
+          <a href="#" className="md:px-4 d-block md:inline-block mt-3 md:mt-0 text-white">Términos y condiciones</a><span className="d-nonemd: d-inline-block text-white">|</span>
+          <a href="#" className="md:px-4 d-block md:inline-block mt-3 md:mt-0 text-white">Política de privacidad</a><span className="d-nonemd: d-inline-block text-white">|</span>
+          <a href="#" className="md:px-4 d-block md:inline-block mt-3 md:mt-0 text-white">Contáctanos</a>
+        </div>
+
+        <small className='text-white text-xs font-normal'>© {new Date().getFullYear()} TopClassClub - trans.topclassclub.com</small>
+      
+      </section>
+
       <Image
         src={siluetaDt}
         alt="Silueta TopClass"

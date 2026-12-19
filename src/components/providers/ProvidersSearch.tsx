@@ -16,7 +16,7 @@ import { cn } from '@/lib/utils'
 import { providers } from '@/data/providers'
 import type { Provider } from '@/interfaces/provider'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCircleArrowDown } from '@fortawesome/free-solid-svg-icons'
+import { faCircleArrowDown, faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
 import { useUI } from "@/context/UIContext"
 interface Props {
   variant?: 'header' | 'mobile' | 'floating'
@@ -375,7 +375,7 @@ const onPickProvider = useCallback((slug: string) => {
           name="search"
           onChange={(e) => setTerm(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && handleSearch()} 
-          placeholder="¿Qué servicio buscas?"
+          placeholder="¿Qué modelo buscas?"
           className={cn("input rounded-r-none search-input text-[16px] placeholder:text-sm pt-2 pb-2.25 md:text-sm md:py-2 h-10 md:h-auto"
           )} 
           onPointerDownCapture={(e) =>  e.stopPropagation()}
@@ -399,7 +399,7 @@ const onPickProvider = useCallback((slug: string) => {
         className={cn("px-6 py-2 cta-bg rounded-r-full rounded-l-none basis-1/3 cursor-pointer"
         )}
         >
-        Buscar
+        <FontAwesomeIcon icon={faMagnifyingGlass} />
       </button>
 
        

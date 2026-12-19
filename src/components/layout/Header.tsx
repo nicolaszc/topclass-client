@@ -7,7 +7,7 @@ import logoLight from '@/assets/logo/logo-tct-light.svg'
 import logoDark from '@/assets/logo/logo-tct-dark.svg'
 import ProvidersSearch from '@/components/providers/ProvidersSearch'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons'
+import { faBars, faXmark, faVenus, faTransgender } from '@fortawesome/free-solid-svg-icons'
 import { faXTwitter, faLinkedinIn, faInstagram } from '@fortawesome/free-brands-svg-icons'
 import { useUI } from "@/context/UIContext"
 import { cn } from '@/lib/utils'
@@ -20,7 +20,7 @@ export default function Header() {
   return (
     <>
         
-        <header className="bg-(--primary-l) dark:bg-(--bg-d) sticky z-40 md:z-40 w-full top-0 isolate">
+        <header data-header-sentinel className="bg-(--primary-l) dark:bg-(--bg-d) sticky z-40 md:z-40 w-full top-0 isolate">
         <div className="mx-auto max-w-screen px-15 py-5 flex items-center justify-between bg-(--primary-l) dark:bg-(--bg-d) relative z-2">
           
           {/* Logo */}
@@ -59,6 +59,11 @@ export default function Header() {
               Publicar servicio
             </a>          
           </nav>
+
+          <div className="flex me-3 me-md-0 ms-md-3 gender-toggler flex-row-reverse">                          
+              <a href="javascript: void(0)" className="btn btn-primary border-0  trans" aria-label="Acompañantes transgenero"><FontAwesomeIcon icon={faTransgender} /></a>
+              <a href="https://girls.topclassclub.com" className="bg-[#eb0063] flex justify-center items-center font-xs h-9 w-12 venus" aria-label="Acompañantes mujeres"><FontAwesomeIcon icon={faVenus} /></a>                 
+          </div>
 
           <button
             onClick={() => setOpen(!open)}
