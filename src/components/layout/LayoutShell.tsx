@@ -40,6 +40,15 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
         ]}
       />
 
+      <div className="fixed top-[60vh] left-0 z-1021 rotate-90 origin-bottom-left">
+        <button className="px-4 h-9 bg-white/12.5 hover:bg-white/25 text-white text-xs font-extralight rounded-t-md cursor-pointer">
+            Servicios
+        </button>
+        <button className="px-4 h-9 bg-white/12.5 hover:bg-white/25 text-white text-xs font-extralight rounded-t-md ms-2 cursor-pointer">
+            Contenido
+        </button>
+      </div>
+
       {state.isMobile ? <MobileSearch /> : <AdvancedSearch />}
 
     </>

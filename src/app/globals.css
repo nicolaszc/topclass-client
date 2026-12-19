@@ -206,7 +206,7 @@
   
   /* Card */
   .theme-card{
-    @apply rounded-lg
+    @apply rounded-md
       p-0 
       bg-white dark:bg-(--secondary-d)
       font-light
