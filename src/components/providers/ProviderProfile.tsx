@@ -9,6 +9,7 @@ import { getRankIcon } from '@/lib/rank'
 import Steps from '@/components/sections/Steps'
 import { getMediaByProvider } from '@/lib/getProviderMedia'
 import Gallery from '@/components/ui/Gallery'
+import ProviderMap from '@/components/ui/ProviderMap'
 import useIsMobile from '@/hooks/useIsMobile'
 import { getGalleryEngine, chunkSlides } from '@/lib/galleryEngine'
 import { cn } from '@/lib/utils'
@@ -22,6 +23,8 @@ export default function ProviderProfile({ provider }: Props) {
     name,
     title,
     location,
+    lat,
+    lng,
     services,
     priceFrom: price,
     image,
@@ -155,13 +158,13 @@ const slides = chunkSlides(
           <div className="md:col-span-1">
             {/* ===== Map ===== */}
             <div className="relative min-h-80 md:min-h-full">
-              <div className='blend cursor-pointer'>
-                <iframe
-                  src="https://maps.google.com/maps?q=-33.0245,-71.5518&z=13&output=embed"
-                  className="absolute inset-0 w-full h-full border-0"
-                  loading="lazy"
-                />
-              </div>
+              <ProviderMap
+                lat={lat}
+                lng={lng}
+                location={location}
+                zoom={14}
+                className="absolute inset-0"
+              />
             </div>
 
           </div>  

@@ -8,6 +8,7 @@ import Dock from "@/components/ui/Dock"
 import MobileSearch from "@/components/ui/MobileSearch"
 import AdvancedSearch from "@/components/ui/AdvancedSearch"
 import Hero from '@/components/home/Hero'
+import ProviderMapModal from '@/components/ui/ProviderMapModal'
 
 const HERO_INTERSECT_RULES: IntersectRule[] = [
   { target: "[data-header-sentinel]", when: "out", threshold: 0.01, margin: "0px 0px -60% 0px" },
@@ -50,6 +51,8 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
       </div>
 
       {state.isMobile ? <MobileSearch /> : <AdvancedSearch />}
+
+      <ProviderMapModal />
 
     </>
   )

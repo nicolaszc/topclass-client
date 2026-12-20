@@ -25,6 +25,13 @@ export type IntersectRule = {
   margin?: number | string
 }
 
+export type MapModalTarget = {
+  lat?: number
+  lng?: number
+  location: string
+  title: string
+}
+
 type Viewport = { width: number; height: number }
 
 type UIState = {
@@ -48,6 +55,9 @@ type UIState = {
   dockToSearchPending: boolean
 
   vvh: number | null
+
+  // Single global map modal
+  mapModal: MapModalTarget | null
 }
 
 type UIActions = {
@@ -78,6 +88,10 @@ type UIActions = {
   // Dock -> Search coreografía
   openSearchFromDock: () => void
   notifyDockSettled: () => void
+
+  // Single global map modal
+  openMapModal: (target: MapModalTarget) => void
+  closeMapModal: () => void
 
   //setVisualViewportHeight(h: number | null)
 }
@@ -432,6 +446,15 @@ const notifyDockSettled = useCallback(() => {
   }, [])
 
   const [vvh, setVvh] = useState<number | null>(null)
+  const [mapModal, setMapModal] = useState<MapModalTarget | null>(null)
+
+  const openMapModal = useCallback((target: MapModalTarget) => {
+    setMapModal(target)
+  }, [])
+
+  const closeMapModal = useCallback(() => {
+    setMapModal(null)
+  }, [])
 
   useEffect(() => {
     if (!isMobile) return
@@ -497,6 +520,7 @@ const notifyDockSettled = useCallback(() => {
       dockToSearchPending,
       hintToast,
       vvh,
+      mapModal,
     }),
     [
       isMobile,
@@ -512,6 +536,7 @@ const notifyDockSettled = useCallback(() => {
       dockToSearchPending,
       hintToast,
       vvh,
+      mapModal,
     ]
   )
 
@@ -536,6 +561,8 @@ const notifyDockSettled = useCallback(() => {
       openSearchFromDock,
       notifyDockSettled,
       showHintToast,
+      openMapModal,
+      closeMapModal,
     }),
     [
       registerRules,
@@ -551,6 +578,8 @@ const notifyDockSettled = useCallback(() => {
       openSearchFromDock,
       notifyDockSettled,
       showHintToast,
+      openMapModal,
+      closeMapModal,
     ]
   )
 

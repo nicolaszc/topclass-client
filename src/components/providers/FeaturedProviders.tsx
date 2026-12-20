@@ -1,35 +1,91 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import ProviderCard from '@/components/providers/ProviderCard'
-import { providers } from '@/data/providers'
-import SectionTitle  from '@/components/ui/SectionTitle'
+import { providers as defaultProviders } from '@/data/providers'
+import type { Provider } from '@/interfaces/provider'
 import { cn } from '@/lib/utils'
-interface Props{
+
+const GRID_COLS_CLASS: Record<number, string> = {
+  1: 'md:grid-cols-1',
+  2: 'md:grid-cols-2',
+  3: 'md:grid-cols-3',
+  4: 'md:grid-cols-4',
+  5: 'md:grid-cols-5',
+  6: 'md:grid-cols-6',
+  7: 'md:grid-cols-7',
+  8: 'md:grid-cols-8',
+  9: 'md:grid-cols-9',
+}
+
+interface Props {
   count?: number
   context?: string
+  items?: Provider[]
+  rotateIntervalMs?: number
 }
-export default function FeaturedProviders({count = 9, context}: Props) {
-  const featured = providers.filter(p => p.featured).slice(0, count)
 
-  if (featured.length === 0) return null
+export default function FeaturedProviders({
+  count = 9,
+  context,
+  items,
+  rotateIntervalMs,
+}: Props) {
+  const pool = items ?? defaultProviders.filter((p) => p.featured)
+  const [batchIndex, setBatchIndex] = useState(0)
+
+  const totalBatches = pool.length > 0 ? Math.ceil(pool.length / count) : 0
+  const canRotate = Boolean(rotateIntervalMs && rotateIntervalMs > 0 && totalBatches > 1)
+
+  useEffect(() => {
+    if (!canRotate || !rotateIntervalMs) return
+
+    const timer = window.setInterval(() => {
+      setBatchIndex((prev) => (prev + 1) % totalBatches)
+    }, rotateIntervalMs)
+
+    return () => window.clearInterval(timer)
+  }, [canRotate, rotateIntervalMs, totalBatches])
+
+  if (pool.length === 0) return null
+
+  const safeBatch = totalBatches > 0 ? batchIndex % totalBatches : 0
+  const start = safeBatch * count
+  let visible = pool.slice(start, start + count)
+
+  // Wrap around when the last batch is shorter than `count` so the row stays full
+  if (visible.length < count && pool.length >= count) {
+    visible = [...visible, ...pool.slice(0, count - visible.length)]
+  }
 
   return (
-    <div className={cn(context == 'section' ? 'mx-auto max-w-7xl pt-16.5 pb-8 px-6' : '')}>
-      
-      {/* {context == 'section' && (
-        <SectionTitle className={''} title={'Especialistas destacados'} />
-      )} */}
-
+    <div className={cn(context === 'section' ? 'mx-auto max-w-7xl pt-16.5 pb-8 px-6' : '')}>
       <div className="-mx-6 md:mx-0 overflow-x-auto scrollbar-hide snap-x snap-mandatory md:overflow-visible">
-        <div className={cn('flex gap-6 px-6 md:grid', count ? 'md:grid-cols-' + count : 'md:grid-cols-9', 'md:gap-6 md:px-0')}>
-          {featured.map(provider => (
-            <div
-              key={provider.id}
-              className="min-w-[70%] snap-start md:min-w-0">
-              <ProviderCard provider={provider} featured />
-            </div>
-          ))}
-        </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={safeBatch}
+            initial={canRotate ? { opacity: 0 } : false}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4, ease: 'easeInOut' }}
+            className={cn(
+              'flex gap-6 px-6 md:grid',
+              GRID_COLS_CLASS[count] ?? 'md:grid-cols-9',
+              'md:gap-6 md:px-0'
+            )}
+          >
+            {visible.map((provider) => (
+              <div
+                key={provider.id}
+                className="min-w-[70%] snap-start md:min-w-0"
+              >
+                <ProviderCard provider={provider} featured />
+              </div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
       </div>
-
     </div>
   )
 }

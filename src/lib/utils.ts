@@ -19,3 +19,12 @@ export function formatPrice(price: number | string | undefined): string {
   const numPrice = typeof price === 'string' ? parseFloat(price) : price;
   return Math.round(numPrice).toLocaleString('es-CL');
 }
+
+export function shuffleArray<T>(items: readonly T[]): T[] {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}

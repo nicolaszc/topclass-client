@@ -94,11 +94,11 @@
   }
 
   .gradient{
-    @apply bg-(--primary-l) dark:bg-(--lowlight-d)
+    @apply bg-(--primary-l) dark:bg-(--bg-d)
       bg-linear-to-b    
-      from-(--primary-l) to-(--secondary-l) to-80%
+      from-(--primary-l) to-(--bg-d) to-80%
       via-(--via-l) dark:via-(--via-d)
-      dark:from-(--secondary-d) dark:to-(--lowlight-d) 
+      dark:from-(--bg-d) dark:to-(--primary-l) 
   }
 
   .advanced-search-gradient{
