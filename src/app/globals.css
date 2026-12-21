@@ -288,7 +288,7 @@
     w-11 min-h-13 max-w-11
     text-xl
     rounded-l-lg
-    bg-(--blur-light-bg)/20 backdrop-blur-sm
+    bg-(--blur-light-bg)/15 backdrop-blur-sm
     text-white/80
     hover:bg-white/25
     cursor-pointer;
