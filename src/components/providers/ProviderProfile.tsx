@@ -54,10 +54,10 @@ const slides = chunkSlides(
 
   return (
     <>
-      <section className="mx-auto max-w-6xl px-6 my-16 relative z-1">
+      <section className="mx-auto max-w-7xl px-6 relative z-1">
 
         {/* ================= Grid Layout ================= */}
-        <div className="grid gap-10 md:grid-cols-2">
+        <div className="grid gap-10 md:grid-cols-2 pt-15">
           
           {/* ----- Left Column ----- */}
           <div>

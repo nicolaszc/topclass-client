@@ -7,7 +7,7 @@ import Image from 'next/image'
 import { cn, formatPrice } from '@/lib/utils'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faTag, faLocationDot, faShare, faCircle } from '@fortawesome/free-solid-svg-icons'
-import { faWhatsappSquare, faXTwitter, faTelegram, faWhatsapp } from '@fortawesome/free-brands-svg-icons'
+import { faXTwitter, faTelegram, faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { getRankIcon } from '@/lib/rank'
 import { useUI } from '@/context/UIContext'
 
@@ -54,7 +54,7 @@ export default function ProviderCard({ provider, featured = false, background = 
     ? `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent(`Hola ${name}, ¿cómo estás? me podrías contar de tu servicio porfavor`)}`
     : null
 
-  const shareUrl = `${SHARE_BASE_URL}/providers/${slug}`
+  const shareUrl = `${SHARE_BASE_URL}/modelo/${slug}`
   const shareText = `Conoce a ${name} en TopClass 👀`
   const xShareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`
   const telegramShareUrl = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`
@@ -73,8 +73,8 @@ export default function ProviderCard({ provider, featured = false, background = 
   return (
     <>
       {featured?(
-        <article className="hover:scale-[1.025] transition-all duration-500 cursor-pointer text-center isolate">
-          <Link href={`/providers/${slug}`}>
+        <article className="hover:scale-[1.05] transition-all duration-500 cursor-pointer text-center isolate">
+          <Link href={`/modelo/${slug}`}>
           
             <div className="relative flex justify-center theme-shadow transition-all duration-500 cursor-pointer">
               <div className="relative w-25 h-25 rounded-full bg-white dark:bg-white p-1.25">
@@ -94,13 +94,13 @@ export default function ProviderCard({ provider, featured = false, background = 
                 )} 
                 
                 <span
-                  className="rounded-full w-7 h-7 flex justify-center items-center text-lg font-medium leading-1 tracking-1 text-(--text-secondary-ligth-color) dark:text-[#041926] bg-white dark:bg-white absolute right-0 bottom-0"
+                  className="rounded-full w-7 h-7 flex justify-center items-center text-lg font-medium leading-1 tracking-1 text-[#041926] bg-white absolute right-0 bottom-0"
                 >
                   +
                 </span>               
               </div>
             </div>
-            <p className="text-xs font-thin text-white mt-4">{name}</p>
+            <p className="text-xs leading-4 h-8 line-clamp-2 font-thin text-white mt-4">{name}</p>
 
           </Link>
         </article>
@@ -109,7 +109,7 @@ export default function ProviderCard({ provider, featured = false, background = 
           className="relative theme-card theme-shadow overflow-hidden isolate bg-[#eb0063]"
           onMouseLeave={() => setActiveTab('location')}
         >
-          <Link href={`/providers/${slug}`} className="block">
+          <Link href={`/modelo/${slug}`} className="block">
             {image ? (
               <Image
                 src={image}
@@ -130,19 +130,19 @@ export default function ProviderCard({ provider, featured = false, background = 
             <span
               title={availabilityMeta.label}
               aria-label={availabilityMeta.label}
-              className="absolute top-2 right-2 size-[15px] flex items-center justify-center rounded-full bg-white/30 backdrop-blur-sm pointer-events-none"
+              className="absolute top-2 right-2 size-3 flex items-center justify-center rounded-full bg-white/30 backdrop-blur-sm pointer-events-none"
             >
               <FontAwesomeIcon
                 icon={faCircle}
-                className={cn('text-[11px] block', availabilityMeta.colorClass)}
+                className={cn('text-[8px] block', availabilityMeta.colorClass)}
               />
             </span>
           )}
 
           <div
             className={cn(
-              "absolute backdrop-blur-sm w-full bottom-0 flex justify-center items-center p-4 text-white flex-col pointer-events-none",
-              image ? "bg-(--bg-d)/30" : "bg-white/10"
+              "absolute backdrop-blur-sm w-full bottom-0 flex justify-center items-center py-4 px-2 text-white flex-col pointer-events-none",
+              image ? "bg-linear-to-b card-body-gradient" : "bg-white/10"
             )}
           >
             {whatsappContactUrl ? (
@@ -150,21 +150,17 @@ export default function ProviderCard({ provider, featured = false, background = 
                 href={whatsappContactUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pointer-events-auto"
+                className="pointer-events-auto hover:scale-[1.05] transition-all duration-500"
               >
-                <h3 className="font-medium text-lg flex justify-center items-center">
-                  <span className="rounded-full bg-white flex justify-center items-center h-6.25 w-6.25 me-1 border-4 border-green-500">
-                    <FontAwesomeIcon icon={faWhatsappSquare} className="text-xl overflow-hidden text-green-500" />
-                  </span>{' '}
+                <h3 className="font-normal text-base flex justify-center items-center">
+                  <FontAwesomeIcon icon={faWhatsapp} className="text-xl text-[#25D366] me-1" />
                   {name}
                 </h3>
               </a>
             ) : (
-              <Link href={`/providers/${slug}`} className="pointer-events-auto">
-                <h3 className="font-medium text-lg flex justify-center items-center">
-                  <span className="rounded-full bg-white flex justify-center items-center h-6.25 w-6.25 me-1 border-4 border-green-500">
-                    <FontAwesomeIcon icon={faWhatsappSquare} className="text-xl overflow-hidden text-green-500" />
-                  </span>{' '}
+              <Link href={`/modelo/${slug}`} className="pointer-events-auto hover:scale-[1.05] transition-all duration-500">
+                <h3 className="font-normal text-lg flex justify-center items-center">
+                  <FontAwesomeIcon icon={faWhatsapp} className="text-xl text-white me-1" />
                   {name}
                 </h3>
               </Link>
@@ -178,7 +174,7 @@ export default function ProviderCard({ provider, featured = false, background = 
                 onFocus={() => setActiveTab('location')}
                 onClick={handleOpenMap}
                 aria-label={`Ver ubicación de ${name} en ${location}`}
-                className="rounded-l-full ps-3 pe-2.5 flex justify-center items-center text-xs font-light h-6.75 cursor-pointer bg-white/25 hover:bg-black/25 transition-colors duration-200"
+                className="rounded-l-full ps-3 pe-2.5 flex justify-center items-center text-xs font-light h-6.75 cursor-pointer bg-neutral-950/30 hover:bg-neutral-950/30 transition-colors duration-200"
               >
                 <FontAwesomeIcon icon={faLocationDot} className="text-base shrink-0 pointer-events-none" />
                 <span
@@ -188,7 +184,7 @@ export default function ProviderCard({ provider, featured = false, background = 
                   )}
                 >
                   <span className="overflow-hidden min-w-0">
-                    <span className="block pl-1.5 whitespace-nowrap">{location}</span>
+                    <span className="block pl-1 whitespace-nowrap">{location}</span>
                   </span>
                 </span>
               </button>
@@ -203,7 +199,7 @@ export default function ProviderCard({ provider, featured = false, background = 
                   aria-label={`Precio de ${name}: $${formatPrice(price)} por hora`}
                   className={cn(
                     'px-2.5 flex justify-center items-center text-xs font-light h-6.75 ms-px cursor-pointer transition-colors duration-200',
-                    activeTab === 'price' ? 'bg-black/25' : 'bg-white/25 hover:bg-black/25'
+                    activeTab === 'price' ? 'bg-neutral-950/30' : 'bg-neutral-950/30 hover:bg-neutral-950/30'
                   )}
                 >
                   <FontAwesomeIcon icon={faTag} className="text-sm shrink-0 pointer-events-none" />
@@ -228,7 +224,7 @@ export default function ProviderCard({ provider, featured = false, background = 
                 aria-label={`Compartir perfil de ${name}`}
                 className={cn(
                   'rounded-r-full ps-2.5 pe-3 flex justify-center items-center text-xs font-light h-6.75 ms-px cursor-pointer transition-colors duration-200',
-                  activeTab === 'share' ? 'bg-black/25' : 'bg-white/25 hover:bg-black/25'
+                  activeTab === 'share' ? 'bg-neutral-950/30' : 'bg-neutral-950/30 hover:bg-neutral-950/30'
                 )}
               >
                 <FontAwesomeIcon icon={faShare} className="text-base shrink-0 pointer-events-none" />

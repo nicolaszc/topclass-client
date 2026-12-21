@@ -46,7 +46,7 @@ export default function FeaturedProviders({
     }, rotateIntervalMs)
 
     return () => window.clearInterval(timer)
-  }, [canRotate, rotateIntervalMs, totalBatches])
+  }, [canRotate, rotateIntervalMs, totalBatches, batchIndex])
 
   if (pool.length === 0) return null
 
@@ -60,7 +60,7 @@ export default function FeaturedProviders({
   }
 
   return (
-    <div className={cn(context === 'section' ? 'mx-auto max-w-7xl pt-16.5 pb-8 px-6' : '')}>
+    <div className={cn(context === 'section' ? 'mx-auto max-w-7xl pt-12.5 pb-4 px-6' : '')}>
       <div className="-mx-6 md:mx-0 overflow-x-auto scrollbar-hide snap-x snap-mandatory md:overflow-visible">
         <AnimatePresence mode="wait">
           <motion.div
@@ -86,6 +86,38 @@ export default function FeaturedProviders({
           </motion.div>
         </AnimatePresence>
       </div>
+
+      {canRotate && (
+        <div
+          className="mt-4 flex items-center justify-center gap-1"
+          role="tablist"
+          aria-label="Tandas de moods"
+        >
+          {Array.from({ length: totalBatches }, (_, i) => {
+            const isActive = i === safeBatch
+            return (
+              <button
+                key={i}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-label={`Ver moods ${i + 1} de ${totalBatches}`}
+                onClick={() => setBatchIndex(i)}
+                className="p-1.5 flex items-center justify-center cursor-pointer"
+              >
+                <span
+                  className={cn(
+                    'block h-2 rounded-full transition-all duration-300 ease-out',
+                    isActive
+                      ? 'w-7 bg-[#6ecdff] shadow-sm'
+                      : 'w-2 bg-white/45 hover:bg-white/75'
+                  )}
+                />
+              </button>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }

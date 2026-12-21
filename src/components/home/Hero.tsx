@@ -1,10 +1,10 @@
 'use client'
 import { cn } from '@/lib/utils'
 import Image from 'next/image'
-import { motion, AnimatePresence } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
 import {sixCaps} from '@/styles/fonts/fonts'
-import { useUIVisible, useUI, type IntersectRule } from '@/context/UIContext'
+import { useUI, useUIVisible, type IntersectRule } from '@/context/UIContext'
 const slides = [
   {
     image: 'https://cdn.topclassclub.com/trans/public/topclasstrans/2026/12/10220325/topclasstrans-1.webp',
@@ -29,26 +29,60 @@ const slides = [
   },
 ]
 
+const STRIP_SAFE_TOP = 100
+
 interface Props {
   intersect?: IntersectRule[]
 }
+
 export default function Hero({ intersect }: Props) {
   const [index, setIndex] = useState(0)
-  //const { state, actions } = useUI()
-  const { visible, isMobile } = useUIVisible(intersect)
+  const { state } = useUI()
+  const { visible: heroActive } = useUIVisible(intersect)
+  const { scrollY } = useScroll()
+  const dotsRef = useRef<HTMLDivElement>(null)
+  const eyebrowRef = useRef<HTMLParagraphElement>(null)
+  const [fadeDistance, setFadeDistance] = useState(60)
+
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() => {
+      const tops: number[] = []
+      if (eyebrowRef.current) {
+        tops.push(eyebrowRef.current.getBoundingClientRect().top + window.scrollY)
+      }
+      if (dotsRef.current) {
+        tops.push(dotsRef.current.getBoundingClientRect().top + window.scrollY)
+      }
+      if (tops.length > 0) {
+        const highestTop = Math.min(...tops)
+        setFadeDistance(Math.max(24, Math.round(highestTop - STRIP_SAFE_TOP)))
+      }
+    })
+    return () => window.cancelAnimationFrame(id)
+  }, [state.viewport.height])
+
+  const captionsOpacity = useTransform(scrollY, [0, fadeDistance], [1, 0])
+  const captionsPointerEvents = useTransform(captionsOpacity, (o) =>
+    o <= 0.05 ? 'none' : 'auto'
+  )
   const currentSlide = slides[index]
 
   useEffect(() => {
+    if (!heroActive) return
     const interval = setInterval(() => {
       setIndex((prev) => (prev + 1) % slides.length)
     }, 8000)
 
     return () => clearInterval(interval)
-  }, [index])
+  }, [index, heroActive])
 
   return (
     <>
-      <section id="hero" data-hero className="overflow-hidden sticky h-[40vh] top-0">
+      <section
+        id="hero"
+        data-hero
+        className={cn('overflow-hidden sticky h-[40vh] top-0', !heroActive && 'invisible')}
+      >
         {/* Background slideshow */}
         <AnimatePresence>
           <motion.div
@@ -74,7 +108,11 @@ export default function Hero({ intersect }: Props) {
           {/* Content */}
                   
           <div className={cn(sixCaps.className, "strip fixed")}>
-            <div className="horizontal-scrolling-items block md:flex absolute content-around tags notranslatex" translate="no">
+            <div
+              className="horizontal-scrolling-items block md:flex absolute content-around tags notranslatex"
+              translate="no"
+              style={{ animationPlayState: heroActive ? 'running' : 'paused' }}
+            >
                 
               <span>TopClass Club</span><span>·</span>
               <span className="current_site">TopClass Trans</span><span>·</span>
@@ -97,16 +135,21 @@ export default function Hero({ intersect }: Props) {
         </div>
       </section>
 
-      <section
+      <motion.section
         id="hero-captions"
         className={cn(
-          'fixed z-60 top-0 w-full transition-opacity duration-200 ease-out',
-          visible ? 'opacity-100' : 'opacity-0 pointer-events-none'
+          'absolute z-60 top-0 left-0 w-full will-change-[opacity]',
+          !heroActive && 'invisible'
         )}
+        style={{
+          opacity: captionsOpacity,
+          pointerEvents: captionsPointerEvents,
+        }}
       >
         {/* Vertical pill dots */}
         <div
-          className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 mt-4 z-10 flex flex-col items-center gap-1"
+          ref={dotsRef}
+          className="absolute left-2 top-1/2 -translate-y-1/2 mt-4 z-10 flex flex-col items-center gap-1"
           role="tablist"
           aria-label="Slides del hero"
         >
@@ -145,15 +188,18 @@ export default function Hero({ intersect }: Props) {
               transition={{ duration: 0.4, ease: 'easeInOut' }}
               className="flex flex-col row-span-1 h-full justify-center items-center"
             >
-              <p className="mt-10 text-center text-white font-light uppercase text-xs text-shadow-lg text-shadow-amber-950/50 dark:text-shadow-sky-950/50 tracking-[.5rem]">
+              <p
+                ref={eyebrowRef}
+                className="mt-10 text-center text-white font-light uppercase text-xs text-shadow-lg text-shadow-[#041926]/50 dark:text-shadow-sky-950/50 tracking-[.5rem]"
+              >
                 {currentSlide.eyebrow}
               </p>
 
-              <h1 className="my-2 text-center text-[#6ecdff] text-4xl font-medium tracking-normal text-shadow-lg text-shadow-amber-950/50 dark:text-shadow-(--primary-dar)/50">
+              <h1 className="my-2 text-center text-[#6ecdff] text-4xl font-medium tracking-normal text-shadow-lg text-shadow-[#041926]/50">
                 {currentSlide.title}
               </h1>
 
-              <p className="text-center text-white font-light uppercase text-xs text-shadow-lg text-shadow-amber-950/50 dark:text-shadow-sky-950/50 tracking-[.5rem]">
+              <p className="text-center text-white font-light uppercase text-xs text-shadow-lg text-shadow-[#041926]/50 tracking-[.5rem]">
                 {currentSlide.subtitle}
               </p>
 
@@ -165,7 +211,7 @@ export default function Hero({ intersect }: Props) {
             </motion.div>
           </AnimatePresence>
         </div>
-      </section>
+      </motion.section>
     </>
   )
 }

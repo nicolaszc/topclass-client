@@ -312,6 +312,18 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
   const totalResults = totalServices + totalLocations + totalProviders + totalCategories  
   
   const hasResults = totalResults > 0
+  const isHeaderVariant = variant === 'header'
+  const { setSearchResultsOpen } = actions
+
+  useEffect(() => {
+    if (!isHeaderVariant || isMobile) return
+    setSearchResultsOpen(hasResults)
+  }, [isHeaderVariant, isMobile, hasResults, setSearchResultsOpen])
+
+  useEffect(() => {
+    if (!isHeaderVariant) return
+    return () => setSearchResultsOpen(false)
+  }, [isHeaderVariant, setSearchResultsOpen])
   
   
  const handleSearch = () => {
@@ -329,8 +341,10 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
   const clearTerm = useCallback(() => { 
     // Esto es para en limpiar el campo
     setTerm('')
+    setQuery('')
+    setSearchResultsOpen(false)
     actions.requestMobileSearch('close')
-  },[actions])
+  }, [actions, setSearchResultsOpen])
   
  
   useImperativeHandle(ref, () => ({
@@ -338,9 +352,12 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
     focus: () => inputRef.current?.focus(),
   }))
 
+  const prevPathnameRef = useRef(pathname)
   useEffect(() => {
-    // Esto es para en limpiar el campo en cambio de pagina
-    clearTerm()
+    if (prevPathnameRef.current === pathname) return
+    prevPathnameRef.current = pathname
+    const id = window.requestAnimationFrame(() => clearTerm())
+    return () => window.cancelAnimationFrame(id)
   }, [pathname, clearTerm])
   
   const vh = state.vvh ?? state.viewport.height
@@ -356,7 +373,7 @@ const onPickLocation = useCallback((l: string) => {
 }, [router])
 
 const onPickProvider = useCallback((slug: string) => {
-  router.push(`/providers/${slug}`)
+  router.push(`/modelo/${slug}`)
 }, [router])
 
 
@@ -408,7 +425,7 @@ const onPickProvider = useCallback((slug: string) => {
             'top-full md:rounded-b-lg',      
             totalResults === 1 && 'to-300%',
             hasResults && 'pb-10',
-            variant === 'header' && 'bg-linear-to-b gradient left-1/2 -translate-x-1/2 transition-all duration-300 w-auto'
+            variant === 'header' && 'bg-linear-to-b gradient via-none left-1/2 -translate-x-1/2 transition-all duration-300 w-auto'
           )}
           style={{ height: hasResults && vh && isMobile ? `${vh}px` : undefined}}
           ref={listRef}
@@ -435,7 +452,7 @@ const onPickProvider = useCallback((slug: string) => {
         </div> 
            
     </div>
-    {!isMobile  && hasResults && (<div className={cn('search-overlay z-20')} onClick={clearTerm}><div className='overlay-bg'></div></div>)}
+    {!isMobile && hasResults && (<div className={cn('search-overlay z-20')} onClick={clearTerm}><div className='overlay-bg'></div></div>)}
 
   </> 
   )}

@@ -1,26 +1,34 @@
 export const CATEGORIES = {
-  hogar: {
-    label: 'Hogar',
-    icon: 'house',
+  servicio: {
+    label: 'Servicio',
+    icon: '',
   },
-  salud: {
-    label: 'Salud',
-    icon: 'heart-pulse',
+  contenido: {
+    label: 'Contenido',
+    icon: '',
   },
-  belleza: {
-    label: 'Belleza',
-    icon: 'spa',
+  activa: {
+    label: 'Activa',
+    icon: '',
   },
-  deportes: {
-    label: 'Deportes',
-    icon: 'futbol',
+  pasiva: {
+    label: 'Pasiva',
+    icon: '',
   },
-  mascotas: {
-    label: 'Mascotas',
-    icon: 'paw',
+  dotada: {
+    label: 'Dotada',
+    icon: '',
   },
-  educacion: {
-    label: 'Educación',
-    icon: 'graduation-cap',
+  busto: {
+    label: 'Busto +',
+    icon: '',
+  },
+  cola: {
+    label: 'Cola +',
+    icon: '',
+  },
+  sale: {
+    label: 'Sale',
+    icon: '',
   },
 } as const

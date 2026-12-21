@@ -17,10 +17,10 @@ export default function ProviderCategories({context}: Props) {
       )}
 
       <div className="-mx-6 md:mx-0 overflow-x-auto snap-x snap-mandatory scrollbar-hide scroll-px-6">
-        <div className="flex gap-6 px-6 md:grid md:grid-cols-6 md:gap-6 md:px-0 w-full">
+        <div className="flex gap-6 px-6 md:grid md:grid-cols-4 md:gap-6 md:px-0 w-full">
 
           {Object.entries(CATEGORIES).map(([slug, category]) => {
-            const icon = ICON_MAP[category.icon]
+            //const icon = ICON_MAP[category.icon]
 
             return (
               <Link
@@ -28,19 +28,17 @@ export default function ProviderCategories({context}: Props) {
                 href={`/categorias/${slug}`}
                 className="
                   snap-start
-                  min-w-[40%] md:min-w-0
-                  py-8
-                  rounded-lg 
+                  px-6 py-2
+                  rounded-full 
                   text-xs
                   flex flex-col items-center
-                  bg-(--contrast-low-l) hover:bg-(--hover-d)/40 dark:bg-(--contrast-low-d) dark:hover:bg-(--hover-l)/70
-                  text-(--lowlight-l)/80 dark:text-white/80 
+                  cta-bg
                 "
               >
-                <FontAwesomeIcon
+                {/* <FontAwesomeIcon
                   icon={icon}
                   className="text-(--primary-l)/70 dark:text-(--highlight-d)/70 text-5xl mb-3"
-                />
+                /> */}
                 <p className="text-center font-light">{category.label}</p>
               </Link>
             )

@@ -9,18 +9,13 @@ import { faEllipsisV, faAngleUp, faSearch, faSliders } from '@fortawesome/free-s
 import { faEnvelope } from '@fortawesome/free-regular-svg-icons'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 
-import { useUIVisible, useUI } from '@/context/UIContext'
+import { useUIVisible, useUI, type IntersectRule } from '@/context/UIContext'
 import { dockMotionStyle } from "@/lib/uiMotion"
 import { dockRootMotionStyle } from "@/lib/uiMotion"
 import { dockPhaseDelayStyle } from "@/lib/uiMotion"
-interface Rule {
-  target: string
-  when: 'in' | 'out'
-  threshold: number
-  margin: number
-}
+
 interface Props {
-  intersect?: Rule[]
+  intersect?: IntersectRule[]
 }
 
 export default function Dock({ intersect }: Props) {
@@ -83,7 +78,7 @@ export default function Dock({ intersect }: Props) {
   return prev
 }
 
-  const advancedOpen = state.advancedSearchOpen
+const advancedOpen = state.advancedSearchOpen
 
 const prevAdvancedOpen = usePrevious(advancedOpen)
 const advancedJustToggled = prevAdvancedOpen !== undefined && prevAdvancedOpen !== advancedOpen

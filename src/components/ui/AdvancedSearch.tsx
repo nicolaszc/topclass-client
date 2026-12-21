@@ -41,7 +41,7 @@ export default function AdvabcedSearch({ className}: Props) {
         className,
       )}
     >
-      <div className="relative  bg-(--primary-d)/20 dark:bg-white/10 backdrop-blur  mt-6.5 py-12 "> 
+      <div className="relative bg-(--blur-light-bg)/15 backdrop-blur-sm mt-6.5 py-12 "> 
         {/* <button
           className={cn(
             "flex items-center justify-center absolute w-11 h-13 -top-6.5 end-0 cursor-pointer pointer-events-auto hover:text-sky-500 dark:hover:text-amber-500"
@@ -59,28 +59,28 @@ export default function AdvabcedSearch({ className}: Props) {
         <button
             onClick={(e) => {e.stopPropagation();actions.requestMobileSearch('close');searchRef.current?.clear()}}
             className={cn(
-              "flex items-center justify-center absolute z-60 w-11 h-13 -top-6.75 end-0",
+              "flex items-center justify-center absolute z-60 w-11 h-13 -top-6.75 end-0 cursor-pointer",
               //peek ? "opacity-100 delay-100 duration-400" : "opacity-0 delay-100 duration-400 pointer-events-none"         
             )}
             aria-label="Dismiss hint"
           >
             <div className="btn-close rounded-full w-7.5! h-7.5! overflow-hidden relative">
-              <span className="backdrop-blur absolute top-0 left-0 w-7.5! h-4! bg-(--primary-d)/15 dark:bg-white/5"></span>
-              <span className="flex items-center justify-center w-7.5! h-7.5!">
+              <span className="backdrop-blur-sm absolute top-0 left-0 w-7.5! h-4! bg-(--blur-light-bg)/15"></span>
+              <span className="flex items-center relative z-2 justify-center w-7.5! h-7.5!">
                 <FontAwesomeIcon icon={faXmark} className="w-3.75! h-3.75!" />
               </span>
             </div>
         </button>
         <section className='advanced-search relative z-1 grid grid-cols-5 gap-x-20 mx-auto max-w-7xl px-6'>
-          <div className="col-span-3 flex flex-col items-start justify-between">
-            <SectionTitle title={'Búsqueda de perfiles'} />
-            <ProvidersSearch/>
+          <div className="col-span-2 flex flex-col items-start justify-between">
+            <SectionTitle title={'Categorías'} className="text-white mb-4!"/>
+            {/* <ProvidersSearch/> */}
             <ProviderCategories /> 
           </div>
 
-          <div className="col-span-2">
+          {/* <div className="col-span-2">
             <FeaturedProviders count={2}/>
-          </div>
+          </div> */}
 
         </section>
       </div>         

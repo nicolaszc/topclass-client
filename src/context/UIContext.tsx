@@ -48,6 +48,9 @@ type UIState = {
   // Desktop search layer (AdvancedSearch)
   advancedSearchOpen: boolean
 
+  // Desktop header search results dropdown
+  searchResultsOpen: boolean
+
   // Hint suppression (solo afecta peek)
   autoSearchSuppressed: boolean
   hintToast: string | null
@@ -80,6 +83,9 @@ type UIActions = {
 
   // Desktop advanced panel
   setAdvancedSearchOpen: React.Dispatch<React.SetStateAction<boolean>>
+
+  // Desktop header search results dropdown
+  setSearchResultsOpen: (v: boolean) => void
 
   // Suppress
   setAutoSearchSuppressed: React.Dispatch<React.SetStateAction<boolean>>
@@ -293,7 +299,16 @@ const intersectMap = useMemo(() => {
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   const [mobileSearchPeek, setMobileSearchPeek] = useState(false)
   const [advancedSearchOpen, setAdvancedSearchOpen] = useState(false)
+  const [searchResultsOpen, setSearchResultsOpenState] = useState(false)
   const [autoSearchSuppressed, setAutoSearchSuppressed] = useState(false)
+
+  const setSearchResultsOpen = useCallback((v: boolean) => {
+    setSearchResultsOpenState(v)
+    if (v) {
+      setAdvancedSearchOpen(false)
+      setDockOpen(false)
+    }
+  }, [])
 
   // Anti-flash gate (dock -> search)
   const [dockToSearchPending, setDockToSearchPending] = useState(false)
@@ -360,6 +375,7 @@ const toggleDock = useCallback(() => {
         setMobileSearchOpen(false)
         setMobileSearchPeek(false)
         setAdvancedSearchOpen(false)
+        setSearchResultsOpenState(false)
 
        /* dockToSearchPendingRef.current = false
         setDockToSearchPending(false)
@@ -376,6 +392,7 @@ const toggleDock = useCallback(() => {
         setMobileSearchOpen(true)
       } else {
         if (dockOpen) return
+        setSearchResultsOpenState(false)
         setAdvancedSearchOpen(true)
       }
     },
@@ -408,7 +425,10 @@ const toggleDock = useCallback(() => {
     setDockToSearchPending(false)
 
     if (isMobile) setMobileSearchOpen(true)
-    else setAdvancedSearchOpen(true)
+    else {
+      setSearchResultsOpenState(false)
+      setAdvancedSearchOpen(true)
+    }
 
     return
   }
@@ -436,7 +456,10 @@ const notifyDockSettled = useCallback(() => {
 
   setMobileSearchPeek(false)
   if (isMobile) setMobileSearchOpen(true)
-  else setAdvancedSearchOpen(true)
+  else {
+    setSearchResultsOpenState(false)
+    setAdvancedSearchOpen(true)
+  }
 }, [isMobile])
 
   const [hintToast, setHintToast] = useState<string | null>(null)
@@ -516,6 +539,7 @@ const notifyDockSettled = useCallback(() => {
       mobileSearchOpen,
       mobileSearchPeek,
       advancedSearchOpen,
+      searchResultsOpen,
       autoSearchSuppressed,
       dockToSearchPending,
       hintToast,
@@ -532,6 +556,7 @@ const notifyDockSettled = useCallback(() => {
       mobileSearchOpen,
       mobileSearchPeek,
       advancedSearchOpen,
+      searchResultsOpen,
       autoSearchSuppressed,
       dockToSearchPending,
       hintToast,
@@ -555,6 +580,7 @@ const notifyDockSettled = useCallback(() => {
 
       setMobileSearchPeek,
       setAdvancedSearchOpen,
+      setSearchResultsOpen,
 
       setAutoSearchSuppressed,
 
@@ -574,6 +600,7 @@ const notifyDockSettled = useCallback(() => {
       requestMobileSearch,
       setMobileSearchPeek,
       setAdvancedSearchOpen,
+      setSearchResultsOpen,
       setAutoSearchSuppressed,
       openSearchFromDock,
       notifyDockSettled,

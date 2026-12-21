@@ -12,6 +12,7 @@
    /* <main> background colors */
   --bg-l: rgb(157,14,73);
   --bg-d: rgb(4,25,38); 
+  --blur-light-bg: #fff;
   
   --primary-l: rgb(157,14,73); /* Header + footter + gradients */
   --primary-d:  rgb(235,0,99); /* gradients textos */
@@ -22,26 +23,26 @@
 
   /* Text */
   --text-primary-ligth-color: rgb(235,255,255);
-  --text-secondary-ligth-color: rgb(4,25,38);
+  --text-secondary-ligth-color: #360218;
 
   --secondary-l:  rgb(255,255,255);
   --secondary-d: rgb(157,14,73); /* Header + footter + cards */
 
   --secondary-d-alpha: rgba(157,14,73,0);
 
-  --hover-l: var(--color-sky-800);
+  --hover-l: #ca0256;
   --hover-d:  var(--color-amber-400);
 
-  --highlight-l: var(--color-amber-300); 
+  --highlight-l: #9d0e49; 
   --highlight-d: var(--color-sky-500);
 
-  --lowlight-l: var(--color-amber-950);
+  --lowlight-l: #61042b;
   --lowlight-d: #013552;
 
   --contrast-low-l: var(--color-amber-100);
   --contrast-low-d: var(--color-sky-900);
 
-  --via-l: var(--color-amber-300);
+  --via-l: #dd357b;
   --via-d: var(--color-sky-700)
 
   --mobile-search-translate-y: 72%
@@ -96,11 +97,18 @@
   .gradient{
     @apply bg-(--primary-l) dark:bg-(--bg-d)
       bg-linear-to-b    
-      from-(--primary-l) to-(--bg-d) to-80%
+      from-(--highlight-l) to-(--lowlight-l) to-80%
       via-(--via-l) dark:via-(--via-d)
       dark:from-(--bg-d) dark:to-(--primary-l) 
   }
 
+  .card-body-gradient{
+    @apply 
+      bg-linear-to-b 
+      from-neutral-950/40 to-neutral-500/40 to-80%
+      via-none
+  }
+  
   .advanced-search-gradient{
     @apply bg-(--bg-l) dark:bg-(--bg-d)
       bg-linear-to-b    
@@ -153,13 +161,15 @@
   .section-title{
     @apply inline-block 
       mb-8
-      text-(--bg-d) dark:text-(--bg-l)/70 text-2xl
+      text-2xl
       font-semibold; 
   }
   #advanced-search .section-title{
     @apply block
-    mb-0
-    bg-none
+      text-xl
+      font-semibold
+      bg-none
+      mb-0
   }
 
   /* Btns */
@@ -182,8 +192,9 @@
   }
   .cta-bg{
     @apply bg-(--btn-primary-light-bg) dark:bg-(--primary-l)
-      hover:bg-(--hover-l) hover:dark:bg-(--hover-d) 
-      text-(--btn-primary-light-text) dark:text-(--primary-d) ;
+      hover:bg-(--hover-l)
+      hover:text-(--btn-primary-light-text)
+      text-(--btn-primary-light-text) ;
   }
 
   .cta-ol{
@@ -250,7 +261,6 @@
     @apply bg-black/0 dark:bg-white/0
       backdrop-blur-xs
       w-full h-full
-      mt-25
   }
   .close-search-btn{
     @apply  inline-flex opacity-0 pointer-events-none
@@ -278,10 +288,9 @@
     w-11 min-h-13 max-w-11
     text-xl
     rounded-l-lg
-    bg-white/12.5 backdrop-blur
+    bg-(--blur-light-bg)/20 backdrop-blur-sm
     text-white/80
-    dark:text-white/80 
-    hover:text-[#6ecdff] dark:hover:text-(--primary-l)
+    hover:bg-white/25
     cursor-pointer;
   }
 
@@ -309,7 +318,7 @@
     var(--primary-l) 100%
   );
 
-  --foreground: var(--primary-d);
+  --foreground: #fff;
 }
 
 @media (min-width: 768px) {
@@ -321,7 +330,7 @@
 .dark {
   --background: var(--primary-d);
   --background-image: none;
-  --foreground: var(--bg-l);
+  --foreground: #fff;
 }
 
 html{

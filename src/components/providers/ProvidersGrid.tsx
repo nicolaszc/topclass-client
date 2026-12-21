@@ -8,6 +8,8 @@ import Image from 'next/image'
 import logoLight from '@/assets/logo/logo-tct-light.svg'
 import logoDark from '@/assets/logo/logo-tct-dark.svg'
 import SectionTitle  from '@/components/ui/SectionTitle'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faSquarePlus } from '@fortawesome/free-solid-svg-icons'
 
 interface Props {
   providers: Provider[],
@@ -95,7 +97,7 @@ const hasMore = remaining > 1
               src={logoLight}
               alt="Logo TopClass"
               height={30}
-              className="h-9 w-auto text-sky-950 mb-3 opacity-80 dark:hidden"
+              className="h-9 w-auto mb-12 opacity-80 dark:hidden"
               priority
             />  
 
@@ -103,10 +105,13 @@ const hasMore = remaining > 1
               src={logoLight}
               alt="Logo TopClass"
               height={30}
-              className="h-9 w-auto text-sky-950 mb-3 opacity-80 hidden dark:block"
+              className="h-9 w-auto mb-12 opacity-80 hidden dark:block"
               priority
-            /> 
-            Ver más servicios
+            />
+            <div className='flex text-white/80'> 
+              <FontAwesomeIcon icon={faSquarePlus} className="text-xl me-1" />
+              Ver más modelos
+            </div>
           </button>
         )}
 

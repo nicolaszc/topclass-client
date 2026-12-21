@@ -16,11 +16,18 @@ export default function Header() {
   const { state } = useUI()
   const [open, setOpen] = useState(false)
   const isMobile = state.isMobile
-  const mobileSearchOpen = state.mobileSearchOpen
+  const isDesktopSearchResultsOpen = !isMobile && state.searchResultsOpen
+
   return (
     <>
         
-        <header data-header-sentinel className="bg-(--primary-l) dark:bg-(--bg-d) sticky z-40 md:z-40 w-full top-0 isolate">
+      <header
+        data-header-sentinel
+        className={cn(
+          'bg-(--primary-l) dark:bg-(--bg-d) sticky w-full top-0 isolate',
+          isDesktopSearchResultsOpen ? 'z-70' : 'z-40'
+        )}
+      >
         <div className="mx-auto max-w-screen px-15 py-5 flex items-center justify-between bg-(--primary-l) dark:bg-(--bg-d) relative z-2">
           
           {/* Logo */}
@@ -51,10 +58,10 @@ export default function Header() {
           
 
           <div className="flex me-3 me-md-0 ms-md-3 gender-toggler flex-row-reverse">                          
-            <a href="#" className="bg-[#eb0063] rounded-r-md text-white flex justify-center items-center text-xs h-9 w-12 trans" aria-label="Acompañantes transgenero"><FontAwesomeIcon icon={faTransgender} /></a>
-            <a href="https://girls.topclassclub.com" className="bg-white/12.5 hover:bg-white/25 rounded-l-md text-white flex justify-center items-center text-xs h-9 w-12 venus" aria-label="Acompañantes mujeres"><FontAwesomeIcon icon={faVenus} /></a> 
-            <button className="bg-white/12.5 hover:bg-white/25 rounded-md text-white flex justify-center items-center text-xs h-9 w-12 me-4 cursor-pointer"><FontAwesomeIcon icon={faShoppingBag} /></button> 
-            <button className="bg-white/12.5 hover:bg-white/25 rounded-md text-white flex justify-center items-center text-xs h-9 w-12 me-2 cursor-pointer"><FontAwesomeIcon icon={faUser} /></button> 
+            <a href="#" className="bg-[#eb0063] rounded-r-md text-white flex justify-center items-center text-base h-9 w-12 trans" aria-label="Acompañantes transgenero"><FontAwesomeIcon icon={faTransgender} /></a>
+            <a href="https://girls.topclassclub.com" className="bg-(--blur-light-bg)/20 hover:bg-white/25 rounded-l-md text-white flex justify-center items-center text-base h-9 w-12 backdrop-blur-sm venus" aria-label="Acompañantes mujeres"><FontAwesomeIcon icon={faVenus} /></a> 
+            <button className="bg-(--blur-light-bg)/20 hover:bg-white/25 rounded-md text-white flex justify-center items-center text-base h-9 w-12 me-4 cursor-pointer backdrop-blur-sm"><FontAwesomeIcon icon={faShoppingBag} /></button> 
+            <button className="bg-(--blur-light-bg)/20 hover:bg-white/25 rounded-md text-white flex justify-center items-center text-base h-9 w-12 me-2 cursor-pointer backdrop-blur-sm"><FontAwesomeIcon icon={faUser} /></button> 
             {/* <a href="#" className="bg-white/12.5 hover:bg-white/25 px-4 rounded-md me-4 text-white flex justify-center items-center text-xs h-9" >Publicar</a>   */}               
           </div>
 
