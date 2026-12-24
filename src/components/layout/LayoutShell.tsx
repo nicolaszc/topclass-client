@@ -18,7 +18,7 @@ const HERO_INTERSECT_RULES: IntersectRule[] = [
 ]
 
 const DOCK_INTERSECT_RULES: IntersectRule[] = [
-  { target: "[data-grid-sentinel]", when: "in", threshold: 0.1, margin: 1 },
+  { target: "[data-grid-sentinel]", when: "in", threshold: 0.2, margin: 1 },
 ]
 
 export default function LayoutShell({ children }: { children: React.ReactNode }) {

@@ -11,6 +11,7 @@ import { faBars, faXmark, faVenus, faTransgender, faUser, faShoppingBag } from '
 import { faXTwitter, faLinkedinIn, faInstagram } from '@fortawesome/free-brands-svg-icons'
 import { useUI } from "@/context/UIContext"
 import { cn } from '@/lib/utils'
+import Logo from '@/components/ui/Logo'
 
 export default function Header() {
   const { state } = useUI()
@@ -24,40 +25,19 @@ export default function Header() {
       <header
         data-header-sentinel
         className={cn(
-          'bg-(--primary-l) dark:bg-(--bg-d) sticky w-full top-0 isolate',
+          'bg-(--primary-l) dark:bg-(--bg-d) sticky w-full top-0 isolate after:top-20 md:after:top-22.5',
           isDesktopSearchResultsOpen ? 'z-70' : 'z-40'
         )}
       >
-        <div className="mx-auto max-w-screen px-15 py-5 flex items-center justify-between bg-(--primary-l) dark:bg-(--bg-d) relative z-2">
+        <div className="mx-auto max-w-screen px-3 md:px-10 h-20 md:h-22.5 flex items-center justify-between bg-(--primary-l) dark:bg-(--bg-d) relative z-2">
           
-          {/* Logo */}
-          <div className="h-12.5">
-            <Link href="/">
-            <Image
-              src={logoLight}
-              alt="Logo TopClassTrans"
-              height={48}
-              className="h-12 dark:hidden"
-              priority
-            />
-            <Image
-              src={logoDark}
-              alt="Logo Zervired"
-              height={48}
-              className="h-12 hidden dark:block"
-              priority
-            />
-            </Link>
-          </div>
+          <Logo className='scale-95'/>
 
-          {!isMobile && ( 
-              
-              <ProvidersSearch/>
-            
-          )}
-          
+          {!isMobile && (              
+              <ProvidersSearch/>           
+          )}        
 
-          <div className="flex me-3 me-md-0 ms-md-3 gender-toggler flex-row-reverse">                          
+          <div className="hidden md:flex me-3 me-md-0 ms-md-3 gender-toggler flex-row-reverse">                          
             <a href="#" className="bg-[#eb0063] rounded-r-md text-white flex justify-center items-center text-base h-9 w-12 trans" aria-label="Acompañantes transgenero"><FontAwesomeIcon icon={faTransgender} /></a>
             <a href="https://girls.topclassclub.com" className="bg-(--blur-light-bg)/20 hover:bg-white/25 rounded-l-md text-white flex justify-center items-center text-base h-9 w-12 backdrop-blur-sm venus" aria-label="Acompañantes mujeres"><FontAwesomeIcon icon={faVenus} /></a> 
             <button className="bg-(--blur-light-bg)/20 hover:bg-white/25 rounded-md text-white flex justify-center items-center text-base h-9 w-12 me-4 cursor-pointer backdrop-blur-sm"><FontAwesomeIcon icon={faShoppingBag} /></button> 
@@ -67,7 +47,7 @@ export default function Header() {
 
           <button
             onClick={() => setOpen(!open)}
-            className="mobile-menu-btn md:hidden text-xl w-13 h-13 flex items-center justify-center"
+            className="mobile-menu-btn md:hidden -me-3 text-xl w-13 h-13 flex items-center justify-center"
             aria-label="Toggle menu"
           >
             <FontAwesomeIcon icon={open ? faXmark : faBars} />
@@ -77,7 +57,7 @@ export default function Header() {
         {/* Mobile menu */}
         <div
           className={`
-            md:hidden
+            hidden
             absolute z-1 -top-full left-0 w-full h-[calc(100vh-100px)] pt-12.5 text-center
             gradient
             transition-all duration-300 ease-out

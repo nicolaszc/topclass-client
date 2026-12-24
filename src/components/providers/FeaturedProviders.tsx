@@ -60,36 +60,40 @@ export default function FeaturedProviders({
   }
 
   return (
-    <div className={cn(context === 'section' ? 'mx-auto max-w-7xl pt-12.5 pb-4 px-6' : '')}>
-      <div className="-mx-6 md:mx-0 overflow-x-auto scrollbar-hide snap-x snap-mandatory md:overflow-visible">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={safeBatch}
-            initial={canRotate ? { opacity: 0 } : false}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease: 'easeInOut' }}
-            className={cn(
-              'flex gap-6 px-6 md:grid',
-              GRID_COLS_CLASS[count] ?? 'md:grid-cols-9',
-              'md:gap-6 md:px-0'
-            )}
-          >
-            {visible.map((provider) => (
-              <div
-                key={provider.id}
-                className="min-w-[70%] snap-start md:min-w-0"
-              >
-                <ProviderCard provider={provider} featured />
-              </div>
-            ))}
-          </motion.div>
-        </AnimatePresence>
+    <>
+      <div className={cn(context === 'section' ? 'mx-auto max-w-7xl pt-10 px-3 md:px-6 overflow-x-auto scrollbar-hide' : '')}>
+        <div className="overflow-x-visible snap-x snap-mandatory">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={safeBatch}
+              initial={canRotate ? { opacity: 0 } : false}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4, ease: 'easeInOut' }}
+              className={cn(
+                'flex md:grid',
+                GRID_COLS_CLASS[count] ?? 'md:grid-cols-9',
+                'md:gap-6 md:px-0'
+              )}
+            >
+              {visible.map((provider) => (
+                <div
+                  key={provider.id}
+                  className="provider-mood snap-start min-w-29 last:min-w-28 md:min-w-0 pe-4 last:pe-3"
+                >
+                  <ProviderCard provider={provider} featured />
+                </div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        
       </div>
 
       {canRotate && (
         <div
-          className="mt-4 flex items-center justify-center gap-1"
+          className="my-4 flex items-center justify-center gap-1"
           role="tablist"
           aria-label="Tandas de moods"
         >
@@ -118,6 +122,6 @@ export default function FeaturedProviders({
           })}
         </div>
       )}
-    </div>
+    </>
   )
 }

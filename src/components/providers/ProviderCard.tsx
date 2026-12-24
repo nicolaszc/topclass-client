@@ -150,10 +150,10 @@ export default function ProviderCard({ provider, featured = false, background = 
                 href={whatsappContactUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pointer-events-auto hover:scale-[1.05] transition-all duration-500"
+                className="block w-full pointer-events-auto hover:scale-[1.05] transition-all duration-500"
               >
-                <h3 className="font-normal text-base flex justify-center items-center">
-                  <FontAwesomeIcon icon={faWhatsapp} className="text-xl text-[#25D366] me-1" />
+                <h3 className="font-normal text-sm md:text-base flex justify-center items-center whitespace-nowrap">
+                  <FontAwesomeIcon icon={faWhatsapp} className="text-xl text-[#25D366] md:me-1" />
                   {name}
                 </h3>
               </a>
@@ -198,7 +198,7 @@ export default function ProviderCard({ provider, featured = false, background = 
                   onClick={() => setActiveTab('price')}
                   aria-label={`Precio de ${name}: $${formatPrice(price)} por hora`}
                   className={cn(
-                    'px-2.5 flex justify-center items-center text-xs font-light h-6.75 ms-px cursor-pointer transition-colors duration-200',
+                    'px-2.5 hidden md:flex justify-center items-center text-xs font-light h-6.75 ms-px cursor-pointer transition-colors duration-200',
                     activeTab === 'price' ? 'bg-neutral-950/30' : 'bg-neutral-950/30 hover:bg-neutral-950/30'
                   )}
                 >

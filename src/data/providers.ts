@@ -371,7 +371,7 @@ export const providers: Provider[] = [
     phone: '56965431235',
     availability: 'green',
     categories: ['servicio','contenido'],
-    services: [],
+    services: ['oral'],
     featured: false,
     priceFrom: 120000,
     image: 'https://trans.topclassclub.com/wp-content/uploads/2025/04/1080w2-1-1-350x350.jpg',

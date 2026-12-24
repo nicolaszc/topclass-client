@@ -53,13 +53,10 @@ const remaining = providers.length - visible
 const hasMore = remaining > 1
 
   return (
-    <div className="mx-auto max-w-7xl px-6 pt-8 pb-16 flex flex-wrap">
+    <div className="mx-auto max-w-7xl px-3 md:px-6 pt-8 pb-16 flex flex-wrap">
       
-      {/* {title && (
-        <h2 className="inline-block mb-8  basis-full w-full md:w-auto text-2xl font-semibold bg-s-fade">
-          {title} ({providers.length})
-        </h2>
-      )} 
+      {title && (
+     
       <SectionTitle className={''} title={
           <>
             {title}
@@ -68,9 +65,10 @@ const hasMore = remaining > 1
             </span>
           </>
         } 
-      /> */}
-      
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 basis-full">
+      /> 
+       )} 
+       
+      <div className="grid gap-2 md:gap-3 grid-cols-2 md:grid-cols-4 lg:grid-cols-5 basis-full">
 
         {/* PROVIDERS */}
         {shown.map(provider => (

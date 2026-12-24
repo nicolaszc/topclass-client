@@ -21,7 +21,7 @@ interface Props {
 export default function Dock({ intersect }: Props) {
   const { state, actions } = useUI()
   const { visible, isMobile } = useUIVisible(intersect)
-
+  const peek = state.mobileSearchPeek
   const open = state.dockOpen
   //const searchOpen = state.advancedSearchOpen
   // Sentinel: SOLO controla hint (peek) en mobile, con gates anti-flash
@@ -86,7 +86,7 @@ const advancedJustToggled = prevAdvancedOpen !== undefined && prevAdvancedOpen !
   
   
   const dockY = advancedOpen
-  ? "translate-y-[-70%]"         
+  ? "translate-y-[-35%]"         
   : open
     ? "translate-y-[20%]"
     : "translate-y-0"
@@ -130,7 +130,7 @@ useEffect(() => {
     <div
       id="dock"
       className={cn(
-        'flex flex-col fixed bottom-[15%] end-0 z-50',
+        'flex flex-col fixed bottom-[11%] md:bottom-[15%] inset-e-0 z-50',
         'transition-transform ease-out',
         dockY
       )}
@@ -186,11 +186,13 @@ useEffect(() => {
 
       {/* SEARCH BUTTON (mobile + desktop) */}
       <button
-        className={cn('duration-200 text-[1rem] translate-x-0 opacity-100')}
+        className={cn('duration-200 text-[1rem] flex ',
+            peek ? 'translate-x-full pointer-events-none' : 'translate-x-0 pointer-events-auto',
+        )}
         onClick={() => actions.openSearchFromDock()}
         aria-label="Open Search"
       >
-        <FontAwesomeIcon icon={faSliders} />
+        <FontAwesomeIcon icon={!isMobile ? faSliders : faSearch} />
       </button>
     </div>
   )

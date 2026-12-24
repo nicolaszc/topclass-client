@@ -175,7 +175,7 @@ const SuggestionsContent = React.memo(function SuggestionsContent({
       {/* Providers */}
       {suggestions.providers.length > 0 && (
         <div className='py-4'>
-          <div className="px-6 py-2 text-xs opacity-75 font-normal">Especialistas</div>
+          <div className="px-6 py-2 text-xs opacity-75 font-normal">Modelos</div>
           {suggestions.providers.map(p => (
             <div
               key={p.id}
@@ -366,15 +366,15 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
   const listRef = useIOSBoundaryScrollLock(state.mobileSearchOpen)
   const onPickService = useCallback((s: string) => {
   router.push(`/search?q=${encodeURIComponent(s)}`)
-}, [router])
+  }, [router])
 
-const onPickLocation = useCallback((l: string) => {
-  router.push(`/search?q=${encodeURIComponent(l)}`)
-}, [router])
+  const onPickLocation = useCallback((l: string) => {
+    router.push(`/search?q=${encodeURIComponent(l)}`)
+  }, [router])
 
-const onPickProvider = useCallback((slug: string) => {
-  router.push(`/modelo/${slug}`)
-}, [router])
+  const onPickProvider = useCallback((slug: string) => {
+    router.push(`/modelo/${slug}`)
+  }, [router])
 
 
 
@@ -416,7 +416,12 @@ const onPickProvider = useCallback((slug: string) => {
         className={cn("px-6 py-2 cta-bg rounded-r-full rounded-l-none basis-1/3 cursor-pointer"
         )}
         >
+        {!isMobile &&(
         <FontAwesomeIcon icon={faMagnifyingGlass} />
+        )}
+        {isMobile &&(
+        <span>Buscar</span>
+        )}
       </button>
 
        

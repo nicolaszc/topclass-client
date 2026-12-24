@@ -26,7 +26,8 @@ export default async function SearchPage({ searchParams }: Props) {
     normalize(p.title).includes(query) || 
     normalize(p.description).includes(query) || 
     p.services.some(s => normalize(s).includes(query)) || 
-    p.categories.some(c => normalize(c).includes(query)) 
+    p.categories.some(c => normalize(c).includes(query)) ||
+    normalize(p.location).includes(query)
   )
 
   return (

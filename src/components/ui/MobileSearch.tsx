@@ -54,7 +54,7 @@ export default function MobileSearch({ className }: Props) {
     // Mantengo tu comportamiento para probar tal cual:
     // - open => 50 (ajusta luego si quieres 0)
     // - peek => vh - peekHeight
-    if (open) return 50
+    if (open) return 72
     if (!peek) return vh
 
     const peekHeight = contentHeight
@@ -134,7 +134,7 @@ export default function MobileSearch({ className }: Props) {
 
         {/* Backdrop FULL (siempre parte en 0 visual) */}
         <div className={cn(
-          "absolute inset-0 bg-(--primary-d)/60 backdrop-blur transition-opacity duration-600 ",
+          "absolute inset-0 bg-(--blur-light-bg)/15 backdrop-blur-sm transition-opacity duration-600 ",
           open ? "opacity-100" : "opacity-0 pointer-events-none")}  
           onPointerDown={(e) => e.stopPropagation()}
           onClick={(e) => {
@@ -148,8 +148,8 @@ export default function MobileSearch({ className }: Props) {
             "relative h-full",
             "transition-transform-color duration-500", 
             "pointer-events-auto",
-            peek && "bg-(--primary-d)/20 dark:bg-white/10 backdrop-blur",
-            open && "bg-(--primary-d)/0 dark:bg-white/0"
+            peek && "bg-(--blur-light-bg)/15 backdrop-blur-sm",
+            open && "bg-(--blur-light-bg)/0"
           )}
           style={{
             translate: `0 ${translateY}px`,
@@ -173,15 +173,15 @@ export default function MobileSearch({ className }: Props) {
                 )
                 }}
                 className={cn(
-                  "flex items-center justify-center absolute z-60 w-11 h-13 -top-6.75 end-0",
+                  "flex items-center justify-center absolute z-60 w-9 h-13 -top-6.5 end-0",
                   peek ? "opacity-100 delay-100 duration-400" : "opacity-0 delay-100 duration-400 pointer-events-none"         
                 )}
                 aria-label="Dismiss hint"
               >
-              <div className="btn-close rounded-full w-7.5! h-7.5! overflow-hidden relative">
-              <span className="backdrop-blur absolute top-0 left-0 w-7.5! h-4! bg-(--primary-d)/15 dark:bg-white/5"></span>
-              <span className="flex items-center justify-center w-7.5! h-7.5!">
-                <FontAwesomeIcon icon={faXmark} className="w-3.75! h-3.75!" />
+              <div className="btn-close rounded-full w-6.5! h-6.5! overflow-hidden relative">
+              <span className="backdrop-blur-sm absolute top-0 left-0 w-6.5! h-3.25! bg-(--blur-light-bg)/10"></span>
+              <span className="flex items-center justify-center w-6.5! h-6.5!">
+                <FontAwesomeIcon icon={faXmark} className="w-3.25! h-3.25!" />
               </span>
             </div>
           </button>
@@ -211,7 +211,7 @@ export default function MobileSearch({ className }: Props) {
             )}
             >
               <div className={cn("input relative rounded-r-none search-input basis-2/3 text-sm pt-2.5 pb-1.75 bg-white/40 dark:bg-white/20 backdrop-blur")}>
-                <span className="text-(--primary-d)/60">¿Qué servicio buscas?</span>
+                <span className="text-black/60">¿Qué modelo buscas?</span>
                 <FontAwesomeIcon icon={faCircleArrowUp} className="absolute right-0 px-2 text-[20px]"/>
               </div>
 

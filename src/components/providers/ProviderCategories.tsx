@@ -1,7 +1,5 @@
 import Link from 'next/link'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { CATEGORIES } from '@/constants/categories'
-import { ICON_MAP } from '@/constants/icon-map'
 import SectionTitle  from '@/components/ui/SectionTitle'
 import { cn } from '@/lib/utils'
 interface Props{
@@ -20,7 +18,7 @@ export default function ProviderCategories({context}: Props) {
         <div className="flex gap-6 px-6 md:grid md:grid-cols-4 md:gap-6 md:px-0 w-full">
 
           {Object.entries(CATEGORIES).map(([slug, category]) => {
-            //const icon = ICON_MAP[category.icon]
+            
 
             return (
               <Link
@@ -35,10 +33,7 @@ export default function ProviderCategories({context}: Props) {
                   cta-bg
                 "
               >
-                {/* <FontAwesomeIcon
-                  icon={icon}
-                  className="text-(--primary-l)/70 dark:text-(--highlight-d)/70 text-5xl mb-3"
-                /> */}
+                
                 <p className="text-center font-light">{category.label}</p>
               </Link>
             )
