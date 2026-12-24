@@ -134,7 +134,7 @@ export default function MobileSearch({ className }: Props) {
 
         {/* Backdrop FULL (siempre parte en 0 visual) */}
         <div className={cn(
-          "absolute inset-0 bg-(--blur-light-bg)/15 backdrop-blur-sm transition-opacity duration-600 ",
+          "absolute inset-0 bg-(--blur-light-bg)/15 backdrop-blur-sm transition-opacity duration-600 overflow-x-hidden",
           open ? "opacity-100" : "opacity-0 pointer-events-none")}  
           onPointerDown={(e) => e.stopPropagation()}
           onClick={(e) => {
