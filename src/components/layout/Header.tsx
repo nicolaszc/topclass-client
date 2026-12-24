@@ -60,10 +60,10 @@ export default function Header() {
       {/* Mobile menu */}
         <div
           className={`
-            absolute z-80 top-0 left-0 w-full h-screen pt-12.5 text-center
+            absolute z-1 top-0 left-0 w-full h-screen pt-12.5 text-center
             gradient bg-black
             transition-all duration-300 ease-out
-            ${open ? 'translate-y-0' : '-translate-y-full pointer-events-none'}
+            ${open ? 'translate-y-0 z-80' : '-translate-y-full pointer-events-none'}
           `}
           data-mobile-menu
         >
