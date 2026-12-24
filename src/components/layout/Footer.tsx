@@ -30,14 +30,14 @@ export default function Footer() {
         </div>
       </section>
 
-      <section id="tcc-banner" className="w-full max-w-7xl mx-auto px-6 flex justify-between items-center h-22.5 max-h-22.5 bg-linear-[90deg,#9d0e4900_5%,#87053f_20%,#d5025a_47.5%,#dd357b_50%,#d5025a_57.5%,#87053f_80%,#9d0e4900_95%]">                                
+      <section id="tcc-banner" className="w-full max-w-7xl mx-auto px-6 flex justify-between items-center h-22.5 max-h-22.5 bg-linear-[90deg,#9d0e4900_5%,#87053f_20%,#d5025a_47.5%,#dd357b_50%,#d5025a_57.5%,#87053f_80%,#9d0e4900_95%] overflow-x-hidden">                                
           
         <Link href="https://topclassclub.com/" className="notranslate flex justify-center items-center h-20 max-h-20 w-full" translate="no">
           
           <Image src={topBanner} alt="banner" className="hidden md:block m-auto absolute h-20 max-h-20 mix-blend-luminosity grayscale" height={80} />
           <Image src={topBannerMobile} alt="banner" className="block md:hidden m-auto absolute h-20 max-h-20 mix-blend-luminosity grayscale opacity-50" height={80} />          
 
-          <h4 className="m-0 text-center text-white relative flex flex-col text-2xl font-light tracking-[4px] text-shadow-md md:text-shadow-none ">
+          <h4 className="m-0 text-center text-white relative flex flex-col text-xl md:text-2xl font-light tracking-[4px] text-shadow-md md:text-shadow-none ">
             <small className="block text-white/75 md:text-[#61042b]/75 text-xs font-normal tracking-widest">NightClub Online, foros y más</small>
             TopClassClub.com
           </h4>
