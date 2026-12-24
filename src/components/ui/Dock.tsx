@@ -130,7 +130,7 @@ useEffect(() => {
     <div
       id="dock"
       className={cn(
-        'flex flex-col fixed bottom-[11%] md:bottom-[15%] inset-e-0 z-50',
+        'flex flex-col fixed bottom-[9%] md:bottom-[15%] inset-e-0 z-50',
         'transition-transform ease-out',
         dockY
       )}

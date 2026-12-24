@@ -60,15 +60,21 @@ export default function Header() {
       {/* Mobile menu */}
         <div
           className={`
-            absolute z-1 top-0 left-0 w-full h-screen pt-12.5 text-center
-            gradient bg-black
+            absolute z-60 top-0 left-0 w-full h-screen text-center
+            gradient overscroll-none overflow-hidden pointer-events-none
             transition-all duration-300 ease-out
-            ${open ? 'translate-y-0 z-80' : '-translate-y-full pointer-events-none'}
+            ${open ? 'translate-y-0' : '-translate-y-full'}
           `}
           data-mobile-menu
         >
-          <nav className="flex flex-col gap-4 px-6 py-6 justify-center items-center">
-
+          <nav className="flex flex-col gap-4 px-6 py-6 justify-center items-center pointer-events-auto">
+<button
+            onClick={() => setOpen(!open)}
+            className="mobile-menu-btn md:hidden -me-3 text-xl w-13 h-13 flex items-center justify-center self-end"
+            aria-label="Toggle menu"
+          >
+            <FontAwesomeIcon icon={open ? faXmark : faBars} />
+          </button>
             <a
               href="#"
               className="w-full md:w-auto cta cta-bg"
@@ -84,7 +90,7 @@ export default function Header() {
             </a>
 
             <div className="mx-auto max-w-7xl px-6 pt-10 pb-2 mt-4 text-sm flex flex-col justify-between items-center dark:opacity-75">
-              <p className='text-base'><span className="font-semibold">Zervired</span>, el marketplace de servicios reales, para personas reales.</p>
+              
               <div className='rrss mt-4 mb-8 text-center'>
                 <p className='mb-1'>Siguenos en:</p>
                 <a className='w-8 h-8 text-2xl mx-3' aria-label="LinkedIn de Zervired">
@@ -97,7 +103,7 @@ export default function Header() {
                   <FontAwesomeIcon icon={faInstagram} />
                 </a>
               </div>      
-              <small>© {new Date().getFullYear()} Zervired</small>
+              <small>© {new Date().getFullYear()} 2026 TopClassClub - trans.topclassclub.com</small>
             </div>
 
           </nav>
