@@ -54,14 +54,16 @@ export default function Header() {
           </button>
         </div>
 
-        {/* Mobile menu */}
+        
+      </header>
+
+      {/* Mobile menu */}
         <div
           className={`
-            hidden
-            absolute z-1 -top-full left-0 w-full h-[calc(100vh-100px)] pt-12.5 text-center
-            gradient
+            absolute z-80 top-0 left-0 w-full h-screen pt-12.5 text-center
+            gradient bg-black
             transition-all duration-300 ease-out
-            ${open ? 'translate-y-50' : '-translate-y-full pointer-events-none'}
+            ${open ? 'translate-y-0' : '-translate-y-full pointer-events-none'}
           `}
           data-mobile-menu
         >
@@ -100,8 +102,6 @@ export default function Header() {
 
           </nav>
         </div>
-      </header>
-      
       
       
    </> 
