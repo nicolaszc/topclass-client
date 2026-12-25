@@ -79,12 +79,12 @@ const slides = chunkSlides(
               )} 
 
               <div>
-                <h1 className="text-3xl font-semibold bg-s-fade"><FontAwesomeIcon icon={icon} className='me-2' />{name}</h1>
-                <p className="mt-1 text-lg text-(--highlight-d) font-light bg-s-fade">{title}</p>
-                <p className="text-sm text-(--primary-l)/90 font-light bg-s-fade">{location}</p>
+                <h1 className="text-3xl font-semibold"><FontAwesomeIcon icon={icon} className='me-2' />{name}</h1>
+                <p className="mt-1 text-lg text-(--highlight-d) font-light">{title}</p>
+                <p className="text-sm text-(--primary-l)/90 font-light">{location}</p>
 
                 {provider.priceFrom && (
-                  <p className="mt-4 text-sm font-extralight bg-s-fade">
+                  <p className="mt-4 text-sm font-extralight">
                     <FontAwesomeIcon icon={faTag} className='me-1 text-lg' />Desde <span className='font-semibold text-2xl tracking-tight text-amber-500'>${formatPrice(price)}</span>
                   </p>
                 )}
@@ -92,7 +92,7 @@ const slides = chunkSlides(
             </div>
 
             <div className="mt-10">
-              <h2 className="mb-4 text-xl font-medium bg-s-fade">Servicios</h2>
+              <h2 className="mb-4 text-xl font-medium">Servicios</h2>
               <ul className="flex flex-wrap gap-3">
                 {services.map(service => (
                   <li
@@ -112,7 +112,7 @@ const slides = chunkSlides(
             
             {/* Description */}
             <div
-              className="space-y-4 txt bg-s-fade"
+              className="space-y-4 txt"
               dangerouslySetInnerHTML={{ __html: description }}
             />
                       
@@ -177,9 +177,7 @@ const slides = chunkSlides(
         <RelatedProviders />
       </section>
       
-      <section className='relative z-1 mt-16'>
-              <Steps />
-      </section>
+     
     </>
   )
 }

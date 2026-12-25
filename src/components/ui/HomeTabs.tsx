@@ -10,10 +10,10 @@ const { visible, isMobile } = useUIVisible(intersect)
 const peek = state.mobileSearchPeek
 const advancedOpen = state.advancedSearchOpen
 const tabY = advancedOpen
-  ? "translate-y-[-415%]"
+  ? "translate-y-[-530%]"
   : "translate-y-0"
   return (
-      <div className={cn('fixed bottom-[25%] md:top-[60%] left-0 z-50 rotate-90 origin-bottom-left', 
+      <div className={cn('fixed bottom-[25%] md:bottom-[30%] left-0 z-50 rotate-90 origin-bottom-left', 
         'transition-transform ease-out',
         isMobile ? 'translate-y-0' : tabY)}>
         <button className="hidden md:inline-block px-4 h-9 bg-(--blur-light-bg)/15 hover:bg-white/25 text-white text-xs font-extralight rounded-t-md cursor-pointer backdrop-blur-sm">

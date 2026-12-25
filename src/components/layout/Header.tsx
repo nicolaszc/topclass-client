@@ -60,15 +60,17 @@ export default function Header() {
       {/* Mobile menu */}
         <div
           className={`
-            absolute z-60 top-0 left-0 w-full h-screen text-center
+            fixed z-70 top-0 left-0 w-full h-screen text-center
             gradient overscroll-none overflow-hidden pointer-events-none
             transition-all duration-300 ease-out
             ${open ? 'translate-y-0' : '-translate-y-full'}
           `}
           data-mobile-menu
         >
-          <nav className="flex flex-col gap-4 px-6 py-6 justify-center items-center pointer-events-auto">
-<button
+          <nav className="flex flex-col gap-4 px-6 py-6 justify-between items-center pointer-events-auto h-full">
+          
+          <div className="flex flex-col items-center w-full">
+          <button
             onClick={() => setOpen(!open)}
             className="mobile-menu-btn md:hidden -me-3 text-xl w-13 h-13 flex items-center justify-center self-end"
             aria-label="Toggle menu"
@@ -77,18 +79,21 @@ export default function Header() {
           </button>
             <a
               href="#"
-              className="w-full md:w-auto cta cta-bg"
+              className="w-full md:w-auto cta cta-bg mt-4"
             >
               Login / Publicar servicio
             </a>
 
           <a
               href="#"
-              className="w-full md:w-auto cta cta-ol bg-transparent"
+              className="w-full md:w-auto cta bg-(--blur-light-bg)/15 backdrop-blur-sm mt-4"
             >
               Registrarse
             </a>
+            </div>
 
+            <Logo className='scale-95 mt-12'/>
+            
             <div className="mx-auto max-w-7xl px-6 pt-10 pb-2 mt-4 text-sm flex flex-col justify-between items-center dark:opacity-75">
               
               <div className='rrss mt-4 mb-8 text-center'>

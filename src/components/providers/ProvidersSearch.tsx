@@ -194,9 +194,9 @@ const SuggestionsContent = React.memo(function SuggestionsContent({
         <button
           onClick={onSubmit}
           className={cn(
-            'w-full text-center uppercase px-4 py-2 font-normal cursor-pointer md:w-42 md:rounded-full text-(--primary-d) dark:text-white md:text-white md:dark:text-(--primary-d) md:px-8',
-            'bg-(--primary-l)/90 dark:bg-[#143450] md:bg-(--blur-light-bg)/15',
-            'md:hover:bg-white/25'
+            'w-full text-center uppercase md:px-8 py-2 font-normal cursor-pointer md:w-42 md:rounded-full text-white',
+            'bg-(--blur-light-bg)/15',
+            'hover:bg-white/25'
           )}
         >
           Ver todos

@@ -32,7 +32,6 @@ export default function AdvabcedSearch({ className}: Props) {
       className={cn(
         "fixed bottom-0 inset-x-0 max-w-full overflow-x-clip overflow-y-visible pb-[env(safe-area-inset-bottom)] z-60",
         "transition-all duration-500 ease-out",
-        "", 
         open
         ? "translate-y-0 opacity-100 via-d"
         : "translate-y-full opacity-0 pointer-events-none",
