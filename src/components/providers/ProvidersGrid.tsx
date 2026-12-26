@@ -3,14 +3,10 @@
 import { useState } from 'react'
 import ProviderCard from '@/components/providers/ProviderCard'
 import type { Provider } from '@/interfaces/provider'
-
-import Image from 'next/image'
-import logoLight from '@/assets/logo/logo-tct-light.svg'
-import logoDark from '@/assets/logo/logo-tct-dark.svg'
 import SectionTitle  from '@/components/ui/SectionTitle'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faSquarePlus } from '@fortawesome/free-solid-svg-icons'
-
+import Logo from '@/components/ui/Logo'
 interface Props {
   providers: Provider[],
   title?: string
@@ -91,21 +87,8 @@ const hasMore = remaining > 1
               shake-element
             "
           >
-            <Image
-              src={logoLight}
-              alt="Logo TopClass"
-              height={30}
-              className="h-9 w-auto mb-12 opacity-80 dark:hidden"
-              priority
-            />  
+            <Logo className='scale-75 mb-8'/>
 
-            <Image
-              src={logoLight}
-              alt="Logo TopClass"
-              height={30}
-              className="h-9 w-auto mb-12 opacity-80 hidden dark:block"
-              priority
-            />
             <div className='flex text-white/80'> 
               <FontAwesomeIcon icon={faSquarePlus} className="text-xl me-1" />
               Ver más modelos
