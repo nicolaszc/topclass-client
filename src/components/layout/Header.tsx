@@ -61,14 +61,14 @@ export default function Header() {
           `}
           data-mobile-menu
         >
-          <nav className="flex flex-col gap-4 px-6 py-6 justify-between items-center pointer-events-auto h-full">
+          <nav className="flex flex-col gap-4 px-6 pb-6 justify-between items-center pointer-events-auto h-full">
             
             
 
             <div className="flex flex-col items-center w-full">
               <button
                 onClick={() => setOpen(!open)}
-                className="mobile-menu-btn md:hidden -me-3 text-xl w-13 h-13 flex items-center justify-center self-end"
+                className="mobile-menu-btn md:hidden -me-6 mb-12 text-xl w-13 h-13 flex items-center justify-center self-end"
                 aria-label="Toggle menu"
               >
                 <FontAwesomeIcon icon={open ? faXmark : faBars} />
@@ -93,7 +93,7 @@ export default function Header() {
 
             <Logo className='scale-95 mt-12'/>
             
-            <div className="mx-auto max-w-7xl px-6 pt-10 pb-2 mt-4 mb-20 text-sm flex flex-col justify-between items-center dark:opacity-75">
+            <div className="mx-auto max-w-7xl px-6 pt-10 pb-2 mt-4 mb-12 text-sm flex flex-col justify-between items-center dark:opacity-75">
               
               <div className='rrss mt-4 mb-8 text-center'>
                 <p className='mb-1'>Siguenos en:</p>
