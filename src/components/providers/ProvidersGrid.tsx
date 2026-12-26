@@ -75,11 +75,11 @@ const hasMore = remaining > 1
         {hasMore && (
           <button
             onClick={() => setVisible(v => computeNextVisible(v))}
-            className="bg-linear-to-t gradient via-none theme-shadow theme-card flex flex-col items-center justify-center min-h-48 text-sm text-white shake-element">
+            className="bg-linear-to-t gradient via-none theme-shadow theme-card flex flex-col items-center justify-center md:min-h-48 text-white shake-element overflow-hidden">
               
-            <Logo className='scale-60 md:scale-75 mb-8'/>
+            <Logo className='scale-60 md:scale-80 mb-8 no-sparkle'/>
 
-            <div className='flex text-white/80'> 
+            <div className='flex text-sm text-white/80'> 
               <FontAwesomeIcon icon={faSquarePlus} className="text-xl me-1" />
               Ver más modelos
             </div>

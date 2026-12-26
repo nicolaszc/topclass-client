@@ -29,7 +29,9 @@ export default function Header() {
       >
         <div className="mx-auto max-w-screen px-3 md:px-10 h-20 md:h-22.5 flex items-center justify-between bg-(--primary-l) dark:bg-(--bg-d) relative z-2">
           
-          <Logo className='scale-95'/>
+          <Link href="/">
+            <Logo className='scale-95'/>
+          </Link>
 
           {!isMobile && (   
             <>          
@@ -91,7 +93,9 @@ export default function Header() {
               </Link>
             </div>
 
-            <Logo className='scale-95 mt-12'/>
+            <Link href="/">
+              <Logo className='scale-95 mt-12'/>
+            </Link>
             
             <div className="mx-auto max-w-7xl px-6 pt-10 pb-2 mt-4 mb-12 text-sm flex flex-col justify-between items-center dark:opacity-75">
               

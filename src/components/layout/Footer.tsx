@@ -90,10 +90,10 @@ export default function Footer() {
             </a>
           </div>  
 
-          <Logo className='scale-80 mb-12'/>
-
+          <Link href="/">
+              <Logo className='scale-80 mb-12'/>
+          </Link>
           
-
           <div className="w-full flex flex-col md:flex-row items-center justify-center mb-12 md:mb-3 text-center text-sm font-normal">
             <a href="#" className="md:px-4 d-block md:inline-block mt-3 md:mt-0 text-white">Términos y condiciones</a><span className="hidden md:inline-block text-white">|</span>
             <a href="#" className="md:px-4block md:inline-block mt-3 md:mt-0 text-white">Política de privacidad</a><span className="hidden md:inline-block text-white">|</span>
