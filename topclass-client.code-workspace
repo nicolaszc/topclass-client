@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../Local Sites/tc-theme-plugin"
+		},
+		{
+			"path": "../Local Sites/tc-plugins"
+		}
+	],
+	"settings": {}
+}
