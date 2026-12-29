@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faCircle,
+  faCreditCard,
   faLocationDot,
   faTag,
 } from '@fortawesome/free-solid-svg-icons'
@@ -65,6 +66,7 @@ export default function ProviderProfile({
     phoneFormatted,
     availability,
     priceFrom: price,
+    onlinePayment,
     image,
     description,
     rank = 0,
@@ -184,17 +186,31 @@ export default function ProviderProfile({
                   </p>
                 )}
 
-                {whatsappUrl && (
-                  <div className="pt-2">
-                    <a
-                      href={whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex w-full md:w-auto items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#199045]"
-                    >
-                      <FontAwesomeIcon icon={faWhatsapp} className="text-lg" />
-                      <span>{phoneFormatted || phone}</span>
-                    </a>
+                {(whatsappUrl || (onlinePayment && price && price > 0)) && (
+                  <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 pt-2">
+                    {whatsappUrl && (
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#199045]"
+                      >
+                        <FontAwesomeIcon icon={faWhatsapp} className="text-lg" />
+                        <span>{phoneFormatted || phone}</span>
+                      </a>
+                    )}
+
+                    {onlinePayment && price && price > 0 && (
+                      <button
+                        type="button"
+                        data-online-payment="true"
+                        data-provider-id={provider.id}
+                        className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-(--highlight-d) px-5 py-2.5 text-sm font-semibold text-[#041926] transition hover:brightness-110 cursor-pointer"
+                      >
+                        <FontAwesomeIcon icon={faCreditCard} className="text-base" />
+                        <span>Pagar servicio</span>
+                      </button>
+                    )}
                   </div>
                 )}
               </div>

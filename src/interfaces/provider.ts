@@ -33,6 +33,8 @@ export interface Provider {
   availability?: ProviderAvailability
   services: string[]
   priceFrom?: number
+  onlinePayment?: boolean
+  serviceProductId?: number | null
   image?: string | null
   categories: string[]
   featured?: boolean
