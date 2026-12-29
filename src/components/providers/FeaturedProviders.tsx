@@ -1,10 +1,12 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import ProviderCard from '@/components/providers/ProviderCard'
+import MoodViewerModal from '@/components/providers/MoodViewerModal'
 import { providers as defaultProviders } from '@/data/providers'
 import type { Provider } from '@/interfaces/provider'
+import type { ProviderMoodEntry } from '@/interfaces/home'
 import { cn } from '@/lib/utils'
 
 const GRID_COLS_CLASS: Record<number, string> = {
@@ -23,40 +25,73 @@ interface Props {
   count?: number
   context?: string
   items?: Provider[]
+  moodEntries?: ProviderMoodEntry[]
+  imageDurationSec?: number
+  videoMaxDurationSec?: number
   rotateIntervalMs?: number
+}
+
+function moodEntryToCardProvider(entry: ProviderMoodEntry): Provider {
+  return {
+    id: entry.providerId,
+    slug: entry.slug,
+    name: entry.name,
+    title: entry.name,
+    location: entry.location,
+    availability: entry.availability,
+    image: entry.image,
+    services: [],
+    categories: [],
+    description: '',
+    featured: true,
+  }
 }
 
 export default function FeaturedProviders({
   count = 9,
   context,
   items,
+  moodEntries,
+  imageDurationSec = 7,
+  videoMaxDurationSec = 15,
   rotateIntervalMs,
 }: Props) {
-  const pool = items ?? defaultProviders.filter((p) => p.featured)
+  const hasMoods = Boolean(moodEntries && moodEntries.length > 0)
+
+  const pool = useMemo<Provider[]>(() => {
+    if (moodEntries && moodEntries.length > 0) {
+      return moodEntries.map(moodEntryToCardProvider)
+    }
+    return items ?? defaultProviders.filter((p) => p.featured)
+  }, [moodEntries, items])
+
   const [batchIndex, setBatchIndex] = useState(0)
+  const [activeMoodIndex, setActiveMoodIndex] = useState<number | null>(null)
 
   const totalBatches = pool.length > 0 ? Math.ceil(pool.length / count) : 0
   const canRotate = Boolean(rotateIntervalMs && rotateIntervalMs > 0 && totalBatches > 1)
+  const isViewerOpen = activeMoodIndex !== null
 
   useEffect(() => {
-    if (!canRotate || !rotateIntervalMs) return
+    if (!canRotate || !rotateIntervalMs || isViewerOpen) return
 
     const timer = window.setInterval(() => {
       setBatchIndex((prev) => (prev + 1) % totalBatches)
     }, rotateIntervalMs)
 
     return () => window.clearInterval(timer)
-  }, [canRotate, rotateIntervalMs, totalBatches, batchIndex])
+  }, [canRotate, rotateIntervalMs, totalBatches, batchIndex, isViewerOpen])
 
   if (pool.length === 0) return null
 
   const safeBatch = totalBatches > 0 ? batchIndex % totalBatches : 0
   const start = safeBatch * count
-  let visible = pool.slice(start, start + count)
 
-  // Wrap around when the last batch is shorter than `count` so the row stays full
-  if (visible.length < count && pool.length >= count) {
-    visible = [...visible, ...pool.slice(0, count - visible.length)]
+  const visibleSlots: Array<{ provider: Provider; poolIndex: number }> = []
+  const take = Math.min(count, pool.length)
+  for (let offset = 0; offset < take; offset++) {
+    const poolIndex = (start + offset) % pool.length
+    visibleSlots.push({ provider: pool[poolIndex], poolIndex })
   }
 
   return (
@@ -76,19 +111,21 @@ export default function FeaturedProviders({
                 'md:gap-6 md:px-0'
               )}
             >
-              {visible.map((provider) => (
+              {visibleSlots.map(({ provider, poolIndex }, slotIdx) => (
                 <div
-                  key={provider.id}
+                  key={`${provider.id}-${slotIdx}`}
                   className="provider-mood snap-start min-w-29 last:min-w-28 md:min-w-0 pe-4 last:pe-3"
                 >
-                  <ProviderCard provider={provider} featured />
+                  <ProviderCard
+                    provider={provider}
+                    featured
+                    onMoodClick={hasMoods ? () => setActiveMoodIndex(poolIndex) : undefined}
+                  />
                 </div>
               ))}
             </motion.div>
           </AnimatePresence>
         </div>
-
-        
       </div>
 
       {canRotate && (
@@ -121,6 +158,23 @@ export default function FeaturedProviders({
             )
           })}
         </div>
+      )}
+
+      {hasMoods && moodEntries && activeMoodIndex !== null && (
+        <MoodViewerModal
+          entries={moodEntries}
+          activeProviderIndex={activeMoodIndex}
+          imageDurationSec={imageDurationSec}
+          videoMaxDurationSec={videoMaxDurationSec}
+          onProviderChange={(nextIdx) => {
+            setActiveMoodIndex(nextIdx)
+            const nextBatch = Math.floor(nextIdx / count)
+            if (nextBatch !== safeBatch) {
+              setBatchIndex(nextBatch)
+            }
+          }}
+          onClose={() => setActiveMoodIndex(null)}
+        />
       )}
     </>
   )

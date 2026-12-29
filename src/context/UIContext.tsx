@@ -16,6 +16,7 @@ import useIsMobile from "@/hooks/useIsMobile"
 import useViewportSize from "@/hooks/useViewportSize"
 import { useIntersection } from "@/hooks/useIntersection"
 import type { ProviderServiceOption } from "@/interfaces/provider"
+import type { HeroBannerSlide } from "@/interfaces/home"
 
 export type IntersectWhen = "in" | "out"
 
@@ -83,6 +84,9 @@ type UIState = {
 
   // Shopping cart item count (controls header cart button visibility)
   cartCount: number
+
+  // Dynamic hero banners composed for the Home page
+  homeHeroSlides: HeroBannerSlide[] | null
 }
 
 type UIActions = {
@@ -126,6 +130,9 @@ type UIActions = {
 
   // Shopping cart item count
   setCartCount: React.Dispatch<React.SetStateAction<number>>
+
+  // Dynamic hero banners composed for the Home page
+  setHomeHeroSlides: React.Dispatch<React.SetStateAction<HeroBannerSlide[] | null>>
 
   //setVisualViewportHeight(h: number | null)
 }
@@ -500,6 +507,7 @@ const notifyDockSettled = useCallback(() => {
   const [mapModal, setMapModal] = useState<MapModalTarget | null>(null)
   const [profileStickyBar, setProfileStickyBar] = useState<ProfileStickyBarData | null>(null)
   const [cartCount, setCartCount] = useState(0)
+  const [homeHeroSlides, setHomeHeroSlides] = useState<HeroBannerSlide[] | null>(null)
 
   const openMapModal = useCallback((target: MapModalTarget) => {
     setMapModal(target)
@@ -577,6 +585,7 @@ const notifyDockSettled = useCallback(() => {
       mapModal,
       profileStickyBar,
       cartCount,
+      homeHeroSlides,
     }),
     [
       isMobile,
@@ -596,6 +605,7 @@ const notifyDockSettled = useCallback(() => {
       mapModal,
       profileStickyBar,
       cartCount,
+      homeHeroSlides,
     ]
   )
 
@@ -625,6 +635,7 @@ const notifyDockSettled = useCallback(() => {
       closeMapModal,
       setProfileStickyBar,
       setCartCount,
+      setHomeHeroSlides,
     }),
     [
       registerRules,

@@ -18,6 +18,7 @@ interface Props {
   featured?: boolean
   background ?: boolean
   priority?: boolean
+  onMoodClick?: () => void
 }
 
 const SHARE_BASE_URL = 'https://trans.topclassclub.com'
@@ -28,7 +29,7 @@ const AVAILABILITY_META: Record<ProviderAvailability, { label: string; colorClas
   red: { label: 'No disponible', colorClass: 'text-red-500' },
 }
 
-export default function ProviderCard({ provider, featured = false, background = true, priority = false }: Props) {
+export default function ProviderCard({ provider, featured = false, background = true, priority = false, onMoodClick }: Props) {
   const [activeTab, setActiveTab] = useState<CardActionTab>('location')
   const { actions } = useUI()
 
@@ -81,35 +82,51 @@ export default function ProviderCard({ provider, featured = false, background = 
     <>
       {featured?(
         <article className="hover:scale-[1.05] transition-all duration-500 cursor-pointer text-center isolate">
-          <Link href={`/modelo/${slug}`}>
-          
-            <div className="relative flex justify-center theme-shadow transition-all duration-500 cursor-pointer">
-              <div className="relative w-25 h-25 rounded-full bg-white dark:bg-white p-1.25">
-                {image ? (
-                  <Image
-                    src={image}
-                    alt={name}
-                    width={90}
-                    height={90}
-                    unoptimized
-                    className="h-22.5 w-22.5 rounded-full object-cover mask-radial-at-top-left mask-radial-[40px]"
-                  />
-                ) : (
-                  <div className="h-22.5 w-22.5 rounded-full bg-gray-200/60 dark:bg-gray-200/10 text-(--text-secondary-ligth-color) flex items-center justify-center text-4xl font-semibold">
-                    {name.charAt(0)}
-                  </div>
-                )} 
-                
-                <span
-                  className="rounded-full w-7 h-7 flex justify-center items-center text-lg font-medium leading-1 tracking-1 text-[#041926] bg-white absolute right-0 bottom-0"
-                >
-                  +
-                </span>               
-              </div>
-            </div>
-            <p className="text-xs leading-4 h-8 line-clamp-2 font-thin text-white mt-4">{name}</p>
+          {(() => {
+            const inner = (
+              <>
+                <div className="relative flex justify-center theme-shadow transition-all duration-500 cursor-pointer">
+                  <div className="relative w-25 h-25 rounded-full bg-white dark:bg-white p-1.25">
+                    {image ? (
+                      <Image
+                        src={image}
+                        alt={name}
+                        width={90}
+                        height={90}
+                        unoptimized
+                        className="h-22.5 w-22.5 rounded-full object-cover mask-radial-at-top-left mask-radial-[40px]"
+                      />
+                    ) : (
+                      <div className="h-22.5 w-22.5 rounded-full bg-gray-200/60 dark:bg-gray-200/10 text-(--text-secondary-ligth-color) flex items-center justify-center text-4xl font-semibold">
+                        {name.charAt(0)}
+                      </div>
+                    )}
 
-          </Link>
+                    <span
+                      className="rounded-full w-7 h-7 flex justify-center items-center text-lg font-medium leading-1 tracking-1 text-[#041926] bg-white absolute right-0 bottom-0"
+                    >
+                      +
+                    </span>
+                  </div>
+                </div>
+                <p className="text-xs leading-4 h-8 line-clamp-2 font-thin text-white mt-4">{name}</p>
+              </>
+            )
+
+            if (onMoodClick) {
+              return (
+                <button
+                  type="button"
+                  onClick={onMoodClick}
+                  className="w-full cursor-pointer text-center"
+                >
+                  {inner}
+                </button>
+              )
+            }
+
+            return <Link href={`/modelo/${slug}`}>{inner}</Link>
+          })()}
         </article>
       ):(    
         <article

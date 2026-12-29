@@ -1,13 +1,25 @@
 
 import HomeGrid from '@/components/home/HomeGrid'
-import { fetchProvidersSummary } from '@/lib/api'
+import {
+  fetchHeroBanners,
+  fetchMoods,
+  fetchProvidersSummary,
+} from '@/lib/api'
 
 export default async function HomePage() {
-  const providers = await fetchProvidersSummary()
+  const [providers, moodsData, heroBannersData] = await Promise.all([
+    fetchProvidersSummary(),
+    fetchMoods(),
+    fetchHeroBanners(),
+  ])
 
   return (
     <>
-      <HomeGrid providers={providers} />
+      <HomeGrid
+        providers={providers}
+        moodsData={moodsData}
+        heroBannersData={heroBannersData}
+      />
     </>
   )
 }

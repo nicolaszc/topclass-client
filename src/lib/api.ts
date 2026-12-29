@@ -2,6 +2,7 @@ import { headers } from 'next/headers'
 import type { Provider } from '@/interfaces/provider'
 import type { ProviderMediaPayload } from '@/interfaces/media'
 import type { ProviderCommentsPayload } from '@/interfaces/comment'
+import type { HeroBannersPayload, MoodsPayload } from '@/interfaces/home'
 
 const DEFAULT_REVALIDATE_SECONDS = 60
 
@@ -181,6 +182,50 @@ export async function fetchProviderCommentsBySlug(
     return data && typeof data === 'object' ? (data as ProviderCommentsPayload) : null
   } catch (error) {
     console.error(`fetchProviderCommentsBySlug error for ${url}:`, error)
+    return null
+  }
+}
+
+export async function fetchMoods(): Promise<MoodsPayload | null> {
+  const baseUrl = await resolveApiBaseUrl()
+  const url = `${baseUrl}/wp-json/mp/v1/moods`
+
+  try {
+    const res = await fetch(url, {
+      next: { revalidate: DEFAULT_REVALIDATE_SECONDS },
+    })
+    if (!res.ok) {
+      if (res.status !== 404) {
+        console.error(`fetchMoods failed (${res.status}) for ${url}`)
+      }
+      return null
+    }
+    const data: unknown = await res.json()
+    return data && typeof data === 'object' ? (data as MoodsPayload) : null
+  } catch (error) {
+    console.error(`fetchMoods error for ${url}:`, error)
+    return null
+  }
+}
+
+export async function fetchHeroBanners(): Promise<HeroBannersPayload | null> {
+  const baseUrl = await resolveApiBaseUrl()
+  const url = `${baseUrl}/wp-json/mp/v1/hero-banners`
+
+  try {
+    const res = await fetch(url, {
+      next: { revalidate: DEFAULT_REVALIDATE_SECONDS },
+    })
+    if (!res.ok) {
+      if (res.status !== 404) {
+        console.error(`fetchHeroBanners failed (${res.status}) for ${url}`)
+      }
+      return null
+    }
+    const data: unknown = await res.json()
+    return data && typeof data === 'object' ? (data as HeroBannersPayload) : null
+  } catch (error) {
+    console.error(`fetchHeroBanners error for ${url}:`, error)
     return null
   }
 }
