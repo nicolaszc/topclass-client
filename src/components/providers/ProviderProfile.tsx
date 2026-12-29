@@ -210,26 +210,28 @@ export default function ProviderProfile({
                 {displayPrice > 0 && (
                   <div className="pt-1 text-sm font-light text-white/90">
                     {displaySalePrice ? (
-                      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                        <FontAwesomeIcon
-                          icon={faTag}
-                          className="self-center text-(--highlight-d)"
-                        />
-                        <span className="text-sm line-through text-white/50 tabular-nums">
-                          CLP$ {formatPrice(displayPrice)}
-                        </span>
-                        <span className="text-xl md:text-2xl font-semibold tracking-tight text-white tabular-nums">
-                          CLP$ {formatPrice(displaySalePrice)}
-                        </span>
-                        <span className="text-white/70">{displayUnit}</span>
-                        <span className="self-center rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-300">
+                      <div className="relative inline-flex flex-wrap items-baseline gap-x-1.5 pt-3 pr-2">
+                        <span className="absolute top-0 right-0 rounded-full bg-amber-400/20 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-amber-300 leading-none">
                           Oferta
+                        </span>
+                        <span className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
+                          <FontAwesomeIcon
+                            icon={faTag}
+                            className="self-center text-(--highlight-d)"
+                          />
+                          <span className="text-xs line-through text-white/50 tabular-nums">
+                            ${formatPrice(displayPrice)}
+                          </span>
+                          <span className="text-xl font-semibold tracking-tight text-white tabular-nums">
+                            CLP$ {formatPrice(displaySalePrice)}
+                          </span>
+                          <span className="text-xs text-white/70">{displayUnit}</span>
                         </span>
                       </div>
                     ) : (
-                      <p>
-                        <FontAwesomeIcon icon={faTag} className="me-1.5 text-(--highlight-d)" />
-                        CLP${' '}
+                      <p className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
+                        <FontAwesomeIcon icon={faTag} className="self-center text-(--highlight-d)" />
+                        <span>CLP$</span>
                         <span className="text-2xl font-semibold tracking-tight text-amber-500 tabular-nums">
                           {formatPrice(displayPrice)}
                         </span>
@@ -321,6 +323,7 @@ export default function ProviderProfile({
         <ProviderComments
           providerSlug={slug}
           providerName={name}
+          providerImage={image}
           initialData={initialComments}
         />
       </section>

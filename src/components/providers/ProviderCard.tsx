@@ -43,10 +43,16 @@ export default function ProviderCard({ provider, featured = false, background = 
     availability,
     services,
     priceFrom: price,
+    salePrice,
+    hasOffer,
     image,
     //featured: isFeatured,
     rank = 0,
   } = provider
+
+  const showOfferBadge = Boolean(
+    hasOffer || (salePrice && price && salePrice < price)
+  )
 
   const icon = getRankIcon(rank)
   const availabilityMeta = availability ? AVAILABILITY_META[availability] : null
@@ -127,6 +133,12 @@ export default function ProviderCard({ provider, featured = false, background = 
               </div>
             )}
           </Link>
+
+          {showOfferBadge && (
+            <span className="absolute top-2 left-2 z-10 rounded-full bg-amber-400/95 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#041926] shadow-sm backdrop-blur-sm pointer-events-none leading-tight">
+              Oferta
+            </span>
+          )}
 
           {availabilityMeta && (
             <span

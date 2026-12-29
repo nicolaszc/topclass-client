@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import Image from 'next/image'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faCheckCircle,
@@ -8,6 +9,7 @@ import {
   faClock,
   faComments,
   faReply,
+  faUser,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons'
 import type { ProviderComment, ProviderCommentsPayload } from '@/interfaces/comment'
@@ -17,6 +19,7 @@ import { cn } from '@/lib/utils'
 interface Props {
   providerSlug: string
   providerName: string
+  providerImage?: string | null
   initialData?: ProviderCommentsPayload | null
 }
 
@@ -67,6 +70,7 @@ function appendReplyRecursive(
 export default function ProviderComments({
   providerSlug,
   providerName,
+  providerImage,
   initialData,
 }: Props) {
   const formColRef = useRef<HTMLDivElement>(null)
@@ -201,6 +205,8 @@ export default function ProviderComments({
     const canReply = !comment.pending && comment.depth < maxDepth - 1
     const dateLabel = formatCommentDate(comment.createdAt)
     const isNested = comment.depth > 0
+    const avatarUrl =
+      comment.authorAvatar || (comment.isProvider ? providerImage : null)
 
     return (
       <li
@@ -219,32 +225,51 @@ export default function ProviderComments({
             comment.pending && 'border-amber-400/40 bg-amber-500/10'
           )}
         >
-          <div className="comment-meta mb-2 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm font-semibold text-white">
-                {comment.authorName}
-              </span>
-              {comment.isProvider && (
-                <span className="rounded-full bg-(--highlight-d) px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#041926]">
-                  Modelo
+          <div className="comment-meta mb-2 flex items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2.5">
+              {avatarUrl ? (
+                <Image
+                  src={avatarUrl}
+                  alt={comment.authorName}
+                  width={36}
+                  height={36}
+                  unoptimized
+                  className="h-9 w-9 shrink-0 rounded-full object-cover object-top ring-1 ring-white/20"
+                />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-sm text-white/65 ring-1 ring-white/15"
+                >
+                  <FontAwesomeIcon icon={faUser} />
                 </span>
               )}
-              {comment.pending && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-medium text-amber-300">
-                  <FontAwesomeIcon icon={faClock} className="text-[9px]" />
-                  Pendiente de aprobación
-                </span>
-              )}
-            </div>
 
-            {dateLabel && (
-              <time
-                dateTime={comment.createdAt}
-                className="text-xs font-light text-white/55"
-              >
-                {dateLabel}
-              </time>
-            )}
+              <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span className="truncate text-sm font-semibold text-white">
+                  {comment.authorName}
+                </span>
+                {comment.isProvider && (
+                  <span className="rounded-full bg-(--highlight-d) px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#041926]">
+                    Modelo
+                  </span>
+                )}
+                {comment.pending && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-medium text-amber-300">
+                    <FontAwesomeIcon icon={faClock} className="text-[9px]" />
+                    Pendiente de aprobación
+                  </span>
+                )}
+                {dateLabel && (
+                  <time
+                    dateTime={comment.createdAt}
+                    className="w-full text-xs font-light text-white/55"
+                  >
+                    {dateLabel}
+                  </time>
+                )}
+              </div>
+            </div>
           </div>
 
           <p className="whitespace-pre-line text-sm leading-relaxed text-white/90">

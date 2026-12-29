@@ -43,6 +43,7 @@ export interface Provider {
   services: string[]
   priceFrom?: number
   salePrice?: number | null
+  hasOffer?: boolean
   onlinePayment?: boolean
   serviceProductId?: number | null
   serviceOptions?: ProviderServiceOption[]

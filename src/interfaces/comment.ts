@@ -3,6 +3,7 @@ export interface ProviderComment {
   parentId: number
   depth: number
   authorName: string
+  authorAvatar?: string | null
   isProvider: boolean
   content: string
   createdAt: string
