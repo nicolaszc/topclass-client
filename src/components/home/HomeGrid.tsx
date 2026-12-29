@@ -52,7 +52,7 @@ export default function HomeGrid({ providers }: Props) {
         />
       </section>
 
-      <section className="relative mt-0 z-1" data-grid-sentinel>
+      <section id="home-models" className="relative mt-0 z-1" data-grid-sentinel>
         <ProvidersGrid
           key="home"
           providers={orderedCards}

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import ThemeSwitch from '@/components/ui/ThemeSwitch'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faEllipsisV, faAngleUp, faSearch, faSliders } from '@fortawesome/free-solid-svg-icons'
+import { faEllipsisV, faAngleUp, faSearch, faSliders, faUser } from '@fortawesome/free-solid-svg-icons'
 import { faEnvelope } from '@fortawesome/free-regular-svg-icons'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 
@@ -93,8 +93,8 @@ const advancedJustToggled = prevAdvancedOpen !== undefined && prevAdvancedOpen !
 
   const transition_duration = 200
   const stepMs = transition_duration
-  const openSteps = [4, 3, 2, 1]  // top->bottom al abrir
-  const closeSteps = [0, 1, 2, 3] // top->bottom al cerrar
+  const openSteps = [4, 3, 2, 1]  // bottom->top al abrir (4 items)
+  const closeSteps = [0, 1, 2, 3] // top->bottom al cerrar (4 items)
   const motion = (i: number) =>
     dockMotionStyle({
       index: i,
@@ -146,12 +146,13 @@ useEffect(() => {
             style={phase()}
           >
             <button
+              type="button"
               className={cn('trigger', open ? 'translate-x-0' : 'translate-x-full cerrando')}
               style={motion(0)}
-              aria-label="Scroll to top"
+              aria-label="Mi cuenta / Iniciar sesión"
               data-is-leaving={!open ? 'true' : 'false'}
             >
-              <FontAwesomeIcon icon={faAngleUp} />
+              <FontAwesomeIcon icon={faUser} />
             </button>
 
             <ThemeSwitch
@@ -177,6 +178,14 @@ useEffect(() => {
             </button>
           </div>
         </div>
+
+        {/* SCROLL TO TOP (always visible) */}
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Scroll to top"
+        >
+          <FontAwesomeIcon icon={faAngleUp} />
+        </button>
 
         {/* TOGGLE */}
         <button onClick={() => actions.toggleDock()} aria-label="Toggle Dock">

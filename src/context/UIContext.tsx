@@ -80,6 +80,9 @@ type UIState = {
 
   // Sticky provider CTA bar inside header
   profileStickyBar: ProfileStickyBarData | null
+
+  // Shopping cart item count (controls header cart button visibility)
+  cartCount: number
 }
 
 type UIActions = {
@@ -120,6 +123,9 @@ type UIActions = {
 
   // Sticky provider CTA bar inside header
   setProfileStickyBar: React.Dispatch<React.SetStateAction<ProfileStickyBarData | null>>
+
+  // Shopping cart item count
+  setCartCount: React.Dispatch<React.SetStateAction<number>>
 
   //setVisualViewportHeight(h: number | null)
 }
@@ -493,6 +499,7 @@ const notifyDockSettled = useCallback(() => {
   const [vvh, setVvh] = useState<number | null>(null)
   const [mapModal, setMapModal] = useState<MapModalTarget | null>(null)
   const [profileStickyBar, setProfileStickyBar] = useState<ProfileStickyBarData | null>(null)
+  const [cartCount, setCartCount] = useState(0)
 
   const openMapModal = useCallback((target: MapModalTarget) => {
     setMapModal(target)
@@ -569,6 +576,7 @@ const notifyDockSettled = useCallback(() => {
       vvh,
       mapModal,
       profileStickyBar,
+      cartCount,
     }),
     [
       isMobile,
@@ -587,6 +595,7 @@ const notifyDockSettled = useCallback(() => {
       vvh,
       mapModal,
       profileStickyBar,
+      cartCount,
     ]
   )
 
@@ -615,6 +624,7 @@ const notifyDockSettled = useCallback(() => {
       openMapModal,
       closeMapModal,
       setProfileStickyBar,
+      setCartCount,
     }),
     [
       registerRules,
