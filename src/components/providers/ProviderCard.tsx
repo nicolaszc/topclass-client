@@ -136,7 +136,7 @@ export default function ProviderCard({ provider, featured = false, background = 
 
           {showOfferBadge && (
             <span className="absolute top-2 left-2 z-10 rounded-full bg-amber-400/95 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#041926] shadow-sm backdrop-blur-sm pointer-events-none leading-tight">
-              Oferta
+              Sale
             </span>
           )}
 

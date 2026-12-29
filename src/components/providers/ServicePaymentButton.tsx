@@ -82,7 +82,7 @@ export default function ServicePaymentButton({
         <span>Pagar servicio</span>
         {hasSale && (
           <span className="rounded-full bg-[#041926] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-400">
-            Oferta
+            Sale
           </span>
         )}
       </button>
@@ -110,7 +110,7 @@ export default function ServicePaymentButton({
           </span>
           {hasSale && (
             <span className="rounded-full bg-[#041926] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-400">
-              Oferta
+              Sale
             </span>
           )}
         </button>
@@ -172,7 +172,7 @@ export default function ServicePaymentButton({
                     <span>{opt.label}</span>
                     {optHasSale && (
                       <span className="rounded-full bg-amber-400/20 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-amber-300">
-                        Oferta
+                        Sale
                       </span>
                     )}
                   </span>
