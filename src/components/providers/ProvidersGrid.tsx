@@ -67,8 +67,8 @@ const hasMore = remaining > 1
       <div className="grid gap-2 md:gap-3 grid-cols-2 md:grid-cols-4 lg:grid-cols-5 basis-full">
 
         {/* PROVIDERS */}
-        {shown.map(provider => (
-          <ProviderCard key={provider.id} provider={provider} />
+        {shown.map((provider, index) => (
+          <ProviderCard key={provider.id} provider={provider} priority={index < 4} />
         ))}
 
         {/* LOAD MORE CARD */}

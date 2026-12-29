@@ -17,6 +17,7 @@ interface Props {
   provider: Provider
   featured?: boolean
   background ?: boolean
+  priority?: boolean
 }
 
 const SHARE_BASE_URL = 'https://trans.topclassclub.com'
@@ -27,7 +28,7 @@ const AVAILABILITY_META: Record<ProviderAvailability, { label: string; colorClas
   red: { label: 'No disponible', colorClass: 'text-red-500' },
 }
 
-export default function ProviderCard({ provider, featured = false, background = true }: Props) {
+export default function ProviderCard({ provider, featured = false, background = true, priority = false }: Props) {
   const [activeTab, setActiveTab] = useState<CardActionTab>('location')
   const { actions } = useUI()
 
@@ -114,8 +115,9 @@ export default function ProviderCard({ provider, featured = false, background = 
               <Image
                 src={image}
                 alt={name}
-                width={48}
-                height={48}
+                width={300}
+                height={400}
+                priority={priority}
                 unoptimized
                 className="h-auto w-full aspect-3/4 object-cover hover:mix-blend-luminosity"
               />

@@ -3,12 +3,15 @@
 import { useEffect, useState } from 'react'
 import ProvidersGrid from '@/components/providers/ProvidersGrid'
 import FeaturedProviders from '@/components/providers/FeaturedProviders'
-import { providers } from '@/data/providers'
 import type { Provider } from '@/interfaces/provider'
 import { shuffleArray } from '@/lib/utils'
 
 const MOODS_COUNT = 9
 const MOODS_ROTATE_MS = 60_000
+
+interface Props {
+  providers: Provider[]
+}
 
 function buildMoodPool(cards: Provider[], count: number): Provider[] {
   const firstIds = new Set(cards.slice(0, count).map((p) => p.id))
@@ -17,7 +20,7 @@ function buildMoodPool(cards: Provider[], count: number): Provider[] {
   return [...others, ...overlap]
 }
 
-export default function HomeGrid() {
+export default function HomeGrid({ providers }: Props) {
   // Deterministic initial state for SSR/hydration safety (still avoids overlapping the first 9 cards)
   const [orderedCards, setOrderedCards] = useState<Provider[]>(providers)
   const [moodPool, setMoodPool] = useState<Provider[]>(() =>
@@ -36,7 +39,7 @@ export default function HomeGrid() {
     })
 
     return () => window.cancelAnimationFrame(id)
-  }, [])
+  }, [providers])
 
   return (
     <>

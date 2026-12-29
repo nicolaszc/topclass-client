@@ -1,10 +1,13 @@
 
 import HomeGrid from '@/components/home/HomeGrid'
+import { fetchProvidersSummary } from '@/lib/api'
 
-export default function HomePage() {
+export default async function HomePage() {
+  const providers = await fetchProvidersSummary()
+
   return (
     <>
-      <HomeGrid />
+      <HomeGrid providers={providers} />
     </>
   )
 }

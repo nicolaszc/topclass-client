@@ -1,0 +1,124 @@
+import { headers } from 'next/headers'
+import type { Provider } from '@/interfaces/provider'
+
+const DEFAULT_REVALIDATE_SECONDS = 60
+
+export async function resolveApiBaseUrl(): Promise<string> {
+  let host = ''
+  try {
+    const hdrs = await headers()
+    host = (hdrs.get('x-forwarded-host') || hdrs.get('host') || '').toLowerCase()
+  } catch {
+    host = ''
+  }
+
+  const cleanHost = host.split(':')[0]
+
+  if (cleanHost.startsWith('trans.')) {
+    return (process.env.API_URL_TRANS || 'https://api-trans.topclassclub.com').replace(/\/+$/, '')
+  }
+
+  if (cleanHost.startsWith('girls.')) {
+    return (process.env.API_URL_GIRLS || 'https://api-girls.topclassclub.com').replace(/\/+$/, '')
+  }
+
+  return (
+    process.env.API_URL_DEV ||
+    process.env.NEXT_PUBLIC_API_BASE_URL ||
+    'https://api-dev.topclassclub.com'
+  ).replace(/\/+$/, '')
+}
+
+export function toCardProvider(p: Provider): Provider {
+  const card: Provider = {
+    id: p.id,
+    slug: p.slug,
+    name: p.name,
+    title: p.title,
+    location: p.location,
+    phone: p.phone,
+    availability: p.availability,
+    services: Array.isArray(p.services) ? p.services : [],
+    priceFrom: p.priceFrom,
+    image: p.image ?? null,
+    categories: Array.isArray(p.categories) ? p.categories : [],
+    featured: p.featured,
+    rank: p.rank,
+    description: '',
+  }
+
+  if (typeof p.lat === 'number' && typeof p.lng === 'number') {
+    card.lat = p.lat
+    card.lng = p.lng
+  }
+
+  return card
+}
+
+export async function fetchProvidersSummary(): Promise<Provider[]> {
+  const baseUrl = await resolveApiBaseUrl()
+  const url = `${baseUrl}/wp-json/mp/v1/providers?view=card`
+
+  try {
+    const res = await fetch(url, {
+      next: { revalidate: DEFAULT_REVALIDATE_SECONDS },
+    })
+    if (!res.ok) {
+      console.error(`fetchProvidersSummary failed (${res.status}) for ${url}`)
+      return []
+    }
+    const data: unknown = await res.json()
+    if (!Array.isArray(data)) {
+      return []
+    }
+    return (data as Provider[]).map(toCardProvider)
+  } catch (error) {
+    console.error(`fetchProvidersSummary error for ${url}:`, error)
+    return []
+  }
+}
+
+export async function fetchProviders(): Promise<Provider[]> {
+  const baseUrl = await resolveApiBaseUrl()
+  const url = `${baseUrl}/wp-json/mp/v1/providers`
+
+  try {
+    const res = await fetch(url, {
+      next: { revalidate: DEFAULT_REVALIDATE_SECONDS },
+    })
+    if (!res.ok) {
+      console.error(`fetchProviders failed (${res.status}) for ${url}`)
+      return []
+    }
+    const data: unknown = await res.json()
+    return Array.isArray(data) ? (data as Provider[]) : []
+  } catch (error) {
+    console.error(`fetchProviders error for ${url}:`, error)
+    return []
+  }
+}
+
+export async function fetchProviderBySlug(slug: string): Promise<Provider | null> {
+  const cleanSlug = slug.trim()
+  if (!cleanSlug) return null
+
+  const baseUrl = await resolveApiBaseUrl()
+  const url = `${baseUrl}/wp-json/mp/v1/providers/${encodeURIComponent(cleanSlug)}`
+
+  try {
+    const res = await fetch(url, {
+      next: { revalidate: DEFAULT_REVALIDATE_SECONDS },
+    })
+    if (!res.ok) {
+      if (res.status !== 404) {
+        console.error(`fetchProviderBySlug failed (${res.status}) for ${url}`)
+      }
+      return null
+    }
+    const data: unknown = await res.json()
+    return data && typeof data === 'object' ? (data as Provider) : null
+  } catch (error) {
+    console.error(`fetchProviderBySlug error for ${url}:`, error)
+    return null
+  }
+}
