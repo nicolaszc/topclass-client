@@ -5,7 +5,6 @@ import Image from 'next/image'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faCircle,
-  faCreditCard,
   faLocationDot,
   faTag,
 } from '@fortawesome/free-solid-svg-icons'
@@ -21,6 +20,7 @@ import type { ProviderMediaBuckets } from '@/interfaces/media'
 import type { ProviderCommentsPayload } from '@/interfaces/comment'
 import ProviderMediaTabs from '@/components/providers/ProviderMediaTabs'
 import ProviderComments from '@/components/providers/ProviderComments'
+import ServicePaymentButton from '@/components/providers/ServicePaymentButton'
 import ProviderMap from '@/components/ui/ProviderMap'
 import RelatedProviders from '@/components/providers/RelatedProviders'
 import { useDualStickyColumns } from '@/hooks/useDualStickyColumns'
@@ -67,6 +67,7 @@ export default function ProviderProfile({
     availability,
     priceFrom: price,
     onlinePayment,
+    serviceOptions,
     image,
     description,
     rank = 0,
@@ -103,6 +104,13 @@ export default function ProviderProfile({
     { label: 'Cola', value: profile?.back ?? null },
     { label: 'Dotación', value: profile?.extra ?? null },
   ].filter((row): row is { label: string; value: string } => Boolean(row.value))
+
+  const effectiveServiceOptions =
+    onlinePayment && price && price > 0
+      ? serviceOptions && serviceOptions.length > 0
+        ? serviceOptions
+        : [{ id: '1-hora', label: '1 hora', price }]
+      : []
 
   const hasMap =
     (typeof lat === 'number' && typeof lng === 'number') || Boolean(location)
@@ -200,16 +208,12 @@ export default function ProviderProfile({
                       </a>
                     )}
 
-                    {onlinePayment && price && price > 0 && (
-                      <button
-                        type="button"
-                        data-online-payment="true"
-                        data-provider-id={provider.id}
-                        className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-(--highlight-d) px-5 py-2.5 text-sm font-semibold text-[#041926] transition hover:brightness-110 cursor-pointer"
-                      >
-                        <FontAwesomeIcon icon={faCreditCard} className="text-base" />
-                        <span>Pagar servicio</span>
-                      </button>
+                    {effectiveServiceOptions.length > 0 && (
+                      <ServicePaymentButton
+                        providerId={provider.id}
+                        providerName={name}
+                        options={effectiveServiceOptions}
+                      />
                     )}
                   </div>
                 )}

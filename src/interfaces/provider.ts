@@ -1,5 +1,13 @@
 export type ProviderAvailability = 'green' | 'orange' | 'red'
 
+export interface ProviderServiceOption {
+  id: string
+  label: string
+  price: number
+  productId?: number | null
+  variationId?: number | null
+}
+
 export interface ProviderProfile {
   age: number | null
   country: string | null
@@ -35,6 +43,7 @@ export interface Provider {
   priceFrom?: number
   onlinePayment?: boolean
   serviceProductId?: number | null
+  serviceOptions?: ProviderServiceOption[]
   image?: string | null
   categories: string[]
   featured?: boolean
