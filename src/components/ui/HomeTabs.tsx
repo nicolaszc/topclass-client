@@ -66,7 +66,7 @@ export default function HomeTabs({ intersect }: Props) {
         onClick={() => scrollToSection('models')}
         aria-current={activeSection === 'models' ? 'location' : undefined}
         className={cn(
-          'w-9 py-4 items-center justify-center text-white text-xs font-extralight rounded-r-md cursor-pointer backdrop-blur-sm transition-colors',
+          'w-9 py-4 px-4 items-center justify-center text-white text-xs font-extralight rounded-r-md cursor-pointer backdrop-blur-sm transition-colors',
           '[writing-mode:vertical-rl]',
           activeSection === 'models'
             ? 'hidden md:flex bg-(--blur-light-bg)/15 md:bg-black/12.5'
@@ -80,7 +80,7 @@ export default function HomeTabs({ intersect }: Props) {
         onClick={() => scrollToSection('content')}
         aria-current={activeSection === 'content' ? 'location' : undefined}
         className={cn(
-          'w-9 py-4 items-center justify-center text-white text-xs font-extralight rounded-r-md cursor-pointer backdrop-blur-sm transition-colors',
+          'w-9 py-4 px-4 items-center justify-center text-white text-xs font-extralight rounded-r-md cursor-pointer backdrop-blur-sm transition-colors',
           '[writing-mode:vertical-rl]',
           activeSection === 'content'
             ? 'hidden md:flex bg-(--blur-light-bg)/15 md:bg-black/12.5'
