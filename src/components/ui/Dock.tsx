@@ -1,7 +1,7 @@
 // src/components/ui/Dock.tsx
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import ThemeSwitch from '@/components/ui/ThemeSwitch'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -121,6 +121,22 @@ const advancedJustToggled = prevAdvancedOpen !== undefined && prevAdvancedOpen !
       openSteps: 1,
       closeSteps: 0,
   })
+
+  const isMobilePeek = isMobile && peek
+
+  const dockBodyPeekStyle: CSSProperties = {
+    transitionProperty: 'translate',
+    transitionDuration: '250ms',
+    transitionTimingFunction: 'cubic-bezier(0.2,0,0,1)',
+    transitionDelay: isMobilePeek ? '200ms' : '0ms',
+  }
+
+  const searchButtonPeekStyle: CSSProperties = {
+    transitionProperty: 'translate',
+    transitionDuration: '200ms',
+    transitionTimingFunction: 'cubic-bezier(0.2,0,0,1)',
+    transitionDelay: isMobile && !peek ? '250ms' : '0ms',
+  }
   
 useEffect(() => {
     console.log('commit')
@@ -130,7 +146,7 @@ useEffect(() => {
     <div
       id="dock"
       className={cn(
-        'flex flex-col fixed bottom-[100px] inset-e-0 z-50',
+        'flex flex-col fixed bottom-25 inset-e-0 z-50',
         'transition-transform ease-out',
         dockY
       )}
@@ -138,7 +154,14 @@ useEffect(() => {
       ref={dockRef}
       onTransitionEnd={handleDockTransitionEnd}
     >
-      <div suppressHydrationWarning className={cn('flex flex-col text-(--primary-d)/80 dark:text-white/80')}>
+      <div
+        suppressHydrationWarning
+        className={cn(
+          'flex flex-col text-(--primary-d)/80 dark:text-white/80',
+          isMobilePeek ? 'translate-y-15' : 'translate-y-0'
+        )}
+        style={dockBodyPeekStyle}
+      >
         {/* SUBMENU */}
         <div className={cn('grid', open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}>
           <div
@@ -195,9 +218,10 @@ useEffect(() => {
 
       {/* SEARCH BUTTON (mobile + desktop) */}
       <button
-        className={cn('duration-200 text-[1rem] flex ',
+        className={cn('text-[1rem] flex ',
             peek ? 'translate-x-full pointer-events-none' : 'translate-x-0 pointer-events-auto',
         )}
+        style={searchButtonPeekStyle}
         onClick={() => actions.openSearchFromDock()}
         aria-label="Open Search"
       >

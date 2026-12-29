@@ -56,9 +56,9 @@ export default function HomeTabs({ intersect }: Props) {
   return (
     <div
       className={cn(
-        'fixed bottom-[100px] left-0 z-50 flex flex-col items-start gap-y-2',
+        'fixed bottom-25 left-0 z-50 flex flex-col items-start gap-y-2',
         'transition-[translate] duration-500 ease-[cubic-bezier(0.2,0,0,1)]',
-        !isMobile && advancedOpen ? '-translate-y-[170px]' : 'translate-y-0'
+        !isMobile && advancedOpen ? '-translate-y-42.5' : 'translate-y-0'
       )}
     >
       <button
