@@ -125,7 +125,7 @@ export default function ProviderCard({ provider, featured = false, background = 
                 height={400}
                 priority={priority}
                 unoptimized
-                className="h-auto w-full aspect-3/4 object-cover hover:mix-blend-luminosity"
+                className="h-auto w-full aspect-3/4 object-cover transition-all duration-300 hover:mix-blend-luminosity hover:grayscale"
               />
             ) : (
               <div className="h-auto w-full aspect-3/4 bg-(--bg-d) flex items-center justify-center text-lg font-semibold text-(--primary-d)">

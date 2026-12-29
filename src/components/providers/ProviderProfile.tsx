@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
@@ -28,6 +28,7 @@ import ServicePaymentButton from '@/components/providers/ServicePaymentButton'
 import ProviderMap from '@/components/ui/ProviderMap'
 import RelatedProviders from '@/components/providers/RelatedProviders'
 import { useDualStickyColumns } from '@/hooks/useDualStickyColumns'
+import { useUI } from '@/context/UIContext'
 import { getRankIcon } from '@/lib/rank'
 import { cn, formatPrice } from '@/lib/utils'
 
@@ -55,14 +56,20 @@ export default function ProviderProfile({
 }: Props) {
   const infoRef = useRef<HTMLDivElement>(null)
   const mediaRef = useRef<HTMLDivElement>(null)
+  const ctaSentinelRef = useRef<HTMLDivElement>(null)
+  const { actions } = useUI()
+
   const [selectedOption, setSelectedOption] =
     useState<ProviderServiceOption | null>(null)
+  const [stickyBarVisible, setStickyBarVisible] = useState(false)
+
   const { recalculate } = useDualStickyColumns({
     leftRef: infoRef,
     rightRef: mediaRef,
   })
 
   const {
+    id: providerId,
     slug,
     name,
     location,
@@ -93,6 +100,94 @@ export default function ProviderProfile({
       )}`
     : null
 
+  const effectiveServiceOptions = useMemo<ProviderServiceOption[]>(() => {
+    if (!onlinePayment || !price || price <= 0) {
+      return []
+    }
+    if (serviceOptions && serviceOptions.length > 0) {
+      return serviceOptions
+    }
+    return [{ id: '1-hora', label: '1 hora', price, salePrice: salePrice ?? null }]
+  }, [onlinePayment, price, serviceOptions, salePrice])
+
+  const activeOption: ProviderServiceOption | null =
+    selectedOption ??
+    effectiveServiceOptions[0] ??
+    (price && price > 0
+      ? { id: '1-hora', label: '1 hora', price, salePrice: salePrice ?? null }
+      : null)
+
+  const displayPrice = activeOption?.price ?? price ?? 0
+  const displaySalePrice =
+    activeOption?.salePrice && activeOption.salePrice < displayPrice
+      ? activeOption.salePrice
+      : null
+  const displayUnit =
+    activeOption && activeOption.id !== '1-hora'
+      ? `/ ${activeOption.label}`
+      : '/hr'
+
+  // Monitor when profile CTA buttons scroll above the header bottom
+  useEffect(() => {
+    const checkVisibility = () => {
+      const ctaEl = ctaSentinelRef.current
+      if (!ctaEl) {
+        setStickyBarVisible(false)
+        return
+      }
+      const headerEl = document.querySelector<HTMLElement>('header')
+      const headerBottom = headerEl ? headerEl.getBoundingClientRect().bottom : 80
+      const isOutOfView = ctaEl.getBoundingClientRect().bottom <= headerBottom
+      setStickyBarVisible((prev) => (prev === isOutOfView ? prev : isOutOfView))
+    }
+
+    checkVisibility()
+    window.addEventListener('scroll', checkVisibility, { passive: true })
+    window.addEventListener('resize', checkVisibility)
+    return () => {
+      window.removeEventListener('scroll', checkVisibility)
+      window.removeEventListener('resize', checkVisibility)
+    }
+  }, [whatsappUrl, effectiveServiceOptions.length])
+
+  // Sync sticky header CTA bar data with global Header
+  useEffect(() => {
+    actions.setProfileStickyBar({
+      visible: stickyBarVisible,
+      providerId,
+      name,
+      location,
+      price: displayPrice,
+      salePrice: displaySalePrice,
+      unit: displayUnit,
+      whatsappUrl,
+      phoneLabel: phoneFormatted || phone || 'WhatsApp',
+      serviceOptions: effectiveServiceOptions,
+      selectedOptionId: activeOption?.id ?? null,
+      onSelectOption: setSelectedOption,
+    })
+  }, [
+    actions,
+    stickyBarVisible,
+    providerId,
+    name,
+    location,
+    displayPrice,
+    displaySalePrice,
+    displayUnit,
+    whatsappUrl,
+    phoneFormatted,
+    phone,
+    effectiveServiceOptions,
+    activeOption?.id,
+  ])
+
+  useEffect(() => {
+    return () => {
+      actions.setProfileStickyBar(null)
+    }
+  }, [actions])
+
   const socialLinks = [
     { key: 'twitter', url: profile?.social?.twitter, icon: faXTwitter, label: 'X / Twitter' },
     { key: 'instagram', url: profile?.social?.instagram, icon: faInstagram, label: 'Instagram' },
@@ -112,60 +207,40 @@ export default function ProviderProfile({
     { label: 'Dotación', value: profile?.extra ?? null },
   ].filter((row): row is { label: string; value: string } => Boolean(row.value))
 
-  const effectiveServiceOptions: ProviderServiceOption[] =
-    onlinePayment && price && price > 0
-      ? serviceOptions && serviceOptions.length > 0
-        ? serviceOptions
-        : [{ id: '1-hora', label: '1 hora', price, salePrice: salePrice ?? null }]
-      : []
-
-  const activeOption: ProviderServiceOption | null =
-    selectedOption ??
-    effectiveServiceOptions[0] ??
-    (price && price > 0
-      ? { id: '1-hora', label: '1 hora', price, salePrice: salePrice ?? null }
-      : null)
-
-  const displayPrice = activeOption?.price ?? price ?? 0
-  const displaySalePrice =
-    activeOption?.salePrice && activeOption.salePrice < displayPrice
-      ? activeOption.salePrice
-      : null
-  const displayUnit =
-    activeOption && activeOption.id !== '1-hora'
-      ? `/ ${activeOption.label}`
-      : '/hr'
-
   const hasMap =
     (typeof lat === 'number' && typeof lng === 'number') || Boolean(location)
+
+  const hasCtas = Boolean(whatsappUrl || effectiveServiceOptions.length > 0)
 
   return (
     <>
       <section className="mx-auto max-w-7xl px-4 md:px-6 relative z-1">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start pt-6 md:pt-8">
-          {/* ----- Left Sticky Column: Identity, Details, Bio & Map ----- */}
-          <div ref={infoRef} className="md:col-span-5 md:sticky space-y-6">
-            {/* Avatar + primary identity (formerly fixed header bar) */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start pt-12">
+          {/* ----- Left Sticky Column: Identity, CTAs, Details, Bio & Map ----- */}
+          <div ref={infoRef} className="md:col-span-5 md:sticky space-y-12">
+            {/* Avatar + primary identity */}
             <div className="flex items-start gap-4 md:gap-5">
               <div className="flex flex-col items-center shrink-0">
-                {image ? (
-                  <Image
-                    src={image}
-                    alt={name}
-                    width={144}
-                    height={144}
-                    priority
-                    unoptimized
-                    className="h-30 w-30 md:h-36 md:w-36 rounded-full object-cover object-top mask-radial-at-top-left mask-radial-[40px]"
-                  />
-                ) : (
-                  <div className="h-30 w-30 md:h-36 md:w-36 rounded-full bg-gray-200/60 dark:bg-gray-200/10 flex items-center justify-center text-4xl font-semibold">
-                    {name.charAt(0)}
-                  </div>
-                )}
+                <div className="profile-avatar-reflect rounded-full bg-white p-1.25 theme-shadow">
+                  {image ? (
+                    <Image
+                      src={image}
+                      alt={name}
+                      width={144}
+                      height={144}
+                      priority
+                      unoptimized
+                      className="h-30 w-30 md:h-36 md:w-36 rounded-full object-cover object-top"
+                    />
+                  ) : (
+                    <div className="h-30 w-30 md:h-36 md:w-36 rounded-full bg-[#041926] flex items-center justify-center text-4xl font-semibold text-white">
+                      {name.charAt(0)}
+                    </div>
+                  )}
+                </div>
 
                 {socialLinks.length > 0 && (
-                  <div className="mt-3 flex items-center justify-center gap-3 text-lg text-white/80">
+                  <div className="mt-5 flex items-center justify-center gap-3 text-lg text-white/80">
                     {socialLinks.map((social) => (
                       <a
                         key={social.key}
@@ -173,7 +248,7 @@ export default function ProviderProfile({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={social.label}
-                        className="transition hover:text-(--highlight-d)"
+                        className="transition hover:text-[#6ecdff]"
                       >
                         <FontAwesomeIcon icon={social.icon} />
                       </a>
@@ -183,9 +258,9 @@ export default function ProviderProfile({
               </div>
 
               <div className="min-w-0 flex-1 space-y-2">
-                <h1 className="text-2xl md:text-3xl font-semibold leading-tight">
+                <h1 className="text-2xl md:text-3xl font-semibold leading-tight text-white">
                   {rank > 0 && (
-                    <FontAwesomeIcon icon={rankIcon} className="me-2 text-amber-400" />
+                    <FontAwesomeIcon icon={rankIcon} className="me-2 text-white" />
                   )}
                   {name}
                 </h1>
@@ -200,8 +275,8 @@ export default function ProviderProfile({
                   </span>
 
                   {location && (
-                    <span className="inline-flex items-center gap-1.5 text-white/75">
-                      <FontAwesomeIcon icon={faLocationDot} className="text-(--highlight-d)" />
+                    <span className="inline-flex items-center gap-1.5 text-white/85">
+                      <FontAwesomeIcon icon={faLocationDot} className="text-white" />
                       <span>{location}</span>
                     </span>
                   )}
@@ -213,7 +288,7 @@ export default function ProviderProfile({
                       <p className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
                         <FontAwesomeIcon
                           icon={faTag}
-                          className="self-center text-(--highlight-d)"
+                          className="self-center text-white"
                         />
                         <span className="text-xs line-through text-white/50 tabular-nums">
                           ${formatPrice(displayPrice)}
@@ -222,13 +297,13 @@ export default function ProviderProfile({
                           CLP$ {formatPrice(displaySalePrice)}
                         </span>
                         <span className="text-xs text-white/70">{displayUnit}</span>
-                        <span className="self-center rounded-full bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-300 leading-none">
+                        <span className="self-center rounded-full bg-[#6ecdff] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white leading-none">
                           Sale
                         </span>
                       </p>
                     ) : (
                       <p className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
-                        <FontAwesomeIcon icon={faTag} className="self-center text-(--highlight-d)" />
+                        <FontAwesomeIcon icon={faTag} className="self-center text-white" />
                         <span>CLP$</span>
                         <span className="text-2xl font-semibold tracking-tight text-amber-500 tabular-nums">
                           {formatPrice(displayPrice)}
@@ -239,14 +314,15 @@ export default function ProviderProfile({
                   </div>
                 )}
 
-                {(whatsappUrl || (onlinePayment && price && price > 0)) && (
-                  <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 pt-2">
+                {/* Stacked conversion CTAs sized to the identity sub-column (sentinel for sticky header bar) */}
+                {hasCtas && (
+                  <div ref={ctaSentinelRef} className="flex w-full flex-col gap-2 pt-2">
                     {whatsappUrl && (
                       <a
                         href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#199045]"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-center text-sm font-medium text-white transition hover:bg-[#199045]"
                       >
                         <FontAwesomeIcon icon={faWhatsapp} className="text-lg" />
                         <span>{phoneFormatted || phone}</span>
@@ -255,10 +331,12 @@ export default function ProviderProfile({
 
                     {effectiveServiceOptions.length > 0 && (
                       <ServicePaymentButton
-                        providerId={provider.id}
+                        providerId={providerId}
                         providerName={name}
                         options={effectiveServiceOptions}
+                        selectedId={activeOption?.id ?? null}
                         onSelectOption={setSelectedOption}
+                        fullWidth
                       />
                     )}
                   </div>
@@ -266,15 +344,14 @@ export default function ProviderProfile({
               </div>
             </div>
 
-            {/* Mis datos */}
+            {/* Mis datos (borderless white/12.5) */}
             {detailRows.length > 0 && (
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                <h2 className="mb-3 text-base font-semibold">Mis datos</h2>
+              <div className="rounded-md bg-white/12.5 p-5">
                 <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                   {detailRows.map((row) => (
                     <div key={row.label} className="flex flex-col">
-                      <dt className="text-xs text-white/55">{row.label}</dt>
-                      <dd className="font-medium text-white/95">{row.value}</dd>
+                      <dt className="text-xs text-white/60">{row.label}</dt>
+                      <dd className="font-medium text-white">{row.value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -283,18 +360,15 @@ export default function ProviderProfile({
 
             {/* Sobre mí */}
             {description && (
-              <div>
-                <h2 className="mb-3 text-xl font-semibold">Sobre mí</h2>
-                <div
-                  className="space-y-4 txt"
-                  dangerouslySetInnerHTML={{ __html: description }}
-                />
-              </div>
+              <div
+                className="space-y-4 leading-relaxed text-white"
+                dangerouslySetInnerHTML={{ __html: description }}
+              />
             )}
 
             {/* Mapa */}
             {hasMap && (
-              <div className="relative h-72 w-full overflow-hidden rounded-2xl border border-white/10">
+              <div className="relative h-72 w-full overflow-hidden rounded-md">
                 <ProviderMap
                   lat={lat}
                   lng={lng}
@@ -317,7 +391,7 @@ export default function ProviderProfile({
         </div>
       </section>
 
-      <section id="comments" className="mx-auto max-w-7xl px-4 md:px-6 relative z-1 mt-16">
+      <section id="comments" className="mx-auto max-w-7xl px-4 md:px-6 relative z-1 pt-12">
         <ProviderComments
           providerSlug={slug}
           providerName={name}
@@ -326,7 +400,7 @@ export default function ProviderProfile({
         />
       </section>
 
-      <section className="relative z-1 mt-16" data-grid-sentinel>
+      <section className="relative z-1 pt-12" data-grid-sentinel>
         <RelatedProviders items={relatedProviders} />
       </section>
     </>

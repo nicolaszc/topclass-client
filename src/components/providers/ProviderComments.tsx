@@ -218,11 +218,11 @@ export default function ProviderComments({
       >
         <article
           className={cn(
-            'rounded-2xl border p-4 transition-colors',
+            'rounded-md p-4 transition-colors',
             comment.isProvider
-              ? 'border-(--highlight-d)/40 bg-(--highlight-d)/10'
-              : 'border-white/10 bg-white/5',
-            comment.pending && 'border-amber-400/40 bg-amber-500/10'
+              ? 'bg-[#6ecdff]/15'
+              : 'bg-white/12.5',
+            comment.pending && 'bg-amber-500/15'
           )}
         >
           <div className="comment-meta mb-2 flex items-center justify-between gap-2">
@@ -250,7 +250,7 @@ export default function ProviderComments({
                   {comment.authorName}
                 </span>
                 {comment.isProvider && (
-                  <span className="rounded-full bg-(--highlight-d) px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#041926]">
+                  <span className="rounded-full bg-[#6ecdff] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
                     Modelo
                   </span>
                 )}
@@ -281,7 +281,7 @@ export default function ProviderComments({
               <button
                 type="button"
                 onClick={() => handleReplyClick(comment)}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-(--highlight-d) transition hover:text-white cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6ecdff] transition hover:text-white cursor-pointer"
               >
                 <FontAwesomeIcon icon={faReply} />
                 <span>Responder</span>
@@ -302,10 +302,10 @@ export default function ProviderComments({
   const formCard = (
     <div
       id="comment-form"
-      className="rounded-2xl border border-white/10 bg-white/5 p-5 md:p-6"
+      className="rounded-md bg-white/12.5 p-5 md:p-6"
     >
-      <h2 className="mb-1 flex items-center gap-2 text-xl font-semibold">
-        <FontAwesomeIcon icon={faComments} className="text-(--highlight-d)" />
+      <h2 className="mb-1 flex items-center gap-2 text-xl font-semibold text-white">
+        <FontAwesomeIcon icon={faComments} className="text-white" />
         <span>
           {replyTarget
             ? `Responder a ${replyTarget.authorName}`
@@ -314,7 +314,7 @@ export default function ProviderComments({
       </h2>
 
       {replyTarget && (
-        <div className="mb-3 flex items-center justify-between rounded-lg bg-(--highlight-d)/15 px-3 py-2 text-xs text-(--highlight-d)">
+        <div className="mb-3 flex items-center justify-between rounded-md bg-[#6ecdff]/15 px-3 py-2 text-xs text-[#6ecdff]">
           <span>Respondiendo en el hilo de {replyTarget.authorName}</span>
           <button
             type="button"
@@ -327,8 +327,8 @@ export default function ProviderComments({
         </div>
       )}
 
-      <div className="mb-4 flex items-start gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-xs text-white/75">
-        <FontAwesomeIcon icon={faCircleInfo} className="mt-0.5 shrink-0 text-(--highlight-d)" />
+      <div className="mb-4 flex items-start gap-2 rounded-md bg-white/10 px-3 py-2.5 text-xs text-white/80">
+        <FontAwesomeIcon icon={faCircleInfo} className="mt-0.5 shrink-0 text-white" />
         <span>
           Todos los comentarios son revisados y aprobados por {providerName} antes de publicarse.
         </span>
@@ -361,7 +361,7 @@ export default function ProviderComments({
             value={authorName}
             onChange={(e) => setAuthorName(e.target.value)}
             placeholder="Tu nombre o apodo"
-            className="w-full rounded-xl border border-white/15 bg-black/25 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-(--highlight-d) focus:outline-none"
+            className="w-full rounded-md border border-white/15 bg-black/25 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-(--highlight-d) focus:outline-none"
           />
         </div>
 
@@ -376,7 +376,7 @@ export default function ProviderComments({
             value={authorEmail}
             onChange={(e) => setAuthorEmail(e.target.value)}
             placeholder="tu@correo.com"
-            className="w-full rounded-xl border border-white/15 bg-black/25 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-(--highlight-d) focus:outline-none"
+            className="w-full rounded-md border border-white/15 bg-black/25 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-(--highlight-d) focus:outline-none"
           />
         </div>
 
@@ -393,18 +393,18 @@ export default function ProviderComments({
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder="Comparte tu experiencia o haz una pregunta respetuosa..."
-            className="w-full rounded-xl border border-white/15 bg-black/25 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-(--highlight-d) focus:outline-none resize-y"
+            className="w-full rounded-md border border-white/15 bg-black/25 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-(--highlight-d) focus:outline-none resize-y"
           />
         </div>
 
         {error && (
-          <p className="rounded-xl border border-red-400/30 bg-red-500/15 px-3 py-2 text-xs text-red-200">
+          <p className="rounded-md border border-red-400/30 bg-red-500/15 px-3 py-2 text-xs text-red-200">
             {error}
           </p>
         )}
 
         {successMessage && (
-          <p className="flex items-start gap-2 rounded-xl border border-emerald-400/30 bg-emerald-500/15 px-3 py-2 text-xs text-emerald-200">
+          <p className="flex items-start gap-2 rounded-md border border-emerald-400/30 bg-emerald-500/15 px-3 py-2 text-xs text-emerald-200">
             <FontAwesomeIcon icon={faCheckCircle} className="mt-0.5 shrink-0" />
             <span>{successMessage}</span>
           </p>

@@ -15,6 +15,7 @@ import React, {
 import useIsMobile from "@/hooks/useIsMobile"
 import useViewportSize from "@/hooks/useViewportSize"
 import { useIntersection } from "@/hooks/useIntersection"
+import type { ProviderServiceOption } from "@/interfaces/provider"
 
 export type IntersectWhen = "in" | "out"
 
@@ -30,6 +31,21 @@ export type MapModalTarget = {
   lng?: number
   location: string
   title: string
+}
+
+export type ProfileStickyBarData = {
+  visible: boolean
+  providerId: number
+  name: string
+  location: string
+  price: number
+  salePrice: number | null
+  unit: string
+  whatsappUrl: string | null
+  phoneLabel: string
+  serviceOptions: ProviderServiceOption[]
+  selectedOptionId: string | null
+  onSelectOption?: (option: ProviderServiceOption) => void
 }
 
 type Viewport = { width: number; height: number }
@@ -61,6 +77,9 @@ type UIState = {
 
   // Single global map modal
   mapModal: MapModalTarget | null
+
+  // Sticky provider CTA bar inside header
+  profileStickyBar: ProfileStickyBarData | null
 }
 
 type UIActions = {
@@ -98,6 +117,9 @@ type UIActions = {
   // Single global map modal
   openMapModal: (target: MapModalTarget) => void
   closeMapModal: () => void
+
+  // Sticky provider CTA bar inside header
+  setProfileStickyBar: React.Dispatch<React.SetStateAction<ProfileStickyBarData | null>>
 
   //setVisualViewportHeight(h: number | null)
 }
@@ -470,6 +492,7 @@ const notifyDockSettled = useCallback(() => {
 
   const [vvh, setVvh] = useState<number | null>(null)
   const [mapModal, setMapModal] = useState<MapModalTarget | null>(null)
+  const [profileStickyBar, setProfileStickyBar] = useState<ProfileStickyBarData | null>(null)
 
   const openMapModal = useCallback((target: MapModalTarget) => {
     setMapModal(target)
@@ -545,6 +568,7 @@ const notifyDockSettled = useCallback(() => {
       hintToast,
       vvh,
       mapModal,
+      profileStickyBar,
     }),
     [
       isMobile,
@@ -562,6 +586,7 @@ const notifyDockSettled = useCallback(() => {
       hintToast,
       vvh,
       mapModal,
+      profileStickyBar,
     ]
   )
 
@@ -589,6 +614,7 @@ const notifyDockSettled = useCallback(() => {
       showHintToast,
       openMapModal,
       closeMapModal,
+      setProfileStickyBar,
     }),
     [
       registerRules,
@@ -607,6 +633,7 @@ const notifyDockSettled = useCallback(() => {
       showHintToast,
       openMapModal,
       closeMapModal,
+      setProfileStickyBar,
     ]
   )
 

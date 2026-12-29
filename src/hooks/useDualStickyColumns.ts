@@ -21,7 +21,7 @@ export function useDualStickyColumns({
   leftRef,
   rightRef,
   bottomOffset = 32,
-  gapBelowHeader = 24,
+  gapBelowHeader = 48,
 }: Options) {
   const lastScrollYRef = useRef<number>(0)
 
@@ -79,6 +79,8 @@ export function useDualStickyColumns({
       })
       if (leftRef.current) resizeObserver.observe(leftRef.current)
       if (rightRef.current) resizeObserver.observe(rightRef.current)
+      const headerEl = document.querySelector<HTMLElement>('header')
+      if (headerEl) resizeObserver.observe(headerEl)
     }
 
     return () => {

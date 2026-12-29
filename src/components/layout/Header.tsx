@@ -10,6 +10,7 @@ import { useUI } from "@/context/UIContext"
 import { cn } from '@/lib/utils'
 import Logo from '@/components/ui/Logo'
 import MainMenu from '@/components/ui/MainMenu'
+import ProfileStickyBar from '@/components/providers/ProfileStickyBar'
 
 export default function Header() {
   const { state } = useUI()
@@ -23,7 +24,7 @@ export default function Header() {
       <header
         data-header-sentinel
         className={cn(
-          'bg-(--primary-l) dark:bg-(--bg-d) sticky w-full top-0 isolate after:top-20 md:after:top-22.5',
+          'bg-(--primary-l) dark:bg-(--bg-d) sticky w-full top-0 isolate after:top-full',
           isDesktopSearchResultsOpen ? 'z-70' : 'z-40'
         )}
       >
@@ -49,6 +50,8 @@ export default function Header() {
             </button>
           )}
         </div>
+
+        <ProfileStickyBar data={state.profileStickyBar} isMobile={isMobile} />
        
       </header>
 

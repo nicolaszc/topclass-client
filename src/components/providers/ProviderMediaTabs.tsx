@@ -12,7 +12,8 @@ import {
   faVideo,
 } from '@fortawesome/free-solid-svg-icons'
 import type { ProviderMediaBuckets } from '@/interfaces/media'
-import MediaLightbox from '@/components/ui/MediaLightbox'
+import MediaCounter from '@/components/ui/MediaCounter'
+import MediaLightbox, { type LightboxMediaItem } from '@/components/ui/MediaLightbox'
 import { cn, formatPrice } from '@/lib/utils'
 
 interface Props {
@@ -24,6 +25,11 @@ interface Props {
 type MediaTab = 'gallery' | 'content'
 type MediaFilter = 'all' | 'image' | 'video'
 
+interface LightboxState {
+  tab: MediaTab
+  index: number
+}
+
 export default function ProviderMediaTabs({
   media,
   providerName,
@@ -31,7 +37,7 @@ export default function ProviderMediaTabs({
 }: Props) {
   const [activeTab, setActiveTab] = useState<MediaTab>('gallery')
   const [mediaFilter, setMediaFilter] = useState<MediaFilter>('all')
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+  const [lightboxState, setLightboxState] = useState<LightboxState | null>(null)
   const [playingPreviewId, setPlayingPreviewId] = useState<number | null>(null)
   const videoRefs = useRef<Map<number, HTMLVideoElement>>(new Map())
 
@@ -47,10 +53,35 @@ export default function ProviderMediaTabs({
     [publicItems]
   )
 
+  const privateImageCount = useMemo(
+    () => privateItems.filter((item) => item.type !== 'video').length,
+    [privateItems]
+  )
+  const privateVideoCount = useMemo(
+    () => privateItems.filter((item) => item.type === 'video').length,
+    [privateItems]
+  )
+
   const filteredPublic = useMemo(() => {
     if (mediaFilter === 'all') return publicItems
     return publicItems.filter((item) => item.type === mediaFilter)
   }, [publicItems, mediaFilter])
+
+  const lightboxItems = useMemo<LightboxMediaItem[]>(() => {
+    if (!lightboxState) return []
+    if (lightboxState.tab === 'gallery') {
+      return filteredPublic
+    }
+    return privateItems.map((item) => ({
+      src:
+        item.type === 'video' && item.preview
+          ? item.preview
+          : item.thumb || item.preview || '',
+      thumb: item.thumb,
+      type: item.type === 'video' && item.preview ? 'video' : 'image',
+      title: item.title,
+    }))
+  }, [lightboxState, filteredPublic, privateItems])
 
   useEffect(() => {
     if (!onLayoutChange) return
@@ -60,8 +91,13 @@ export default function ProviderMediaTabs({
     return () => window.cancelAnimationFrame(raf)
   }, [activeTab, mediaFilter, publicItems.length, privateItems.length, onLayoutChange])
 
+  const handleTabChange = (tab: MediaTab) => {
+    setLightboxState(null)
+    setActiveTab(tab)
+  }
+
   const toggleFilter = (type: 'image' | 'video') => {
-    setLightboxIndex(null)
+    setLightboxState(null)
     setMediaFilter((prev) => (prev === type ? 'all' : type))
   }
 
@@ -86,21 +122,26 @@ export default function ProviderMediaTabs({
     setPlayingPreviewId((prev) => (prev === productId ? null : prev))
   }
 
+  const openContentLightbox = (productId: number, idx: number) => {
+    pausePreview(productId)
+    setLightboxState({ tab: 'content', index: idx })
+  }
+
   return (
     <div className="w-full">
       {/* Tabs & filter counters bar */}
-      <div className="mb-3 flex items-center justify-between gap-2 border-b border-white/15 pb-2">
-        <div className="flex items-center gap-2" role="tablist" aria-label="Medios del perfil">
+      <div className="mb-0 flex items-end justify-between gap-2 px-4">
+        <div className="flex items-end gap-1.5" role="tablist" aria-label="Medios del perfil">
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === 'gallery'}
-            onClick={() => setActiveTab('gallery')}
+            onClick={() => handleTabChange('gallery')}
             className={cn(
-              'rounded-full px-4 py-1.5 text-sm font-medium transition cursor-pointer',
+              'rounded-t-md px-5 py-2.5 text-sm font-medium transition cursor-pointer',
               activeTab === 'gallery'
-                ? 'bg-white text-[#041926]'
-                : 'text-white/75 hover:bg-white/10 hover:text-white'
+                ? 'bg-white/12.5 text-white'
+                : 'bg-white/5 text-white/70 hover:bg-white/10 hover:text-white'
             )}
           >
             Galería
@@ -111,12 +152,12 @@ export default function ProviderMediaTabs({
               type="button"
               role="tab"
               aria-selected={activeTab === 'content'}
-              onClick={() => setActiveTab('content')}
+              onClick={() => handleTabChange('content')}
               className={cn(
-                'flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition cursor-pointer',
+                'flex items-center gap-1.5 rounded-t-md px-5 py-2.5 text-sm font-medium transition cursor-pointer',
                 activeTab === 'content'
-                  ? 'bg-white text-[#041926]'
-                  : 'text-white/75 hover:bg-white/10 hover:text-white'
+                  ? 'bg-white/12.5 text-white'
+                  : 'bg-white/5 text-white/70 hover:bg-white/10 hover:text-white'
               )}
             >
               Contenido
@@ -127,47 +168,19 @@ export default function ProviderMediaTabs({
 
         {/* Counters */}
         {activeTab === 'gallery' ? (
-          <div className="flex items-center gap-1 text-xs">
-            {imageCount > 0 && (
-              <button
-                type="button"
-                onClick={() => toggleFilter('image')}
-                aria-pressed={mediaFilter === 'image'}
-                aria-label={`Filtrar fotos (${imageCount})`}
-                className={cn(
-                  'flex items-center gap-1.5 rounded-full px-2.5 py-1 transition cursor-pointer',
-                  mediaFilter === 'image'
-                    ? 'bg-(--highlight-d)/25 text-(--highlight-d)'
-                    : 'text-white/75 hover:bg-white/10 hover:text-white'
-                )}
-              >
-                <FontAwesomeIcon icon={faImage} />
-                <span>{imageCount}</span>
-              </button>
-            )}
-            {videoCount > 0 && (
-              <button
-                type="button"
-                onClick={() => toggleFilter('video')}
-                aria-pressed={mediaFilter === 'video'}
-                aria-label={`Filtrar videos (${videoCount})`}
-                className={cn(
-                  'flex items-center gap-1.5 rounded-full px-2.5 py-1 transition cursor-pointer',
-                  mediaFilter === 'video'
-                    ? 'bg-(--highlight-d)/25 text-(--highlight-d)'
-                    : 'text-white/75 hover:bg-white/10 hover:text-white'
-                )}
-              >
-                <FontAwesomeIcon icon={faVideo} />
-                <span>{videoCount}</span>
-              </button>
-            )}
-          </div>
+          <MediaCounter
+            imageCount={imageCount}
+            videoCount={videoCount}
+            activeFilter={mediaFilter}
+            onToggleFilter={toggleFilter}
+            className="pb-1.5"
+          />
         ) : (
-          <div className="flex items-center gap-1.5 px-2.5 py-1 text-xs text-white/75">
-            <FontAwesomeIcon icon={faVideo} />
-            <span>{privateItems.length}</span>
-          </div>
+          <MediaCounter
+            imageCount={privateImageCount}
+            videoCount={privateVideoCount}
+            className="pb-1.5"
+          />
         )}
       </div>
 
@@ -175,24 +188,28 @@ export default function ProviderMediaTabs({
       {activeTab === 'gallery' && (
         <div>
           {filteredPublic.length === 0 ? (
-            <div className="flex min-h-48 items-center justify-center rounded-xl border border-white/10 bg-white/5 px-6 py-12 text-center text-sm text-white/60">
+            <div className="flex min-h-48 items-center justify-center rounded-md bg-white/12.5 px-6 py-12 text-center text-sm text-white/60">
               {publicItems.length === 0
                 ? 'Este perfil aún no tiene fotos ni videos públicos.'
                 : 'No hay archivos para el filtro seleccionado.'}
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-1.5">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-0 overflow-hidden rounded-t-md rounded-bl-md">
               {filteredPublic.map((item, idx) => {
                 const isVideo = item.type === 'video'
                 const previewSrc = item.thumb || (isVideo ? null : item.src)
+                const isLast = idx === filteredPublic.length - 1
 
                 return (
                   <button
                     key={`${item.src}-${idx}`}
                     type="button"
-                    onClick={() => setLightboxIndex(idx)}
+                    onClick={() => setLightboxState({ tab: 'gallery', index: idx })}
                     aria-label={isVideo ? `Ver video ${idx + 1} de ${providerName}` : `Ver foto ${idx + 1} de ${providerName}`}
-                    className="group relative aspect-3/4 w-full overflow-hidden rounded-lg bg-white/5 cursor-pointer"
+                    className={cn(
+                      'group relative aspect-3/4 w-full overflow-hidden bg-[#eb0063] isolate cursor-pointer',
+                      isLast && 'rounded-br-md overflow-hidden'
+                    )}
                   >
                     {previewSrc ? (
                       <Image
@@ -201,15 +218,13 @@ export default function ProviderMediaTabs({
                         width={300}
                         height={400}
                         unoptimized
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        className="h-full w-full object-cover transition-all duration-300 group-hover:scale-105 group-hover:mix-blend-luminosity group-hover:grayscale"
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center bg-[#041926] text-white/70">
                         <FontAwesomeIcon icon={faPlay} className="text-3xl" />
                       </div>
                     )}
-
-                    <span className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-200 group-hover:bg-black/20" />
 
                     <span className="pointer-events-none absolute bottom-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/50 text-xs text-white backdrop-blur-xs">
                       <FontAwesomeIcon icon={isVideo ? faVideo : faImage} />
@@ -224,14 +239,28 @@ export default function ProviderMediaTabs({
 
       {/* Private Content Tab */}
       {activeTab === 'content' && privateItems.length > 0 && (
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-1.5">
-          {privateItems.map((item) => {
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-0 overflow-hidden rounded-t-md rounded-bl-md">
+          {privateItems.map((item, idx) => {
             const isPlaying = playingPreviewId === item.productId
+            const isLast = idx === privateItems.length - 1
 
             return (
               <div
                 key={item.productId}
-                className="group relative aspect-3/4 overflow-hidden rounded-lg bg-[#041926]"
+                role="button"
+                tabIndex={0}
+                aria-label={`Ver ${item.title}`}
+                onClick={() => openContentLightbox(item.productId, idx)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    openContentLightbox(item.productId, idx)
+                  }
+                }}
+                className={cn(
+                  'group relative aspect-3/4 overflow-hidden bg-[#eb0063] isolate cursor-pointer',
+                  isLast && 'rounded-br-md overflow-hidden'
+                )}
                 onMouseEnter={() => {
                   if (item.preview) playPreview(item.productId)
                 }}
@@ -254,7 +283,7 @@ export default function ProviderMediaTabs({
                     playsInline
                     loop
                     preload="metadata"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover transition-all duration-300 group-hover:scale-105 group-hover:mix-blend-luminosity group-hover:grayscale"
                   />
                 ) : item.thumb ? (
                   <Image
@@ -263,10 +292,10 @@ export default function ProviderMediaTabs({
                     width={300}
                     height={400}
                     unoptimized
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover transition-all duration-300 group-hover:scale-105 group-hover:mix-blend-luminosity group-hover:grayscale"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center text-white/40">
+                  <div className="flex h-full w-full items-center justify-center bg-[#041926] text-white/40">
                     <FontAwesomeIcon icon={faLock} className="text-3xl" />
                   </div>
                 )}
@@ -310,11 +339,11 @@ export default function ProviderMediaTabs({
       )}
 
       {/* Full-size watermarked lightbox modal */}
-      {lightboxIndex !== null && (
+      {lightboxState !== null && (
         <MediaLightbox
-          items={filteredPublic}
-          initialIndex={lightboxIndex}
-          onClose={() => setLightboxIndex(null)}
+          items={lightboxItems}
+          initialIndex={lightboxState.index}
+          onClose={() => setLightboxState(null)}
         />
       )}
     </div>

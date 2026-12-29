@@ -376,6 +376,9 @@ html.dark header::after{
 .brand  .iso{
   -webkit-box-reflect: below -8px linear-gradient(transparent 60%, rgba(0, 0, 0, 0.15) 100%);
 }
+.profile-avatar-reflect{
+  -webkit-box-reflect: below 4px linear-gradient(transparent 45%, rgba(0, 0, 0, 0.1) 100%);
+}
 .brand.no-sparkle .sparkle{
   display: none;
 }
@@ -772,4 +775,10 @@ animation: sparkle 6s infinite;
   opacity: .8;
   height: 100%;
   width: 100%;
+}
+.gm-style-pbt {
+  font-size: 0.875rem !important;
+  line-height: 1.4 !important;
+  padding: 0 1.5rem !important;
+  color: #fff !important;
 }
