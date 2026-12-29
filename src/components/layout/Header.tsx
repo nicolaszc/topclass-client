@@ -28,16 +28,16 @@ export default function Header() {
           isDesktopSearchResultsOpen ? 'z-70' : 'z-40'
         )}
       >
-        <div className="mx-auto max-w-screen px-3 md:px-10 h-20 md:h-22.5 flex items-center justify-between bg-(--primary-l) dark:bg-(--bg-d) relative z-2">
+        <div className="mx-auto max-w-screen px-3 md:px-10 h-20 md:h-22.5 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] bg-(--primary-l) dark:bg-(--bg-d) relative z-2">
           
-          <Link href="/">
+          <Link href="/" className="md:justify-self-start">
             <Logo className='scale-95'/>
           </Link>
 
           {!isMobile && (   
             <>          
-              <ProvidersSearch/> 
-              <MainMenu />   
+              <ProvidersSearch className="md:justify-self-center" /> 
+              <MainMenu className="md:justify-self-end" />   
             </>         
           )}                          
           {isMobile && (

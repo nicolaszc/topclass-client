@@ -52,14 +52,13 @@ export default function HomeTabs({ intersect }: Props) {
   }
 
   const advancedOpen = state.advancedSearchOpen
-  const tabY = advancedOpen ? 'translate-y-[-530%]' : 'translate-y-0'
 
   return (
     <div
       className={cn(
-        'fixed top-[62svh] bottom-auto md:top-auto md:bottom-[30%] left-0 z-50 rotate-90 origin-bottom-left',
-        'transition-transform ease-out',
-        isMobile ? 'translate-y-0' : tabY
+        'fixed bottom-[100px] left-0 z-50 flex flex-col items-start gap-y-2',
+        'transition-[translate] duration-500 ease-[cubic-bezier(0.2,0,0,1)]',
+        !isMobile && advancedOpen ? '-translate-y-[170px]' : 'translate-y-0'
       )}
     >
       <button
@@ -67,10 +66,11 @@ export default function HomeTabs({ intersect }: Props) {
         onClick={() => scrollToSection('models')}
         aria-current={activeSection === 'models' ? 'location' : undefined}
         className={cn(
-          'px-4 h-9 text-white text-xs font-extralight rounded-t-md cursor-pointer backdrop-blur-sm transition-colors',
+          'w-9 py-4 items-center justify-center text-white text-xs font-extralight rounded-r-md cursor-pointer backdrop-blur-sm transition-colors',
+          '[writing-mode:vertical-rl]',
           activeSection === 'models'
-            ? 'hidden md:inline-block bg-(--blur-light-bg)/15 md:bg-black/12.5'
-            : 'inline-block bg-(--blur-light-bg)/15 hover:bg-white/25'
+            ? 'hidden md:flex bg-(--blur-light-bg)/15 md:bg-black/12.5'
+            : 'flex bg-(--blur-light-bg)/15 hover:bg-white/25'
         )}
       >
         Modelos
@@ -80,10 +80,11 @@ export default function HomeTabs({ intersect }: Props) {
         onClick={() => scrollToSection('content')}
         aria-current={activeSection === 'content' ? 'location' : undefined}
         className={cn(
-          'px-4 h-9 md:ms-2 text-white text-xs font-extralight rounded-t-md cursor-pointer backdrop-blur-sm transition-colors',
+          'w-9 py-4 items-center justify-center text-white text-xs font-extralight rounded-r-md cursor-pointer backdrop-blur-sm transition-colors',
+          '[writing-mode:vertical-rl]',
           activeSection === 'content'
-            ? 'hidden md:inline-block bg-(--blur-light-bg)/15 md:bg-black/12.5'
-            : 'inline-block bg-(--blur-light-bg)/15 hover:bg-white/25'
+            ? 'hidden md:flex bg-(--blur-light-bg)/15 md:bg-black/12.5'
+            : 'flex bg-(--blur-light-bg)/15 hover:bg-white/25'
         )}
       >
         Contenido

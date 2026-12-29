@@ -86,7 +86,7 @@ const advancedJustToggled = prevAdvancedOpen !== undefined && prevAdvancedOpen !
   
   
   const dockY = advancedOpen
-  ? "translate-y-[-35%]"         
+  ? "-translate-y-[170px]"         
   : open
     ? "translate-y-[20%]"
     : "translate-y-0"
@@ -130,7 +130,7 @@ useEffect(() => {
     <div
       id="dock"
       className={cn(
-        'flex flex-col fixed bottom-[9%] md:bottom-[15%] inset-e-0 z-50',
+        'flex flex-col fixed bottom-[100px] inset-e-0 z-50',
         'transition-transform ease-out',
         dockY
       )}
