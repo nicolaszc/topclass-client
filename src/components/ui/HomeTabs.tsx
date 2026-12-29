@@ -69,8 +69,8 @@ export default function HomeTabs({ intersect }: Props) {
           'w-9 py-4 px-4 items-center justify-center text-white text-xs font-extralight rounded-r-md cursor-pointer backdrop-blur-sm transition-colors',
           '[writing-mode:vertical-rl]',
           activeSection === 'models'
-            ? 'hidden md:flex bg-(--blur-light-bg)/15 md:bg-black/12.5'
-            : 'flex bg-(--blur-light-bg)/15 hover:bg-white/25'
+            ? 'hidden md:flex bg-white/15 md:bg-(--brand-tab-active-bg)'
+            : 'flex bg-white/15 hover:bg-white/25'
         )}
       >
         Modelos
@@ -83,8 +83,8 @@ export default function HomeTabs({ intersect }: Props) {
           'w-9 py-4 px-4 items-center justify-center text-white text-xs font-extralight rounded-r-md cursor-pointer backdrop-blur-sm transition-colors',
           '[writing-mode:vertical-rl]',
           activeSection === 'content'
-            ? 'hidden md:flex bg-(--blur-light-bg)/15 md:bg-black/12.5'
-            : 'flex bg-(--blur-light-bg)/15 hover:bg-white/25'
+            ? 'hidden md:flex bg-white/15 md:bg-(--brand-tab-active-bg)'
+            : 'flex bg-white/15 hover:bg-white/25'
         )}
       >
         Contenido

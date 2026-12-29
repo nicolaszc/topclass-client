@@ -97,14 +97,14 @@ export default function ProviderCard({ provider, featured = false, background = 
                         className="h-22.5 w-22.5 rounded-full object-cover mask-radial-at-top-left mask-radial-[40px]"
                       />
                     ) : (
-                      <div className="h-22.5 w-22.5 rounded-full bg-gray-200/60 dark:bg-gray-200/10 text-(--text-secondary-ligth-color) flex items-center justify-center text-4xl font-semibold">
-                        {name.charAt(0)}
-                      </div>
-                    )}
+                    <div className="h-22.5 w-22.5 rounded-full bg-gray-200/60 dark:bg-gray-200/10 text-(--brand-text-dark) flex items-center justify-center text-4xl font-semibold">
+                      {name.charAt(0)}
+                    </div>
+                  )}
 
-                    <span
-                      className="rounded-full w-7 h-7 flex justify-center items-center text-lg font-medium leading-1 tracking-1 text-[#041926] bg-white absolute right-0 bottom-0"
-                    >
+                  <span
+                    className="rounded-full w-7 h-7 flex justify-center items-center text-lg font-medium leading-1 tracking-1 text-(--brand-bg-dark) bg-white absolute right-0 bottom-0"
+                  >
                       +
                     </span>
                   </div>
@@ -130,7 +130,7 @@ export default function ProviderCard({ provider, featured = false, background = 
         </article>
       ):(    
         <article
-          className="relative theme-card theme-shadow overflow-hidden isolate bg-[#eb0063]"
+          className="relative theme-card theme-shadow overflow-hidden isolate bg-(--brand-cta)"
           onMouseLeave={() => setActiveTab('location')}
         >
           <Link href={`/modelo/${slug}`} className="block">
@@ -145,14 +145,14 @@ export default function ProviderCard({ provider, featured = false, background = 
                 className="h-auto w-full aspect-3/4 object-cover transition-all duration-300 hover:mix-blend-luminosity hover:grayscale"
               />
             ) : (
-              <div className="h-auto w-full aspect-3/4 bg-(--bg-d) flex items-center justify-center text-lg font-semibold text-(--primary-d)">
+              <div className="h-auto w-full aspect-3/4 bg-(--brand-bg-dark) flex items-center justify-center text-lg font-semibold text-(--brand-cta)">
                 {name.charAt(0)}
               </div>
             )}
           </Link>
 
           {showOfferBadge && (
-            <span className="absolute top-2 left-2 z-10 rounded-full bg-[#6ecdff] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm pointer-events-none leading-tight">
+            <span className="absolute top-2 left-2 z-10 rounded-full bg-(--brand-accent) px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm pointer-events-none leading-tight">
               Sale
             </span>
           )}

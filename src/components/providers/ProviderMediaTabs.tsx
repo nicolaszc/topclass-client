@@ -207,7 +207,7 @@ export default function ProviderMediaTabs({
                     onClick={() => setLightboxState({ tab: 'gallery', index: idx })}
                     aria-label={isVideo ? `Ver video ${idx + 1} de ${providerName}` : `Ver foto ${idx + 1} de ${providerName}`}
                     className={cn(
-                      'group relative aspect-3/4 w-full overflow-hidden bg-[#eb0063] isolate cursor-pointer',
+                      'group relative aspect-3/4 w-full overflow-hidden bg-(--brand-cta) isolate cursor-pointer',
                       isLast && 'rounded-br-md overflow-hidden'
                     )}
                   >
@@ -221,7 +221,7 @@ export default function ProviderMediaTabs({
                         className="h-full w-full object-cover transition-all duration-300 group-hover:scale-105 group-hover:mix-blend-luminosity group-hover:grayscale"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-[#041926] text-white/70">
+                      <div className="flex h-full w-full items-center justify-center bg-(--brand-bg-dark) text-white/70">
                         <FontAwesomeIcon icon={faPlay} className="text-3xl" />
                       </div>
                     )}
@@ -258,7 +258,7 @@ export default function ProviderMediaTabs({
                   }
                 }}
                 className={cn(
-                  'group relative aspect-3/4 overflow-hidden bg-[#eb0063] isolate cursor-pointer',
+                  'group relative aspect-3/4 overflow-hidden bg-(--brand-cta) isolate cursor-pointer',
                   isLast && 'rounded-br-md overflow-hidden'
                 )}
                 onMouseEnter={() => {
@@ -295,7 +295,7 @@ export default function ProviderMediaTabs({
                     className="h-full w-full object-cover transition-all duration-300 group-hover:scale-105 group-hover:mix-blend-luminosity group-hover:grayscale"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-[#041926] text-white/40">
+                  <div className="flex h-full w-full items-center justify-center bg-(--brand-bg-dark) text-white/40">
                     <FontAwesomeIcon icon={faLock} className="text-3xl" />
                   </div>
                 )}
@@ -328,7 +328,7 @@ export default function ProviderMediaTabs({
                       <span>{item.duration}</span>
                     </p>
                   )}
-                  <span className="mt-1.5 inline-block rounded-full bg-(--highlight-d) px-3 py-1 text-[11px] font-semibold text-[#041926]">
+                  <span className="mt-1.5 inline-block rounded-full bg-(--brand-accent) px-3 py-1 text-[11px] font-semibold text-(--brand-bg-dark) dark:text-white">
                     + CLP$ {formatPrice(item.price)}
                   </span>
                 </div>

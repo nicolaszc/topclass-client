@@ -32,8 +32,8 @@ export default function ThemeSwitch({className, ...props}:React.ButtonHTMLAttrib
   }
 
   const ICONS = {
-    dark: <FontAwesomeIcon icon={faMoon} className={cn(dark ? 'text-(--highlight-d)' : '' )}/>,
-    light: <SunIcon className={cn(dark ? 'rounded-full' : 'text-[#eb0063] text-shadow-sm fill-[#eb0063]')} />,
+    dark: <FontAwesomeIcon icon={faMoon} className={cn(dark ? 'text-(--brand-accent)' : '' )}/>,
+    light: <SunIcon className={cn(dark ? 'rounded-full' : 'text-(--brand-cta) text-shadow-sm fill-(--brand-cta)')} />,
   }
 
   if (!mounted) return null // 🔑 CLAVE ABSOLUTA

@@ -44,7 +44,7 @@ export default function MediaCounter({
           className={cn(
             'flex items-center gap-1.5 rounded-full px-3 py-1 transition cursor-pointer',
             isActive
-              ? 'bg-(--highlight-d)/25 text-(--highlight-d)'
+              ? 'bg-(--brand-accent)/25 text-(--brand-accent)'
               : 'text-white/75 hover:bg-white/10 hover:text-white'
           )}
         >

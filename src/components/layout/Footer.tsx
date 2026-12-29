@@ -2,8 +2,6 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faXTwitter, faTelegram, faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { faArrowRight} from '@fortawesome/free-solid-svg-icons'
 import Image from 'next/image'
-import siluetaDt from '@/assets/img/silueta-desktop.svg'
-import siluetaMb from '@/assets/img/silueta-mobile.svg'
 import Link from 'next/link'
 import logoJd from '@/assets/logo/logo-jd.png'
 import logoJj from '@/assets/logo/logo-jj.png'
@@ -12,7 +10,8 @@ import logoLs from '@/assets/logo/logo-ls.png'
 import logoNn from '@/assets/logo/logo-nn.png'
 import topBanner from '@/assets/img/top-banner.png'
 import topBannerMobile from '@/assets/img/top-banner-mobile.png'
-import sticker from '@/assets/img/sticker.svg'
+import FooterSticker from '@/components/ui/FooterSticker'
+import FooterSilhouette from '@/components/ui/FooterSilhouette'
 import { cn } from '@/lib/utils'
 import Logo from '@/components/ui/Logo'
 export default function Footer() {
@@ -30,7 +29,7 @@ export default function Footer() {
         </div>
       </section>
 
-      <section id="tcc-banner" className="w-full max-w-7xl mx-auto px-6 flex justify-between items-center h-22.5 max-h-22.5 bg-linear-[90deg,#9d0e4900_5%,#87053f_20%,#d5025a_47.5%,#dd357b_50%,#d5025a_57.5%,#87053f_80%,#9d0e4900_95%] overflow-x-hidden">                                
+      <section id="tcc-banner" className="w-full max-w-7xl mx-auto px-6 flex justify-between items-center h-22.5 max-h-22.5 overflow-x-hidden">                                
           
         <Link href="https://topclassclub.com/" className="notranslate flex justify-center items-center h-20 max-h-20 w-full" translate="no">
           
@@ -38,17 +37,17 @@ export default function Footer() {
           <Image src={topBannerMobile} alt="banner" className="block md:hidden m-auto absolute h-20 max-h-20 mix-blend-luminosity grayscale opacity-50" height={80} />          
 
           <h4 className="m-0 text-center text-white relative flex flex-col text-xl md:text-2xl font-light tracking-[4px] text-shadow-md md:text-shadow-none ">
-            <small className="block text-white/75 md:text-[#61042b]/75 text-xs font-normal tracking-widest">NightClub Online, foros y más</small>
+            <small className="block text-white/75 md:text-(--brand-banner-eyebrow) text-xs font-normal tracking-widest">NightClub Online, foros y más</small>
             TopClassClub.com
           </h4>
           
-          <Image src={sticker} alt="release sticker" className="h-20 sticker" height={80} />
+          <FooterSticker className="h-20 w-auto sticker" />
           
         </Link>
                    
       </section>
       
-      <div id="footer-gradient" className="bg-linear-[0deg,#61042b_10%,#61042b00_100%] relative z-2">
+      <div id="footer-gradient" className="relative z-2">
 
         <section id="newsletter" className='w-full max-w-7xl mx-auto px-6 mt-12'>
           <div className="flex flex-col items-center justify-center">
@@ -104,20 +103,7 @@ export default function Footer() {
         
         </section>
       </div>
-      <Image
-        src={siluetaDt}
-        alt="Silueta TopClass"
-        height={560}
-        className="hidden md:block h-140 w-auto absolute bottom-5 right-0"
-        priority
-      /> 
-      <Image
-        src={siluetaMb}
-        alt="Silueta TopClass"
-        height={560}
-        className="md:hidden h-auto w-[80%] absolute bottom-8 mx-[10%]"
-        priority
-      /> 
+      <FooterSilhouette />
     </footer>
   )
 }

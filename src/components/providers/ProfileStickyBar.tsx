@@ -29,13 +29,13 @@ export default function ProfileStickyBar({ data, isMobile }: Props) {
             CLP$ {formatPrice(data.salePrice)}
           </span>
           <span className="hidden sm:inline text-xs text-white/70">{data.unit}</span>
-          <span className="self-center rounded-full bg-[#6ecdff] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white leading-none">
+          <span className="self-center rounded-full bg-(--brand-accent) px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white leading-none">
             Sale
           </span>
         </>
       ) : (
         <>
-          <span className="text-sm md:text-lg font-semibold text-amber-500 tabular-nums">
+          <span className="text-sm md:text-lg font-semibold text-(--brand-accent) tabular-nums">
             CLP$ {formatPrice(data.price)}
           </span>
           <span className="hidden sm:inline text-xs text-white/70">{data.unit}</span>
@@ -51,7 +51,7 @@ export default function ProfileStickyBar({ data, isMobile }: Props) {
     }
 
     return (
-      <div className="absolute inset-0 z-20 flex items-center justify-between gap-2 bg-(--primary-l) dark:bg-(--bg-d) px-3 pointer-events-auto">
+      <div className="absolute inset-0 z-20 flex items-center justify-between gap-2 bg-(--brand-bg-light) dark:bg-(--brand-bg-dark) px-3 pointer-events-auto">
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold text-white leading-tight">
             {data.name}
@@ -92,7 +92,7 @@ export default function ProfileStickyBar({ data, isMobile }: Props) {
   return (
     <div
       className={cn(
-        'relative z-2 grid transition-[grid-template-rows,opacity] duration-200 ease-out bg-(--primary-l) dark:bg-(--bg-d)',
+        'relative z-2 grid transition-[grid-template-rows,opacity] duration-200 ease-out bg-(--brand-bg-light) dark:bg-(--brand-bg-dark)',
         data.visible
           ? 'grid-rows-[1fr] opacity-100'
           : 'grid-rows-[0fr] opacity-0 pointer-events-none'

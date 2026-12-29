@@ -24,11 +24,11 @@ export default function Header() {
       <header
         data-header-sentinel
         className={cn(
-          'bg-(--primary-l) dark:bg-(--bg-d) sticky w-full top-0 isolate after:top-full',
+          'bg-(--brand-bg-light) dark:bg-(--brand-bg-dark) sticky w-full top-0 isolate after:top-full',
           isDesktopSearchResultsOpen ? 'z-70' : 'z-40'
         )}
       >
-        <div className="mx-auto max-w-screen px-3 md:px-10 h-20 md:h-22.5 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] bg-(--primary-l) dark:bg-(--bg-d) relative z-2">
+        <div className="mx-auto max-w-screen px-3 md:px-10 h-20 md:h-22.5 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] bg-(--brand-bg-light) dark:bg-(--brand-bg-dark) relative z-2">
           
           <Link href="/" className="md:justify-self-start">
             <Logo className='scale-95'/>
@@ -90,7 +90,7 @@ export default function Header() {
 
               <Link
                 href="#"
-                className="w-full md:w-auto cta bg-(--blur-light-bg)/15 backdrop-blur-sm mt-4"
+                className="w-full md:w-auto cta bg-white/15 backdrop-blur-sm mt-4"
               >
                 Registrarse
               </Link>

@@ -51,18 +51,18 @@ export default function ProviderMapModal() {
 
           {/* Modal panel */}
           <motion.div
-            className="relative z-1 w-full max-w-4xl overflow-hidden rounded-2xl bg-(--bg-d) text-white shadow-2xl border border-white/10"
+            className="relative z-1 w-full max-w-4xl overflow-hidden rounded-2xl bg-(--brand-bg-dark) text-white shadow-2xl border border-white/10"
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
             {/* Header */}
-            <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-white/10 bg-(--bg-d)">
+            <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-white/10 bg-(--brand-bg-dark)">
               <div className="min-w-0">
                 <p className="text-sm font-medium truncate">{mapModal.title}</p>
                 <p className="text-xs text-white/70 flex items-center gap-1.5 truncate">
-                  <FontAwesomeIcon icon={faLocationDot} className="text-(--primary-d)" />
+                  <FontAwesomeIcon icon={faLocationDot} className="text-(--brand-cta)" />
                   <span>{mapModal.location}</span>
                 </p>
               </div>

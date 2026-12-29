@@ -5,47 +5,29 @@
 @plugin "tailwind-scrollbar-hide";
 
 @theme{
-  /* ajuste paleta sky */
-  --color-sky-950: #05253a;
-  --color-sky-900: #072f4a;
+  /* Semantic brand tokens (defaults; overridden via SSR <style id="site-theme-vars">) */
+  --brand-bg-light: #9d0e49;
+  --brand-bg-light-deep: #61042b;
+  --brand-bg-dark: #041926;
+  --brand-bg-dark-deep: #020e16;
+  --brand-surface-dark: #062235;
+  --brand-cta: #eb0063;
+  --brand-cta-hover: #ca0256;
+  --brand-accent: #6ecdff;
+  --brand-text-dark: #360218;
+  --brand-gradient-mid-light: #dd357b;
+  --brand-gradient-mid-dark: #0369a1;
+  --brand-tab-active-bg: rgba(0, 0, 0, 0.125);
+  --brand-silhouette: #31151a;
+  --brand-sticker-from: #6ecdff;
+  --brand-sticker-to: #1783bb;
+  --brand-banner-edge: #87053f;
+  --brand-banner-mid: #d5025a;
+  --brand-banner-center: #dd357b;
+  --brand-banner-eyebrow: rgba(97, 4, 43, 0.75);
+  --brand-footer-gradient: #61042b;
 
-   /* <main> background colors */
-  --bg-l: rgb(157,14,73);
-  --bg-d: rgb(4,25,38); 
-  --blur-light-bg: #fff;
-  
-  --primary-l: rgb(157,14,73); /* Header + footter + gradients */
-  --primary-d:  rgb(235,0,99); /* gradients textos */
-
-  /* Btns */
-  --btn-primary-light-bg: rgb(235,0,99); /* Header + footter + gradients */
-  --btn-primary-light-text:  rgb(255,255,255); /* gradients textos */
-
-  /* Text */
-  --text-primary-ligth-color: rgb(235,255,255);
-  --text-secondary-ligth-color: #360218;
-
-  --secondary-l:  rgb(255,255,255);
-  --secondary-d: rgb(157,14,73); /* Header + footter + cards */
-
-  --secondary-d-alpha: rgba(157,14,73,0);
-
-  --hover-l: #ca0256;
-  --hover-d:  var(--color-amber-400);
-
-  --highlight-l: #9d0e49; 
-  --highlight-d: var(--color-sky-500);
-
-  --lowlight-l: #61042b;
-  --lowlight-d: #013552;
-
-  --contrast-low-l: var(--color-amber-100);
-  --contrast-low-d: var(--color-sky-900);
-
-  --via-l: #dd357b;
-  --via-d: var(--color-sky-700)
-
-  --mobile-search-translate-y: 72%
+  --mobile-search-translate-y: 72%;
 }
 
 @theme inline {
@@ -59,7 +41,7 @@
 @layer components {
   
   main{
-    @apply bg-(--bg-l) dark:bg-(--bg-d); 
+    @apply bg-(--brand-bg-light) dark:bg-(--brand-bg-dark); 
   }
   #advanced-search .text-shadow-white{
     @apply text-shadow-none!
@@ -68,20 +50,20 @@
   .bg-s-fade {
     @apply bg-radial
       from-40%  
-      from-(--bg-l) to-transparent
-      dark:from-(--bg-d) dark:to-transparent;
+      from-(--brand-bg-light) to-transparent
+      dark:from-(--brand-bg-dark) dark:to-transparent;
   }
   .bg-s-fade-icon {
     @apply bg-radial
       from-20%
       to-65%  
-       from-(--primary-l)/50 to-transparent
-      dark:from-(--bg-d) dark:to-transparent;
+      from-(--brand-bg-light)/50 to-transparent
+      dark:from-(--brand-bg-dark) dark:to-transparent;
   }
 
   .bg-s-blend{
-    @apply bg-(--primary-l)/70 
-      dark:bg-(--primary-l)/70;
+    @apply bg-(--brand-bg-light)/70 
+      dark:bg-(--brand-bg-light)/70;
   }
 
 
@@ -95,11 +77,11 @@
   }
 
   .gradient{
-    @apply bg-(--primary-l) dark:bg-(--bg-d)
+    @apply bg-(--brand-bg-light) dark:bg-(--brand-bg-dark)
       bg-linear-to-b    
-      from-(--highlight-l) to-(--lowlight-l) to-80%
-      via-(--via-l) dark:via-(--via-d)
-      dark:from-(--bg-d) dark:to-(--primary-l) 
+      from-(--brand-bg-light) to-(--brand-bg-light-deep) to-80%
+      via-(--brand-gradient-mid-light) dark:via-(--brand-gradient-mid-dark)
+      dark:from-(--brand-bg-dark) dark:to-(--brand-bg-light);
   }
 
   .card-body-gradient{
@@ -110,7 +92,7 @@
   }
   
   .advanced-search-gradient{
-    @apply bg-(--bg-l) dark:bg-(--bg-d)
+    @apply bg-(--brand-bg-light) dark:bg-(--brand-bg-dark)
       bg-linear-to-b    
       from-black/5 from-10% via-black/0 via-40% to-black/0
       dark:from-black/20 dark:from-10% dark:via-50%
@@ -119,9 +101,9 @@
   .advanced-search-gradient button .btn-close{
     @apply 
       bg-linear-to-b    
-      from-(--bg-l) via-(--bg-l)/0 to-(--bg-l)/0 
+      from-(--brand-bg-light) via-(--brand-bg-light)/0 to-(--brand-bg-light)/0 
       from-50% via-50% to-50%
-      dark:from-(--bg-d) dark:via-(--bg-d)/0 dark:to-(--bg-d)/0
+      dark:from-(--brand-bg-dark) dark:via-(--brand-bg-dark)/0 dark:to-(--brand-bg-dark)/0
   }
 
   .advanced-search-gradient button .btn-close span{
@@ -145,17 +127,10 @@
   }
 
   /* Text */
-  .txt-sm{
-
-  }
   .txt{
-    @apply text-(--text-secondary-ligth-color) 
+    @apply text-(--brand-text-dark) 
     dark:text-white/80 
-      leading-relaxed ;
-  }
-
-  .txt-lg{
-
+      leading-relaxed;
   }
 
   .section-title{
@@ -191,19 +166,19 @@
       focus:scale-[1.1];
   }
   .cta-bg{
-    @apply bg-(--btn-primary-light-bg) dark:bg-(--primary-l)
-      hover:bg-(--hover-l)
-      hover:text-(--btn-primary-light-text)
-      text-(--btn-primary-light-text) ;
+    @apply bg-(--brand-cta)
+      hover:bg-(--brand-cta-hover)
+      hover:text-white
+      text-white;
   }
 
   .cta-ol{
-    @apply bg-(--bg-l) dark:bg-(--bg-d)
-      hover:bg-(--hover-l)/10 dark:hover:bg-(--hover-d)/10
-      border border-(--primary-d) dark:border-(--primary-l)
-      hover:border-(--hover-l) hover:dark:border-(--hover-d) 
-      text-(--primary-d) dark:text-(--primary-l) 
-      hover:text-(--hover-l) dark:hover:text-(--hover-d) ;
+    @apply bg-(--brand-bg-light) dark:bg-(--brand-bg-dark)
+      hover:bg-(--brand-cta-hover)/10 dark:hover:bg-(--brand-accent)/10
+      border border-(--brand-cta) dark:border-(--brand-bg-light)
+      hover:border-(--brand-cta-hover) hover:dark:border-(--brand-accent) 
+      text-(--brand-cta) dark:text-(--brand-bg-light) 
+      hover:text-(--brand-cta-hover) dark:hover:text-(--brand-accent);
   }
 
  
@@ -211,15 +186,15 @@
   .tag{
     @apply rounded-sm 
       px-4 py-1
-      text-xs text-white dark:text-(--primary-d) font-light
-      bg-(--primary-d) dark:bg-(--highlight-d);
+      text-xs text-white dark:text-(--brand-cta) font-light
+      bg-(--brand-cta) dark:bg-(--brand-accent);
   }
   
   /* Card */
   .theme-card{
     @apply rounded-md
       p-0 
-      bg-white dark:bg-(--secondary-d)
+      bg-white dark:bg-(--brand-bg-light)
       font-light
       cursor-pointer
       transition-all duration-500
@@ -235,8 +210,8 @@
       rounded-lg 
       bg-white/90 
       px-4 py-2.5 md:py-2 
-      placeholder-(--text-secondary-ligth-color)/50
-      text-(--text-secondary-ligth-color)/90 text-sm
+      placeholder-(--brand-text-dark)/50
+      text-(--brand-text-dark)/90 text-sm
       font-light
       focus:outline-none; 
   }
@@ -270,7 +245,7 @@
       absolute right-0
       rounded-none 
       text-xl 
-      text-(--primary-d)
+      text-(--brand-cta)
       z-1;     
   }
 
@@ -291,7 +266,7 @@
     w-9 min-h-13 max-w-9
     text-xl
     rounded-l-lg
-    bg-(--blur-light-bg)/15 backdrop-blur-sm
+    bg-white/15 backdrop-blur-sm
     text-white/80
     hover:bg-white/25
     cursor-pointer;
@@ -305,22 +280,7 @@
 }
 
 :root {
-  --background: var(--primary-l);
-
-  /* Ajusta estos valores */
-  /* --body-top-stop: 200px;     
-  --body-bottom-stop: 376px;  
-
-  --background-image: linear-gradient(
-    180deg,
-    var(--primary-l) 0px,
-    var(--primary-l) var(--body-top-stop),
-    var(--bg-l)      var(--body-top-stop),
-    var(--bg-l)      calc(100% - var(--body-bottom-stop)),
-    var(--primary-l) calc(100% - var(--body-bottom-stop)),
-    var(--primary-l) 100%
-  ); */
-
+  --background: var(--brand-bg-light);
   --foreground: #fff;
 }
 
@@ -331,16 +291,50 @@
 }
 /* Dark mode */
 .dark {
-  --background: var(--primary-d);
+  --background: var(--brand-bg-dark);
   --background-image: none;
   --foreground: #fff;
+  --brand-cta: #6ecdff;
+  --brand-cta-hover: #1783bb;
+  --brand-accent: #eb0063;
+  --brand-text-dark: #041926;
+  --brand-tab-active-bg: rgba(255, 255, 255, 0.25);
+  --brand-silhouette: #0f2b3c;
+  --brand-sticker-from: #eb0063;
+  --brand-sticker-to: #9d0e49;
+  --brand-banner-edge: #0d5d8a;
+  --brand-banner-mid: #1783bb;
+  --brand-banner-center: #6ecdff;
+  --brand-banner-eyebrow: rgba(4, 25, 38, 0.8);
+  --brand-footer-gradient: #020e16;
 }
 
 html{
-  background-color: var(--lowlight-l);
+  background-color: var(--brand-bg-light-deep);
 }
 html.dark{
-  background-color: var(--primary-d);
+  background-color: var(--brand-bg-dark-deep);
+}
+
+#tcc-banner{
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--brand-banner-edge) 0%, transparent) 5%,
+    var(--brand-banner-edge) 20%,
+    var(--brand-banner-mid) 47.5%,
+    var(--brand-banner-center) 50%,
+    var(--brand-banner-mid) 57.5%,
+    var(--brand-banner-edge) 80%,
+    color-mix(in srgb, var(--brand-banner-edge) 0%, transparent) 95%
+  );
+}
+
+#footer-gradient{
+  background-image: linear-gradient(
+    0deg,
+    var(--brand-footer-gradient) 10%,
+    color-mix(in srgb, var(--brand-footer-gradient) 0%, transparent) 100%
+  );
 }
 body { 
   background-image: var(--background-image);
@@ -355,20 +349,20 @@ header::before{
   height:40vh;
   position:absolute;
   top: -40vh;
-  background-image: linear-gradient(0deg, var(--secondary-d) 0%, var(--secondary-d-alpha) 100%);
+  background-image: linear-gradient(0deg, var(--brand-bg-light) 0%, color-mix(in srgb, var(--brand-bg-light) 0%, transparent) 100%);
 }
 header::after{
   content: '';
   width: 100vw;
   height:40px;
   position:absolute;
-  background-image: linear-gradient(180deg, var(--secondary-d) 0%, var(--secondary-d-alpha) 100%);
+  background-image: linear-gradient(180deg, var(--brand-bg-light) 0%, color-mix(in srgb, var(--brand-bg-light) 0%, transparent) 100%);
 }
 html.dark header::before{
-  background-image: linear-gradient(0deg, var(--bg-d) 0%, var(--secondary-d-alpha) 100%);
+  background-image: linear-gradient(0deg, var(--brand-bg-dark) 0%, color-mix(in srgb, var(--brand-bg-dark) 0%, transparent) 100%);
 }
 html.dark header::after{
-  background-image: linear-gradient(180deg, var(--bg-d) 0%, var(--secondary-d-alpha) 100%);
+  background-image: linear-gradient(180deg, var(--brand-bg-dark) 0%, color-mix(in srgb, var(--brand-bg-dark) 0%, transparent) 100%);
 }
 .brand  span{
   -webkit-box-reflect: below -20px linear-gradient(transparent 45%, rgba(0, 0, 0, 0.4) 100%);
@@ -422,7 +416,7 @@ animation: sparkle 6s infinite;
   90% {
       transform: scale(.75) rotate(30deg);
       opacity: 1;
-      filter: blur(.75);
+      filter: blur(.75px);
   }
   95% {
       transform: scale(1.25) rotate(15deg);
@@ -461,13 +455,13 @@ animation: sparkle 6s infinite;
 @keyframes shake {
   0% { transform: translate(0, 0) rotate(0deg); }
   10% { transform: translate(3px, 3px) rotate(3deg); }
-  20% { transform: translate(0, 0) rotate(0eg); }
+  20% { transform: translate(0, 0) rotate(0deg); }
   30% { transform: translate(-3px, 3px) rotate(-3deg); }
   40% { transform: translate(0, 0) rotate(0deg); }
   50% { transform: translate(3px, 3px) rotate(3deg); }
-  60% { transform: translate(0, 0) rotate(0eg); }
+  60% { transform: translate(0, 0) rotate(0deg); }
   70% { transform: translate(-3px, 3px) rotate(-3deg); }
-  80% { transform: translate(0, 0) rotate(0eg); }
+  80% { transform: translate(0, 0) rotate(0deg); }
   90% { transform: translate(-3px, 3px) rotate(-3deg); }
   100% { transform: translate(0, 0) rotate(0deg); }
 }
@@ -716,7 +710,7 @@ animation: sparkle 6s infinite;
     letter-spacing:0.675rem;
     opacity: .75;
     font-size: 2rem;
-    color: #6ecdff;
+    color: var(--brand-accent);
 }
 
 .strip .current_site{
@@ -749,7 +743,7 @@ animation: sparkle 6s infinite;
 
 @keyframes sticker {
 	50% {
-		filter: drop-shadow(0 3px 6px rgb(from var(--dark-color) r g b / .4));
+		filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--brand-bg-dark) 40%, transparent));
 		transform: scale(1) rotate(0deg);
 	}
 } 

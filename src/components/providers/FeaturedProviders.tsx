@@ -150,7 +150,7 @@ export default function FeaturedProviders({
                   className={cn(
                     'block h-2 rounded-full transition-all duration-300 ease-out',
                     isActive
-                      ? 'w-7 bg-[#6ecdff] shadow-sm'
+                      ? 'w-7 bg-(--brand-accent) shadow-sm'
                       : 'w-2 bg-white/45 hover:bg-white/75'
                   )}
                 />

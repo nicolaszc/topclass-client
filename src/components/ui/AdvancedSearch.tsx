@@ -38,7 +38,7 @@ export default function AdvabcedSearch({ className}: Props) {
         className,
       )}
     >
-      <div className="relative bg-(--blur-light-bg)/15 backdrop-blur-sm mt-6.5 py-12 "> 
+      <div className="relative bg-white/15 backdrop-blur-sm mt-6.5 py-12 "> 
         
         <button
             onClick={(e) => {e.stopPropagation();actions.requestMobileSearch('close');searchRef.current?.clear()}}
@@ -49,7 +49,7 @@ export default function AdvabcedSearch({ className}: Props) {
             aria-label="Dismiss hint"
           >
             <div className="btn-close rounded-full w-6.5! h-6.5! overflow-hidden relative">
-              <span className="backdrop-blur-sm absolute top-0 left-0 w-6.5! h-3.25! bg-(--blur-light-bg)/15"></span>
+              <span className="backdrop-blur-sm absolute top-0 left-0 w-6.5! h-3.25! bg-white/15"></span>
               <span className="flex items-center relative z-2 justify-center w-6.5! h-6.5!">
                 <FontAwesomeIcon icon={faXmark} className="w-3.25! h-3.25!" />
               </span>

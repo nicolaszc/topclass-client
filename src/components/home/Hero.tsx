@@ -242,7 +242,7 @@ export default function Hero({ intersect }: Props) {
                     className={cn(
                       'block w-2 rounded-full transition-all duration-300 ease-out',
                       isActive
-                        ? 'h-7 bg-[#6ecdff] shadow-sm'
+                        ? 'h-7 bg-(--brand-accent) shadow-sm'
                         : 'h-2 bg-white/45 hover:bg-white/75'
                     )}
                   />
@@ -265,18 +265,18 @@ export default function Hero({ intersect }: Props) {
               {currentSlide.eyebrow && (
                 <p
                   ref={eyebrowRef}
-                  className="mt-10 text-center text-white font-light uppercase text-xs text-shadow-lg text-shadow-[#041926]/50 dark:text-shadow-sky-950/50 tracking-[.5rem]"
+                  className="mt-10 text-center text-white font-light uppercase text-xs text-shadow-lg text-shadow-(--brand-bg-dark)/50 dark:text-shadow-sky-950/50 tracking-[.5rem]"
                 >
                   {currentSlide.eyebrow}
                 </p>
               )}
 
-              <h1 className="my-2 text-center text-[#6ecdff] text-4xl font-medium tracking-normal text-shadow-lg text-shadow-[#041926]/50">
+              <h1 className="my-2 text-center text-(--brand-accent) text-4xl font-medium tracking-normal text-shadow-lg text-shadow-(--brand-bg-dark)/50">
                 {currentSlide.title}
               </h1>
 
               {currentSlide.subtitle && (
-                <p className="text-center text-white font-light uppercase text-xs text-shadow-lg text-shadow-[#041926]/50 tracking-[.5rem]">
+                <p className="text-center text-white font-light uppercase text-xs text-shadow-lg text-shadow-(--brand-bg-dark)/50 tracking-[.5rem]">
                   {currentSlide.subtitle}
                 </p>
               )}

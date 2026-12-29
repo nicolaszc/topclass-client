@@ -6,6 +6,7 @@ import { ThemeProvider } from '@/context/ThemeContext'
 import { UIProvider } from '@/context/UIContext'
 import LayoutShell from "@/components/layout/LayoutShell"
 import {montserrat} from '@/styles/fonts/fonts'
+import { buildThemeCss } from '@/lib/theme'
 import { config } from '@fortawesome/fontawesome-svg-core'
 
 import '@fortawesome/fontawesome-svg-core/styles.css'
@@ -37,7 +38,12 @@ export default function RootLayout(
   { children }: { children: React.ReactNode}) {
   return (
     <html lang="es" className={`${montserrat.className}`}>
-
+      <head>
+        <style
+          id="site-theme-vars"
+          dangerouslySetInnerHTML={{ __html: buildThemeCss() }}
+        />
+      </head>
       <body className="font-sans min-h-screen flex flex-col relative">
 
         <ThemeProvider>

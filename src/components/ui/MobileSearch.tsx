@@ -134,7 +134,7 @@ export default function MobileSearch({ className }: Props) {
 
         {/* Backdrop FULL (siempre parte en 0 visual) */}
         <div className={cn(
-          "absolute inset-0 bg-(--blur-light-bg)/15 backdrop-blur-sm transition-opacity duration-600 overflow-x-hidden",
+          "absolute inset-0 bg-white/15 backdrop-blur-sm transition-opacity duration-600 overflow-x-hidden",
           open ? "opacity-100" : "opacity-0 pointer-events-none")}  
           onPointerDown={(e) => e.stopPropagation()}
           onClick={(e) => {
@@ -148,8 +148,8 @@ export default function MobileSearch({ className }: Props) {
             "relative h-full",
             "transition-transform-color duration-500", 
             "pointer-events-auto",
-            peek && "bg-(--blur-light-bg)/15 backdrop-blur-sm",
-            open && "bg-(--blur-light-bg)/0"
+            peek && "bg-white/15 backdrop-blur-sm",
+            open && "bg-white/0"
           )}
           style={{
             translate: `0 ${translateY}px`,
@@ -179,7 +179,7 @@ export default function MobileSearch({ className }: Props) {
                 aria-label="Dismiss hint"
               >
               <div className="btn-close rounded-full w-6.5! h-6.5! overflow-hidden relative">
-              <span className="backdrop-blur-sm absolute top-0 left-0 w-6.5! h-3.25! bg-(--blur-light-bg)/10"></span>
+              <span className="backdrop-blur-sm absolute top-0 left-0 w-6.5! h-3.25! bg-white/10"></span>
               <span className="flex items-center justify-center w-6.5! h-6.5!">
                 <FontAwesomeIcon icon={faXmark} className="w-3.25! h-3.25!" />
               </span>
@@ -215,7 +215,7 @@ export default function MobileSearch({ className }: Props) {
                 <FontAwesomeIcon icon={faCircleArrowUp} className="absolute right-0 px-2 text-[20px]"/>
               </div>
 
-              <div className={cn("px-6 py-2 text-white/50 dark:text-(--primary-d) bg-(--primary-d)/75 dark:bg-(--primary-l)/50 rounded-r-full rounded-l-none basis-1/3")}>
+              <div className={cn("px-6 py-2 text-white/50 dark:text-(--brand-cta) bg-(--brand-cta)/75 dark:bg-(--brand-bg-light)/50 rounded-r-full rounded-l-none basis-1/3")}>
                 Buscar
               </div>
             </div>

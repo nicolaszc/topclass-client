@@ -170,7 +170,7 @@ export default function ProviderMap({
   const embedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(embedQuery)}&z=${zoom}&output=embed`
 
   return (
-    <div className={cn('relative w-full h-full bg-[#041926]', className)}>
+    <div className={cn('relative w-full h-full bg-(--brand-bg-dark)', className)}>
       {useJsSdk ? (
         <div ref={mapContainerRef} className="w-full h-full" />
       ) : (

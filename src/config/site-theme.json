@@ -1,0 +1,45 @@
+{
+  "site": {
+    "slug": "trans",
+    "brandName": "TopClass",
+    "label": "Trans"
+  },
+  "theme": {
+    "light": {
+      "bg": "#9d0e49",
+      "bgDeep": "#61042b",
+      "surface": "#87053f",
+      "cta": "#eb0063",
+      "ctaHover": "#ca0256",
+      "accent": "#6ecdff",
+      "textDark": "#360218",
+      "gradientMid": "#dd357b",
+      "tabActiveBg": "rgba(0, 0, 0, 0.125)",
+      "silhouette": "#31151a",
+      "stickerFrom": "#6ecdff",
+      "stickerTo": "#1783bb",
+      "bannerEdge": "#87053f",
+      "bannerMid": "#d5025a",
+      "bannerCenter": "#dd357b",
+      "bannerEyebrow": "rgba(97, 4, 43, 0.75)"
+    },
+    "dark": {
+      "bg": "#041926",
+      "bgDeep": "#020e16",
+      "surface": "#062235",
+      "cta": "#6ecdff",
+      "ctaHover": "#1783bb",
+      "accent": "#eb0063",
+      "textDark": "#041926",
+      "gradientMid": "#0369a1",
+      "tabActiveBg": "rgba(255, 255, 255, 0.25)",
+      "silhouette": "#0f2b3c",
+      "stickerFrom": "#eb0063",
+      "stickerTo": "#9d0e49",
+      "bannerEdge": "#0d5d8a",
+      "bannerMid": "#1783bb",
+      "bannerCenter": "#6ecdff",
+      "bannerEyebrow": "rgba(4, 25, 38, 0.8)"
+    }
+  }
+}

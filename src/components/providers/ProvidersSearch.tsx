@@ -123,7 +123,7 @@ const SuggestionsContent = React.memo(function SuggestionsContent({
   const isMobile = state.isMobile
   
   return (
-    <div className={cn('theme-search-shadow md:flex md:justify-center md:py-2 md:px-10', isMobile && 'text-white bg-(--primary-d)/10 backdrop-blur')}>
+    <div className={cn('theme-search-shadow md:flex md:justify-center md:py-2 md:px-10', isMobile && 'text-white bg-(--brand-cta)/10 backdrop-blur')}>
       {/* Categories */}
       {suggestions.categories.length > 0 && (
         <div className={cn("py-4", totalServices && totalLocations && totalProviders && isMobile && "border-b border-white/20")}>
@@ -132,7 +132,7 @@ const SuggestionsContent = React.memo(function SuggestionsContent({
             <div
               key={s}
               onClick={() => onPickService(s)}
-              className="px-6 py-2 cursor-pointer md:hover:bg-(--lowlight-l)/10 md:dark:hover:bg-white/10 capitalize"
+              className="px-6 py-2 cursor-pointer md:hover:bg-(--brand-bg-light-deep)/10 md:dark:hover:bg-white/10 capitalize"
             >
               {s}
             </div>
@@ -148,7 +148,7 @@ const SuggestionsContent = React.memo(function SuggestionsContent({
             <div
               key={s}
               onClick={() => onPickService(s)}
-              className="px-6 py-2 cursor-pointer md:hover:bg-(--lowlight-l)/10 md:dark:hover:bg-white/10"
+              className="px-6 py-2 cursor-pointer md:hover:bg-(--brand-bg-light-deep)/10 md:dark:hover:bg-white/10"
             >
               {s}
             </div>
@@ -164,7 +164,7 @@ const SuggestionsContent = React.memo(function SuggestionsContent({
             <div
               key={l}
               onClick={() => onPickLocation(l)}
-              className="px-6 py-2 cursor-pointer md:hover:bg-(--lowlight-l)/10 md:dark:hover:bg-white/10"
+              className="px-6 py-2 cursor-pointer md:hover:bg-(--brand-bg-light-deep)/10 md:dark:hover:bg-white/10"
             >
               {l}
             </div>
@@ -180,7 +180,7 @@ const SuggestionsContent = React.memo(function SuggestionsContent({
             <div
               key={p.id}
               onClick={() => onPickProvider(p.slug)}
-              className="px-6 py-2 cursor-pointer md:hover:bg-(--lowlight-l)/10 md:dark:hover:bg-white/10"
+              className="px-6 py-2 cursor-pointer md:hover:bg-(--brand-bg-light-deep)/10 md:dark:hover:bg-white/10"
             >
               <div className="font-semibold leading-tight">{p.name}</div>
               <div className="text-xs opacity-60 truncate">{p.title}</div>
@@ -195,7 +195,7 @@ const SuggestionsContent = React.memo(function SuggestionsContent({
           onClick={onSubmit}
           className={cn(
             'w-full text-center uppercase md:px-8 py-2 font-normal cursor-pointer md:w-42 md:rounded-full text-white',
-            'bg-(--blur-light-bg)/15',
+            'bg-white/15',
             'hover:bg-white/25'
           )}
         >
@@ -383,7 +383,7 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
    <>
      
 
-    <div id="search-box" className={cn(containerStyles[variant], "bg-(--primary-l)/90 dark:bg-[#143450] md:bg-transparent md:dark:bg-transparent md:z-30",  className)} onClick={(e) => e.stopPropagation()} onPointerDown={(e) => e.stopPropagation()}>   
+    <div id="search-box" className={cn(containerStyles[variant], "bg-(--brand-bg-light)/90 dark:bg-(--brand-surface-dark) md:bg-transparent md:dark:bg-transparent md:z-30",  className)} onClick={(e) => e.stopPropagation()} onPointerDown={(e) => e.stopPropagation()}>   
       <div className='relative basis-2/3'>
         <input
           ref={inputRef}

@@ -233,7 +233,7 @@ export default function ProviderProfile({
                       className="h-30 w-30 md:h-36 md:w-36 rounded-full object-cover object-top"
                     />
                   ) : (
-                    <div className="h-30 w-30 md:h-36 md:w-36 rounded-full bg-[#041926] flex items-center justify-center text-4xl font-semibold text-white">
+                    <div className="h-30 w-30 md:h-36 md:w-36 rounded-full bg-(--brand-bg-dark) flex items-center justify-center text-4xl font-semibold text-white">
                       {name.charAt(0)}
                     </div>
                   )}
@@ -248,7 +248,7 @@ export default function ProviderProfile({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={social.label}
-                        className="transition hover:text-[#6ecdff]"
+                        className="transition hover:text-(--brand-accent)"
                       >
                         <FontAwesomeIcon icon={social.icon} />
                       </a>
@@ -297,7 +297,7 @@ export default function ProviderProfile({
                           CLP$ {formatPrice(displaySalePrice)}
                         </span>
                         <span className="text-xs text-white/70">{displayUnit}</span>
-                        <span className="self-center rounded-full bg-[#6ecdff] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white leading-none">
+                        <span className="self-center rounded-full bg-(--brand-accent) px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white leading-none">
                           Sale
                         </span>
                       </p>
@@ -305,7 +305,7 @@ export default function ProviderProfile({
                       <p className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
                         <FontAwesomeIcon icon={faTag} className="self-center text-white" />
                         <span>CLP$</span>
-                        <span className="text-2xl font-semibold tracking-tight text-amber-500 tabular-nums">
+                        <span className="text-2xl font-semibold tracking-tight text-(--brand-accent) tabular-nums">
                           {formatPrice(displayPrice)}
                         </span>
                         <span className="text-white/70">{displayUnit}</span>

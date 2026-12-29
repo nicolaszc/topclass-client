@@ -157,7 +157,7 @@ useEffect(() => {
       <div
         suppressHydrationWarning
         className={cn(
-          'flex flex-col text-(--primary-d)/80 dark:text-white/80',
+          'flex flex-col text-(--brand-cta)/80 dark:text-white/80',
           isMobilePeek ? 'translate-y-15' : 'translate-y-0'
         )}
         style={dockBodyPeekStyle}

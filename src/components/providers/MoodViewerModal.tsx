@@ -244,7 +244,7 @@ export default function MoodViewerModal({
 
       {/* Centered vertical story frame */}
       <div
-        className="relative h-[82vh] max-h-[760px] w-[92vw] max-w-[420px] overflow-hidden rounded-md bg-[#041926] shadow-2xl"
+        className="relative h-[82vh] max-h-[760px] w-[92vw] max-w-[420px] overflow-hidden rounded-md bg-(--brand-bg-dark) shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Ambient blurred backdrop */}
@@ -312,7 +312,7 @@ export default function MoodViewerModal({
                   className="h-full w-full rounded-full object-cover object-top"
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center rounded-full bg-[#041926] text-xs font-semibold text-white">
+                <div className="flex h-full w-full items-center justify-center rounded-full bg-(--brand-bg-dark) text-xs font-semibold text-white">
                   {provider.name.charAt(0)}
                 </div>
               )}
@@ -334,7 +334,7 @@ export default function MoodViewerModal({
             <Link
               href={`/modelo/${provider.slug}`}
               onClick={onClose}
-              className="rounded-full bg-[#eb0063] px-3 py-1 text-[11px] font-medium text-white transition hover:bg-[#d10058] whitespace-nowrap"
+              className="rounded-full bg-(--brand-cta) px-3 py-1 text-[11px] font-medium text-white transition hover:bg-(--brand-cta-hover) whitespace-nowrap"
             >
               Ver perfil
             </Link>
@@ -395,13 +395,13 @@ export default function MoodViewerModal({
                     isActive
                       ? 'w-7 bg-white/30 shadow-sm'
                       : isCompleted
-                        ? 'w-2 bg-[#6ecdff]/85'
+                        ? 'w-2 bg-(--brand-accent)/85'
                         : 'w-2 bg-white/45 hover:bg-white/75'
                   )}
                 >
                   {isActive && (
                     <span
-                      className="block h-full rounded-full bg-[#6ecdff]"
+                      className="block h-full rounded-full bg-(--brand-accent)"
                       style={{ width: `${progress}%` }}
                     />
                   )}
