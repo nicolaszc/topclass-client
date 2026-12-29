@@ -10,10 +10,17 @@
 */
 
 import ProviderCard from '@/components/providers/ProviderCard'
-import { providers } from '@/data/providers'
+import { providers as defaultProviders } from '@/data/providers'
+import type { Provider } from '@/interfaces/provider'
 
-export default function RelatedProviders() {
-  const featured = providers.filter(p => p.featured).slice(0, 6)
+interface Props {
+  items?: Provider[]
+}
+
+export default function RelatedProviders({ items }: Props) {
+  const featured = items
+    ? items.slice(0, 6)
+    : defaultProviders.filter(p => p.featured).slice(0, 6)
 
   if (featured.length === 0) return null
 

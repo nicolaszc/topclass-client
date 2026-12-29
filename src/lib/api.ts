@@ -1,5 +1,7 @@
 import { headers } from 'next/headers'
 import type { Provider } from '@/interfaces/provider'
+import type { ProviderMediaPayload } from '@/interfaces/media'
+import type { ProviderCommentsPayload } from '@/interfaces/comment'
 
 const DEFAULT_REVALIDATE_SECONDS = 60
 
@@ -119,6 +121,58 @@ export async function fetchProviderBySlug(slug: string): Promise<Provider | null
     return data && typeof data === 'object' ? (data as Provider) : null
   } catch (error) {
     console.error(`fetchProviderBySlug error for ${url}:`, error)
+    return null
+  }
+}
+
+export async function fetchProviderMediaBySlug(slug: string): Promise<ProviderMediaPayload | null> {
+  const cleanSlug = slug.trim()
+  if (!cleanSlug) return null
+
+  const baseUrl = await resolveApiBaseUrl()
+  const url = `${baseUrl}/wp-json/mp/v1/providers-media/${encodeURIComponent(cleanSlug)}`
+
+  try {
+    const res = await fetch(url, {
+      next: { revalidate: DEFAULT_REVALIDATE_SECONDS },
+    })
+    if (!res.ok) {
+      if (res.status !== 404) {
+        console.error(`fetchProviderMediaBySlug failed (${res.status}) for ${url}`)
+      }
+      return null
+    }
+    const data: unknown = await res.json()
+    return data && typeof data === 'object' ? (data as ProviderMediaPayload) : null
+  } catch (error) {
+    console.error(`fetchProviderMediaBySlug error for ${url}:`, error)
+    return null
+  }
+}
+
+export async function fetchProviderCommentsBySlug(
+  slug: string
+): Promise<ProviderCommentsPayload | null> {
+  const cleanSlug = slug.trim()
+  if (!cleanSlug) return null
+
+  const baseUrl = await resolveApiBaseUrl()
+  const url = `${baseUrl}/wp-json/mp/v1/providers/${encodeURIComponent(cleanSlug)}/comments`
+
+  try {
+    const res = await fetch(url, {
+      next: { revalidate: 30 },
+    })
+    if (!res.ok) {
+      if (res.status !== 404) {
+        console.error(`fetchProviderCommentsBySlug failed (${res.status}) for ${url}`)
+      }
+      return null
+    }
+    const data: unknown = await res.json()
+    return data && typeof data === 'object' ? (data as ProviderCommentsPayload) : null
+  } catch (error) {
+    console.error(`fetchProviderCommentsBySlug error for ${url}:`, error)
     return null
   }
 }
