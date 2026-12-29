@@ -4,6 +4,7 @@ export interface ProviderServiceOption {
   id: string
   label: string
   price: number
+  salePrice?: number | null
   productId?: number | null
   variationId?: number | null
 }
@@ -41,6 +42,7 @@ export interface Provider {
   availability?: ProviderAvailability
   services: string[]
   priceFrom?: number
+  salePrice?: number | null
   onlinePayment?: boolean
   serviceProductId?: number | null
   serviceOptions?: ProviderServiceOption[]

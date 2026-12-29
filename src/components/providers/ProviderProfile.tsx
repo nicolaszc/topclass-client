@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import Image from 'next/image'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
@@ -15,7 +15,11 @@ import {
   faXTwitter,
   faYoutube,
 } from '@fortawesome/free-brands-svg-icons'
-import type { Provider, ProviderAvailability } from '@/interfaces/provider'
+import type {
+  Provider,
+  ProviderAvailability,
+  ProviderServiceOption,
+} from '@/interfaces/provider'
 import type { ProviderMediaBuckets } from '@/interfaces/media'
 import type { ProviderCommentsPayload } from '@/interfaces/comment'
 import ProviderMediaTabs from '@/components/providers/ProviderMediaTabs'
@@ -51,6 +55,8 @@ export default function ProviderProfile({
 }: Props) {
   const infoRef = useRef<HTMLDivElement>(null)
   const mediaRef = useRef<HTMLDivElement>(null)
+  const [selectedOption, setSelectedOption] =
+    useState<ProviderServiceOption | null>(null)
   const { recalculate } = useDualStickyColumns({
     leftRef: infoRef,
     rightRef: mediaRef,
@@ -66,6 +72,7 @@ export default function ProviderProfile({
     phoneFormatted,
     availability,
     priceFrom: price,
+    salePrice,
     onlinePayment,
     serviceOptions,
     image,
@@ -105,12 +112,29 @@ export default function ProviderProfile({
     { label: 'Dotación', value: profile?.extra ?? null },
   ].filter((row): row is { label: string; value: string } => Boolean(row.value))
 
-  const effectiveServiceOptions =
+  const effectiveServiceOptions: ProviderServiceOption[] =
     onlinePayment && price && price > 0
       ? serviceOptions && serviceOptions.length > 0
         ? serviceOptions
-        : [{ id: '1-hora', label: '1 hora', price }]
+        : [{ id: '1-hora', label: '1 hora', price, salePrice: salePrice ?? null }]
       : []
+
+  const activeOption: ProviderServiceOption | null =
+    selectedOption ??
+    effectiveServiceOptions[0] ??
+    (price && price > 0
+      ? { id: '1-hora', label: '1 hora', price, salePrice: salePrice ?? null }
+      : null)
+
+  const displayPrice = activeOption?.price ?? price ?? 0
+  const displaySalePrice =
+    activeOption?.salePrice && activeOption.salePrice < displayPrice
+      ? activeOption.salePrice
+      : null
+  const displayUnit =
+    activeOption && activeOption.id !== '1-hora'
+      ? `/ ${activeOption.label}`
+      : '/hr'
 
   const hasMap =
     (typeof lat === 'number' && typeof lng === 'number') || Boolean(location)
@@ -183,15 +207,36 @@ export default function ProviderProfile({
                   )}
                 </div>
 
-                {price && price > 0 && (
-                  <p className="pt-1 text-sm font-light text-white/90">
-                    <FontAwesomeIcon icon={faTag} className="me-1.5 text-(--highlight-d)" />
-                    CLP${' '}
-                    <span className="text-2xl font-semibold tracking-tight text-amber-500">
-                      {formatPrice(price)}
-                    </span>
-                    <span className="text-white/70">/hr</span>
-                  </p>
+                {displayPrice > 0 && (
+                  <div className="pt-1 text-sm font-light text-white/90">
+                    {displaySalePrice ? (
+                      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                        <FontAwesomeIcon
+                          icon={faTag}
+                          className="self-center text-(--highlight-d)"
+                        />
+                        <span className="text-sm line-through text-white/50 tabular-nums">
+                          CLP$ {formatPrice(displayPrice)}
+                        </span>
+                        <span className="text-xl md:text-2xl font-semibold tracking-tight text-white tabular-nums">
+                          CLP$ {formatPrice(displaySalePrice)}
+                        </span>
+                        <span className="text-white/70">{displayUnit}</span>
+                        <span className="self-center rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-300">
+                          Oferta
+                        </span>
+                      </div>
+                    ) : (
+                      <p>
+                        <FontAwesomeIcon icon={faTag} className="me-1.5 text-(--highlight-d)" />
+                        CLP${' '}
+                        <span className="text-2xl font-semibold tracking-tight text-amber-500 tabular-nums">
+                          {formatPrice(displayPrice)}
+                        </span>
+                        <span className="text-white/70">{displayUnit}</span>
+                      </p>
+                    )}
+                  </div>
                 )}
 
                 {(whatsappUrl || (onlinePayment && price && price > 0)) && (
@@ -213,6 +258,7 @@ export default function ProviderProfile({
                         providerId={provider.id}
                         providerName={name}
                         options={effectiveServiceOptions}
+                        onSelectOption={setSelectedOption}
                       />
                     )}
                   </div>

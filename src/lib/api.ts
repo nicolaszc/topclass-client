@@ -42,6 +42,7 @@ export function toCardProvider(p: Provider): Provider {
     availability: p.availability,
     services: Array.isArray(p.services) ? p.services : [],
     priceFrom: p.priceFrom,
+    salePrice: typeof p.salePrice === 'number' && p.salePrice > 0 ? p.salePrice : null,
     onlinePayment: Boolean(p.onlinePayment),
     image: p.image ?? null,
     categories: Array.isArray(p.categories) ? p.categories : [],

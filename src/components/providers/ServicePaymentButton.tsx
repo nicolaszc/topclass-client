@@ -61,6 +61,10 @@ export default function ServicePaymentButton({
     return null
   }
 
+  const hasSale = Boolean(selected.salePrice && selected.salePrice < selected.price)
+  const effectivePrice =
+    hasSale && selected.salePrice ? selected.salePrice : selected.price
+
   // Single default option (no chevron / dropdown)
   if (!hasMultiple) {
     return (
@@ -71,11 +75,16 @@ export default function ServicePaymentButton({
         data-option-id={selected.id}
         data-product-id={selected.productId ?? undefined}
         data-variation-id={selected.variationId ?? undefined}
-        aria-label={`Pagar servicio de ${providerName} (${selected.label} – CLP$ ${formatPrice(selected.price)})`}
+        aria-label={`Pagar servicio de ${providerName} (${selected.label} – CLP$ ${formatPrice(effectivePrice)})`}
         className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-(--highlight-d) px-5 py-2.5 text-sm font-semibold text-[#041926] transition hover:brightness-110 cursor-pointer"
       >
         <FontAwesomeIcon icon={faCreditCard} className="text-base" />
         <span>Pagar servicio</span>
+        {hasSale && (
+          <span className="rounded-full bg-[#041926] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-400">
+            Oferta
+          </span>
+        )}
       </button>
     )
   }
@@ -91,7 +100,7 @@ export default function ServicePaymentButton({
           data-option-id={selected.id}
           data-product-id={selected.productId ?? undefined}
           data-variation-id={selected.variationId ?? undefined}
-          aria-label={`Pagar ${selected.label} con ${providerName} por CLP$ ${formatPrice(selected.price)}`}
+          aria-label={`Pagar ${selected.label} con ${providerName} por CLP$ ${formatPrice(effectivePrice)}`}
           className="inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold transition hover:brightness-95 cursor-pointer"
         >
           <FontAwesomeIcon icon={faCreditCard} className="text-base" />
@@ -99,6 +108,11 @@ export default function ServicePaymentButton({
           <span className="rounded-full bg-[#041926]/15 px-2 py-0.5 text-[11px] font-medium">
             {selected.label}
           </span>
+          {hasSale && (
+            <span className="rounded-full bg-[#041926] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-400">
+              Oferta
+            </span>
+          )}
         </button>
 
         <button
@@ -123,10 +137,14 @@ export default function ServicePaymentButton({
         <ul
           role="listbox"
           aria-label="Tarifas disponibles"
-          className="absolute left-0 top-full z-30 mt-2 w-60 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/15 bg-[#062235] p-1.5 text-sm text-white shadow-xl backdrop-blur-md"
+          className="absolute left-0 top-full z-30 mt-2 w-68 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/15 bg-[#062235] p-1.5 text-sm text-white shadow-xl backdrop-blur-md"
         >
           {options.map((opt) => {
             const isSelected = opt.id === selected.id
+            const optHasSale = Boolean(opt.salePrice && opt.salePrice < opt.price)
+            const optEffective =
+              optHasSale && opt.salePrice ? opt.salePrice : opt.price
+
             return (
               <li key={opt.id} role="option" aria-selected={isSelected}>
                 <button
@@ -137,13 +155,13 @@ export default function ServicePaymentButton({
                     setOpen(false)
                   }}
                   className={cn(
-                    'flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition cursor-pointer',
+                    'flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left transition cursor-pointer',
                     isSelected
                       ? 'bg-(--highlight-d)/20 text-(--highlight-d)'
                       : 'text-white/90 hover:bg-white/10'
                   )}
                 >
-                  <span className="flex items-center gap-2 font-medium">
+                  <span className="flex items-center gap-1.5 font-medium">
                     <FontAwesomeIcon
                       icon={faCheck}
                       className={cn(
@@ -152,9 +170,14 @@ export default function ServicePaymentButton({
                       )}
                     />
                     <span>{opt.label}</span>
+                    {optHasSale && (
+                      <span className="rounded-full bg-amber-400/20 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-amber-300">
+                        Oferta
+                      </span>
+                    )}
                   </span>
-                  <span className="text-xs font-semibold tabular-nums">
-                    CLP$ {formatPrice(opt.price)}
+                  <span className="text-xs font-semibold tabular-nums whitespace-nowrap">
+                    CLP$ {formatPrice(optEffective)}
                   </span>
                 </button>
               </li>
