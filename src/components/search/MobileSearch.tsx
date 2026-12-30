@@ -6,8 +6,11 @@ import ProvidersSearch from "@/components/search/ProvidersSearch"
 import type { ProvidersSearchHandle } from "@/components/search/ProvidersSearch"
 import { useLayoutEffect, useMemo, useRef, useState, useEffect } from "react"
 import { useUI } from "@/context/UIContext"
+import { useSearch } from "@/context/SearchContext"
+import ProviderCategories from "@/components/showcase/ProviderCategories"
+import PriceRangeSlider from "@/components/search/PriceRangeSlider"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faXmark, faCircleArrowUp } from "@fortawesome/free-solid-svg-icons"
+import { faXmark, faCircleArrowUp, faRotateLeft } from "@fortawesome/free-solid-svg-icons"
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll"
 
 interface Props {
@@ -16,6 +19,15 @@ interface Props {
 
 export default function MobileSearch({ className }: Props) {
   const { state, actions } = useUI()
+  const {
+    facets,
+    filters,
+    filteredProviders,
+    hasActiveFilters,
+    toggleLocation,
+    setPriceRange,
+    resetFilters,
+  } = useSearch()
   const peek = state.mobileSearchPeek
   const open = state.mobileSearchOpen
   const vh = state.vvh ?? state.viewport.height
@@ -141,6 +153,95 @@ export default function MobileSearch({ className }: Props) {
             e.stopPropagation()
           }}  
         />
+
+        {/* Mobile Filters Panel inside open takeover */}
+        {open && (
+          <div
+            className="absolute inset-x-0 top-19 bottom-0 z-10 overflow-y-auto px-6 pb-24 pt-4 pointer-events-auto text-white"
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-white/70 mb-3">
+                  Categorías
+                </h3>
+                <ProviderCategories mode="filter" navigateOnChange={true} />
+              </div>
+
+              {facets.locations.length > 0 && (
+                <div>
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-white/70 mb-3">
+                    Ubicaciones
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {facets.locations.map((loc) => {
+                      const isActive = filters.locations.some(
+                        (l) => l.toLowerCase() === loc.toLowerCase()
+                      )
+                      return (
+                        <button
+                          key={loc}
+                          type="button"
+                          aria-pressed={isActive}
+                          onClick={() => toggleLocation(loc, { navigate: true })}
+                          className={cn(
+                            "px-3.5 py-1.5 rounded-full text-xs transition cursor-pointer font-light",
+                            isActive
+                              ? "bg-(--brand-cta) text-white font-medium shadow-sm"
+                              : "bg-white/12 text-white hover:bg-white/22"
+                          )}
+                        >
+                          {loc}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
+
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-white/70 mb-3">
+                  Precio
+                </h3>
+                <PriceRangeSlider
+                  minBound={facets.priceBounds.min}
+                  maxBound={facets.priceBounds.max}
+                  minValue={filters.minPrice}
+                  maxValue={filters.maxPrice}
+                  onChange={(min, max) => setPriceRange(min, max, { navigate: true })}
+                />
+              </div>
+
+              <div className="flex items-center justify-between gap-3 pt-4 border-t border-white/15">
+                {hasActiveFilters ? (
+                  <button
+                    type="button"
+                    onClick={() => resetFilters({ navigate: true })}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-4 py-2 text-xs text-white cursor-pointer"
+                  >
+                    <FontAwesomeIcon icon={faRotateLeft} className="text-[10px]" />
+                    <span>Limpiar</span>
+                  </button>
+                ) : (
+                  <span />
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    actions.requestSearch("close")
+                    searchRef.current?.clear()
+                  }}
+                  className="cta-bg rounded-full px-5 py-2 text-xs font-medium cursor-pointer"
+                >
+                  Ver {filteredProviders.length}{' '}
+                  {filteredProviders.length === 1 ? 'resultado' : 'resultados'}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* SHEET (solo esto se traslada) */}
         <div

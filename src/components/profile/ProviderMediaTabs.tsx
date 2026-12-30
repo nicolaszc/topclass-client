@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
+import { AnimatePresence, motion } from 'framer-motion'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faClock,
@@ -14,6 +15,7 @@ import {
 import type { ProviderMediaBuckets } from '@/interfaces/media'
 import MediaCounter from '@/components/ui/MediaCounter'
 import MediaLightbox, { type LightboxMediaItem } from '@/components/ui/MediaLightbox'
+import { FILTER_ITEM_MOTION } from '@/lib/uiMotion'
 import { cn, formatPrice } from '@/lib/utils'
 
 interface Props {
@@ -37,6 +39,7 @@ export default function ProviderMediaTabs({
 }: Props) {
   const [activeTab, setActiveTab] = useState<MediaTab>('gallery')
   const [mediaFilter, setMediaFilter] = useState<MediaFilter>('all')
+  const [contentFilter, setContentFilter] = useState<MediaFilter>('all')
   const [lightboxState, setLightboxState] = useState<LightboxState | null>(null)
   const [playingPreviewId, setPlayingPreviewId] = useState<number | null>(null)
   const videoRefs = useRef<Map<number, HTMLVideoElement>>(new Map())
@@ -67,12 +70,17 @@ export default function ProviderMediaTabs({
     return publicItems.filter((item) => item.type === mediaFilter)
   }, [publicItems, mediaFilter])
 
+  const filteredPrivate = useMemo(() => {
+    if (contentFilter === 'all') return privateItems
+    return privateItems.filter((item) => item.type === contentFilter)
+  }, [privateItems, contentFilter])
+
   const lightboxItems = useMemo<LightboxMediaItem[]>(() => {
     if (!lightboxState) return []
     if (lightboxState.tab === 'gallery') {
       return filteredPublic
     }
-    return privateItems.map((item) => ({
+    return filteredPrivate.map((item) => ({
       src:
         item.type === 'video' && item.preview
           ? item.preview
@@ -81,15 +89,21 @@ export default function ProviderMediaTabs({
       type: item.type === 'video' && item.preview ? 'video' : 'image',
       title: item.title,
     }))
-  }, [lightboxState, filteredPublic, privateItems])
+  }, [lightboxState, filteredPublic, filteredPrivate])
 
   useEffect(() => {
     if (!onLayoutChange) return
     const raf = window.requestAnimationFrame(() => {
       onLayoutChange()
     })
-    return () => window.cancelAnimationFrame(raf)
-  }, [activeTab, mediaFilter, publicItems.length, privateItems.length, onLayoutChange])
+    const settled = window.setTimeout(() => {
+      onLayoutChange()
+    }, 380)
+    return () => {
+      window.cancelAnimationFrame(raf)
+      window.clearTimeout(settled)
+    }
+  }, [activeTab, mediaFilter, contentFilter, publicItems.length, privateItems.length, onLayoutChange])
 
   const handleTabChange = (tab: MediaTab) => {
     setLightboxState(null)
@@ -99,6 +113,11 @@ export default function ProviderMediaTabs({
   const toggleFilter = (type: 'image' | 'video') => {
     setLightboxState(null)
     setMediaFilter((prev) => (prev === type ? 'all' : type))
+  }
+
+  const toggleContentFilter = (type: 'image' | 'video') => {
+    setLightboxState(null)
+    setContentFilter((prev) => (prev === type ? 'all' : type))
   }
 
   const playPreview = (productId: number) => {
@@ -179,6 +198,8 @@ export default function ProviderMediaTabs({
           <MediaCounter
             imageCount={privateImageCount}
             videoCount={privateVideoCount}
+            activeFilter={contentFilter}
+            onToggleFilter={toggleContentFilter}
             className="pb-1.5"
           />
         )}
@@ -195,43 +216,48 @@ export default function ProviderMediaTabs({
             </div>
           ) : (
             <div className="grid grid-cols-2 md:grid-cols-3 gap-0 overflow-hidden rounded-t-md rounded-bl-md">
-              {filteredPublic.map((item, idx) => {
-                const isVideo = item.type === 'video'
-                const previewSrc = item.thumb || (isVideo ? null : item.src)
-                const isLast = idx === filteredPublic.length - 1
+              <AnimatePresence mode="popLayout">
+                {filteredPublic.map((item, idx) => {
+                  const isVideo = item.type === 'video'
+                  const previewSrc = item.thumb || (isVideo ? null : item.src)
+                  const isLast = idx === filteredPublic.length - 1
 
-                return (
-                  <button
-                    key={`${item.src}-${idx}`}
-                    type="button"
-                    onClick={() => setLightboxState({ tab: 'gallery', index: idx })}
-                    aria-label={isVideo ? `Ver video ${idx + 1} de ${providerName}` : `Ver foto ${idx + 1} de ${providerName}`}
-                    className={cn(
-                      'group relative aspect-3/4 w-full overflow-hidden bg-(--brand-cta) isolate cursor-pointer',
-                      isLast && 'rounded-br-md overflow-hidden'
-                    )}
-                  >
-                    {previewSrc ? (
-                      <Image
-                        src={previewSrc}
-                        alt={item.title || `${providerName} ${idx + 1}`}
-                        width={300}
-                        height={400}
-                        unoptimized
-                        className="h-full w-full object-cover transition-all duration-300 group-hover:scale-105 group-hover:mix-blend-luminosity group-hover:grayscale"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-(--brand-bg-dark) text-white/70">
-                        <FontAwesomeIcon icon={faPlay} className="text-3xl" />
-                      </div>
-                    )}
+                  return (
+                    <motion.div
+                      key={item.src}
+                      {...FILTER_ITEM_MOTION}
+                      onLayoutAnimationComplete={() => onLayoutChange?.()}
+                      className={cn(isLast && 'rounded-br-md overflow-hidden')}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setLightboxState({ tab: 'gallery', index: idx })}
+                        aria-label={isVideo ? `Ver video ${idx + 1} de ${providerName}` : `Ver foto ${idx + 1} de ${providerName}`}
+                        className="group relative aspect-3/4 w-full overflow-hidden bg-(--brand-cta) isolate cursor-pointer block"
+                      >
+                        {previewSrc ? (
+                          <Image
+                            src={previewSrc}
+                            alt={item.title || `${providerName} ${idx + 1}`}
+                            width={300}
+                            height={400}
+                            unoptimized
+                            className="h-full w-full object-cover transition-all duration-300 group-hover:scale-105 group-hover:mix-blend-luminosity group-hover:grayscale"
+                          />
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center bg-(--brand-bg-dark) text-white/70">
+                            <FontAwesomeIcon icon={faPlay} className="text-3xl" />
+                          </div>
+                        )}
 
-                    <span className="pointer-events-none absolute bottom-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/50 text-xs text-white backdrop-blur-xs">
-                      <FontAwesomeIcon icon={isVideo ? faVideo : faImage} />
-                    </span>
-                  </button>
-                )
-              })}
+                        <span className="pointer-events-none absolute bottom-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/50 text-xs text-white backdrop-blur-xs">
+                          <FontAwesomeIcon icon={isVideo ? faVideo : faImage} />
+                        </span>
+                      </button>
+                    </motion.div>
+                  )
+                })}
+              </AnimatePresence>
             </div>
           )}
         </div>
@@ -239,103 +265,114 @@ export default function ProviderMediaTabs({
 
       {/* Private Content Tab */}
       {activeTab === 'content' && privateItems.length > 0 && (
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-0 overflow-hidden rounded-t-md rounded-bl-md">
-          {privateItems.map((item, idx) => {
-            const isPlaying = playingPreviewId === item.productId
-            const isLast = idx === privateItems.length - 1
+        filteredPrivate.length === 0 ? (
+          <div className="flex min-h-48 items-center justify-center rounded-md bg-(--brand-glass-bg) px-6 py-12 text-center text-sm text-white/60">
+            No hay contenido para el filtro seleccionado.
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-0 overflow-hidden rounded-t-md rounded-bl-md">
+            <AnimatePresence mode="popLayout">
+              {filteredPrivate.map((item, idx) => {
+                const isPlaying = playingPreviewId === item.productId
+                const isLast = idx === filteredPrivate.length - 1
 
-            return (
-              <div
-                key={item.productId}
-                role="button"
-                tabIndex={0}
-                aria-label={`Ver ${item.title}`}
-                onClick={() => openContentLightbox(item.productId, idx)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    openContentLightbox(item.productId, idx)
-                  }
-                }}
-                className={cn(
-                  'group relative aspect-3/4 overflow-hidden bg-(--brand-cta) isolate cursor-pointer',
-                  isLast && 'rounded-br-md overflow-hidden'
-                )}
-                onMouseEnter={() => {
-                  if (item.preview) playPreview(item.productId)
-                }}
-                onMouseLeave={() => {
-                  if (item.preview) pausePreview(item.productId)
-                }}
-              >
-                {item.preview ? (
-                  <video
-                    ref={(el) => {
-                      if (el) {
-                        videoRefs.current.set(item.productId, el)
-                      } else {
-                        videoRefs.current.delete(item.productId)
-                      }
-                    }}
-                    src={item.preview}
-                    poster={item.thumb ?? undefined}
-                    muted
-                    playsInline
-                    loop
-                    preload="metadata"
-                    className="h-full w-full object-cover transition-all duration-300 group-hover:scale-105 group-hover:mix-blend-luminosity group-hover:grayscale"
-                  />
-                ) : item.thumb ? (
-                  <Image
-                    src={item.thumb}
-                    alt={item.title}
-                    width={300}
-                    height={400}
-                    unoptimized
-                    className="h-full w-full object-cover transition-all duration-300 group-hover:scale-105 group-hover:mix-blend-luminosity group-hover:grayscale"
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-(--brand-bg-dark) text-white/40">
-                    <FontAwesomeIcon icon={faLock} className="text-3xl" />
-                  </div>
-                )}
-
-                {/* Mobile preview play/pause toggle */}
-                {item.preview && (
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      if (isPlaying) {
-                        pausePreview(item.productId)
-                      } else {
-                        playPreview(item.productId)
-                      }
-                    }}
-                    aria-label={isPlaying ? 'Pausar vista previa' : 'Reproducir vista previa'}
-                    className="absolute top-2 right-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-xs md:hidden cursor-pointer"
+                return (
+                  <motion.div
+                    key={item.productId}
+                    {...FILTER_ITEM_MOTION}
+                    onLayoutAnimationComplete={() => onLayoutChange?.()}
+                    className={cn(isLast && 'rounded-br-md overflow-hidden')}
                   >
-                    <FontAwesomeIcon icon={isPlaying ? faPause : faPlay} className="text-xs" />
-                  </button>
-                )}
+                    <div
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Ver ${item.title}`}
+                      onClick={() => openContentLightbox(item.productId, idx)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault()
+                          openContentLightbox(item.productId, idx)
+                        }
+                      }}
+                      className="group relative aspect-3/4 overflow-hidden bg-(--brand-cta) isolate cursor-pointer"
+                      onMouseEnter={() => {
+                        if (item.preview) playPreview(item.productId)
+                      }}
+                      onMouseLeave={() => {
+                        if (item.preview) pausePreview(item.productId)
+                      }}
+                    >
+                      {item.preview ? (
+                        <video
+                          ref={(el) => {
+                            if (el) {
+                              videoRefs.current.set(item.productId, el)
+                            } else {
+                              videoRefs.current.delete(item.productId)
+                            }
+                          }}
+                          src={item.preview}
+                          poster={item.thumb ?? undefined}
+                          muted
+                          playsInline
+                          loop
+                          preload="metadata"
+                          className="h-full w-full object-cover transition-all duration-300 group-hover:scale-105 group-hover:mix-blend-luminosity group-hover:grayscale"
+                        />
+                      ) : item.thumb ? (
+                        <Image
+                          src={item.thumb}
+                          alt={item.title}
+                          width={300}
+                          height={400}
+                          unoptimized
+                          className="h-full w-full object-cover transition-all duration-300 group-hover:scale-105 group-hover:mix-blend-luminosity group-hover:grayscale"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center bg-(--brand-bg-dark) text-white/40">
+                          <FontAwesomeIcon icon={faLock} className="text-3xl" />
+                        </div>
+                      )}
 
-                {/* Footer overlay */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 via-black/50 to-transparent p-2.5 text-center text-white">
-                  <p className="line-clamp-2 text-xs font-medium leading-tight">{item.title}</p>
-                  {item.duration && (
-                    <p className="mt-1 flex items-center justify-center gap-1 text-[11px] font-light text-white/80">
-                      <FontAwesomeIcon icon={faClock} />
-                      <span>{item.duration}</span>
-                    </p>
-                  )}
-                  <span className="mt-1.5 inline-block rounded-full bg-(--brand-accent) px-3 py-1 text-[11px] font-semibold text-(--brand-bg-dark) dark:text-white">
-                    + CLP$ {formatPrice(item.price)}
-                  </span>
-                </div>
-              </div>
-            )
-          })}
-        </div>
+                      {/* Mobile preview play/pause toggle */}
+                      {item.preview && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            if (isPlaying) {
+                              pausePreview(item.productId)
+                            } else {
+                              playPreview(item.productId)
+                            }
+                          }}
+                          aria-label={isPlaying ? 'Pausar vista previa' : 'Reproducir vista previa'}
+                          className="absolute top-2 right-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-xs md:hidden cursor-pointer"
+                        >
+                          <FontAwesomeIcon icon={isPlaying ? faPause : faPlay} className="text-xs" />
+                        </button>
+                      )}
+
+                      {/* Footer overlay */}
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 via-black/50 to-transparent p-2.5 text-center text-white">
+                        <p className="line-clamp-2 text-xs font-medium leading-tight">{item.title}</p>
+                        {item.duration && (
+                          <p className="mt-1 flex items-center justify-center gap-1 text-[11px] font-light text-white/80">
+                            <FontAwesomeIcon icon={faClock} />
+                            <span>{item.duration}</span>
+                          </p>
+                        )}
+                        <span className="mt-1.5 inline-block rounded-full bg-(--brand-accent) px-3 py-1 text-[11px] font-semibold text-(--brand-bg-dark) dark:text-white">
+                          + CLP$ {formatPrice(item.price)}
+                        </span>
+                      </div>
+                    </div>
+                  </motion.div>
+                )
+              })}
+            </AnimatePresence>
+          </div>
+        )
       )}
 
       {/* Full-size watermarked lightbox modal */}

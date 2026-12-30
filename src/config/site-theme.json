@@ -99,6 +99,16 @@
   "contact": {
     "formId": ""
   },
+  "categories": [
+    { "slug": "servicio", "label": "Servicio" },
+    { "slug": "contenido", "label": "Contenido" },
+    { "slug": "activa", "label": "Activa" },
+    { "slug": "pasiva", "label": "Pasiva" },
+    { "slug": "dotada", "label": "Dotada" },
+    { "slug": "busto", "label": "Busto +" },
+    { "slug": "cola", "label": "Cola +" },
+    { "slug": "sale", "label": "Sale" }
+  ],
   "customCss": "",
   "customJs": "",
   "integrations": {

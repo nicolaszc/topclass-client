@@ -1,70 +1,143 @@
 'use client'
 
-//import { useState, useCallback } from 'react'
-import { useRef } from "react"
+import { useRef } from 'react'
 import { cn } from '@/lib/utils'
 import type { ProvidersSearchHandle } from '@/components/search/ProvidersSearch'
-import { useUI } from "@/context/UIContext"
+import { useUI } from '@/context/UIContext'
+import { useSearch } from '@/context/SearchContext'
 import ProviderCategories from '@/components/showcase/ProviderCategories'
-import SectionTitle  from '@/components/ui/SectionTitle'
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faXmark } from "@fortawesome/free-solid-svg-icons"
+import PriceRangeSlider from '@/components/search/PriceRangeSlider'
+import SectionTitle from '@/components/ui/SectionTitle'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faRotateLeft, faXmark } from '@fortawesome/free-solid-svg-icons'
 
 interface Props {
   className?: string
 }
-export default function AdvabcedSearch({ className}: Props) {
+
+export default function AdvancedSearch({ className }: Props) {
   const { state, actions } = useUI()
+  const {
+    facets,
+    filters,
+    filteredProviders,
+    hasActiveFilters,
+    toggleLocation,
+    setPriceRange,
+    resetFilters,
+  } = useSearch()
   const searchRef = useRef<ProvidersSearchHandle>(null)
- 
+
   // Solo desktop
   if (state.isMobile) return null
 
   const open = state.advancedSearchOpen
 
-    //if (!open) return null
-
   return (
-   <>  
-
-      <div
+    <div
       id="advanced-search"
       className={cn(
-        "fixed bottom-0 inset-x-0 max-w-full overflow-x-clip overflow-y-visible pb-[env(safe-area-inset-bottom)] z-60",
-        "transition-all duration-500 ease-out",
+        'fixed bottom-0 inset-x-0 max-w-full overflow-x-clip overflow-y-visible pb-[env(safe-area-inset-bottom)] z-60',
+        'transition-all duration-500 ease-out',
         open
-        ? "translate-y-0 opacity-100 via-d"
-        : "translate-y-full opacity-0 pointer-events-none",
-        className,
+          ? 'translate-y-0 opacity-100 via-d'
+          : 'translate-y-full opacity-0 pointer-events-none',
+        className
       )}
     >
-      <div className="relative bg-(--brand-glass-bg) glass-blur mt-6.5 py-12 "> 
-        
+      <div className="relative bg-(--brand-glass-bg) glass-blur mt-6.5 py-10">
         <button
-            onClick={(e) => {e.stopPropagation();actions.requestMobileSearch('close');searchRef.current?.clear()}}
-            className={cn(
-              "flex items-center justify-center absolute z-60 w-9 h-13 -top-6.5 end-0 cursor-pointer",
-              //peek ? "opacity-100 delay-100 duration-400" : "opacity-0 delay-100 duration-400 pointer-events-none"         
-            )}
-            aria-label="Dismiss hint"
-          >
-            <div className="btn-close rounded-full w-6.5! h-6.5! overflow-hidden relative">
-              <span className="glass-blur absolute top-0 left-0 w-6.5! h-3.25! bg-(--brand-glass-bg)"></span>
-              <span className="flex items-center relative z-2 justify-center w-6.5! h-6.5!">
-                <FontAwesomeIcon icon={faXmark} className="w-3.25! h-3.25!" />
-              </span>
-            </div>
-        </button>
-        <section className='advanced-search relative z-1 grid grid-cols-5 gap-x-20 mx-auto max-w-7xl px-6'>
-          <div className="col-span-2 flex flex-col items-start justify-between">
-            <SectionTitle title={'Categorías'} className="text-white mb-4!"/>
-            <ProviderCategories /> 
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation()
+            actions.requestMobileSearch('close')
+            searchRef.current?.clear()
+          }}
+          className="flex items-center justify-center absolute z-60 w-9 h-13 -top-6.5 end-0 cursor-pointer"
+          aria-label="Cerrar filtros"
+        >
+          <div className="btn-close rounded-full w-6.5! h-6.5! overflow-hidden relative">
+            <span className="glass-blur absolute top-0 left-0 w-6.5! h-3.25! bg-(--brand-glass-bg)"></span>
+            <span className="flex items-center relative z-2 justify-center w-6.5! h-6.5!">
+              <FontAwesomeIcon icon={faXmark} className="w-3.25! h-3.25!" />
+            </span>
           </div>
+        </button>
 
+        <section className="advanced-search relative z-1 mx-auto max-w-7xl px-6">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            {/* Categorías (desde WP Admin) */}
+            <div className="md:col-span-4 flex flex-col items-start">
+              <SectionTitle title="Categorías" className="text-white mb-4!" />
+              <ProviderCategories mode="filter" navigateOnChange={true} />
+            </div>
+
+            {/* Ubicaciones (solo las que están en uso) */}
+            <div className="md:col-span-4 flex flex-col items-start">
+              <SectionTitle title="Ubicaciones" className="text-white mb-4!" />
+              {facets.locations.length === 0 ? (
+                <p className="text-xs text-white/60">Sin ubicaciones activas.</p>
+              ) : (
+                <div className="flex flex-wrap gap-2">
+                  {facets.locations.map((loc) => {
+                    const isActive = filters.locations.some(
+                      (l) => l.toLowerCase() === loc.toLowerCase()
+                    )
+                    return (
+                      <button
+                        key={loc}
+                        type="button"
+                        aria-pressed={isActive}
+                        onClick={() => toggleLocation(loc, { navigate: true })}
+                        className={cn(
+                          'px-3.5 py-1.5 rounded-full text-xs transition cursor-pointer font-light',
+                          isActive
+                            ? 'bg-(--brand-cta) text-white font-medium shadow-sm'
+                            : 'bg-white/12 text-white hover:bg-white/22'
+                        )}
+                      >
+                        {loc}
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Precio (rango dinámico en uso) */}
+            <div className="md:col-span-4 flex flex-col items-start">
+              <SectionTitle title="Precio" className="text-white mb-4!" />
+              <PriceRangeSlider
+                minBound={facets.priceBounds.min}
+                maxBound={facets.priceBounds.max}
+                minValue={filters.minPrice}
+                maxValue={filters.maxPrice}
+                onChange={(min, max) =>
+                  setPriceRange(min, max, { navigate: true })
+                }
+              />
+
+              <div className="mt-6 flex w-full items-center justify-between gap-3 pt-4 border-t border-white/15 text-xs text-white/85">
+                <span>
+                  <strong className="text-white">{filteredProviders.length}</strong>{' '}
+                  {filteredProviders.length === 1 ? 'modelo coincide' : 'modelos coinciden'}
+                </span>
+
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={() => resetFilters({ navigate: true })}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1.5 text-white hover:bg-white/22 transition cursor-pointer"
+                  >
+                    <FontAwesomeIcon icon={faRotateLeft} className="text-[10px]" />
+                    <span>Limpiar filtros</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
         </section>
-      </div>         
+      </div>
     </div>
-      
-  </>
   )
 }

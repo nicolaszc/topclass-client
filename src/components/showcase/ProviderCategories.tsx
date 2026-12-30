@@ -1,48 +1,80 @@
+'use client'
+
 import Link from 'next/link'
-import { CATEGORIES } from '@/constants/categories'
-import SectionTitle  from '@/components/ui/SectionTitle'
+import SectionTitle from '@/components/ui/SectionTitle'
+import { useSearch } from '@/context/SearchContext'
 import { cn } from '@/lib/utils'
-interface Props{
+
+interface Props {
   context?: string
+  mode?: 'filter' | 'link'
+  navigateOnChange?: boolean
 }
 
-export default function ProviderCategories({context}: Props) {
-  return (
-    <div className={cn(context == 'section' ? 'mx-auto max-w-7xl pt-8 pb-8 px-6' : 'w-full')}>
+export default function ProviderCategories({
+  context,
+  mode = 'filter',
+  navigateOnChange = true,
+}: Props) {
+  const { facets, filters, toggleCategory } = useSearch()
 
-      {context == 'section' && (
-        <SectionTitle className={''} title={'Categorías de Servicio'} />
+  return (
+    <div
+      className={cn(
+        context === 'section' ? 'mx-auto max-w-7xl pt-8 pb-8 px-6' : 'w-full'
+      )}
+    >
+      {context === 'section' && (
+        <SectionTitle className="" title="Categorías de Servicio" />
       )}
 
-      <div className="-mx-6 md:mx-0 overflow-x-auto snap-x snap-mandatory scrollbar-hide scroll-px-6">
-        <div className="flex gap-6 px-6 md:grid md:grid-cols-4 md:gap-6 md:px-0 w-full">
+      <div className="flex flex-wrap gap-2.5 w-full">
+        {facets.categories.map((category) => {
+          const isActive = filters.categories.includes(category.slug.toLowerCase())
 
-          {Object.entries(CATEGORIES).map(([slug, category]) => {
-            
-
+          if (mode === 'link') {
             return (
               <Link
-                key={slug}
-                href={`/categorias/${slug}`}
-                className="
-                  snap-start
-                  px-6 py-2
-                  rounded-full 
-                  text-xs
-                  flex flex-col items-center
-                  cta-bg
-                "
+                key={category.slug}
+                href={`/categorias/${category.slug}`}
+                className="px-4 py-1.5 rounded-full text-xs flex items-center gap-1.5 cta-bg font-light"
               >
-                
-                <p className="text-center font-light">{category.label}</p>
+                <span>{category.label}</span>
+                {category.count > 0 && (
+                  <span className="opacity-70 text-[10px]">{category.count}</span>
+                )}
               </Link>
             )
-          })}
-          {/* Spacer */}
-          <div className="w-px md:hidden shrink-0" />
-        </div>
+          }
+
+          return (
+            <button
+              key={category.slug}
+              type="button"
+              aria-pressed={isActive}
+              onClick={() =>
+                toggleCategory(category.slug, { navigate: navigateOnChange })
+              }
+              className={cn(
+                'px-4 py-1.5 rounded-full text-xs flex items-center gap-1.5 transition cursor-pointer font-light',
+                isActive
+                  ? 'bg-(--brand-accent) text-(--brand-bg-dark) dark:text-white font-medium shadow-sm'
+                  : 'bg-white/12 text-white hover:bg-white/22'
+              )}
+            >
+              <span>{category.label}</span>
+              <span
+                className={cn(
+                  'text-[10px] tabular-nums',
+                  isActive ? 'opacity-85' : 'opacity-55'
+                )}
+              >
+                {category.count}
+              </span>
+            </button>
+          )
+        })}
       </div>
-      
     </div>
   )
 }

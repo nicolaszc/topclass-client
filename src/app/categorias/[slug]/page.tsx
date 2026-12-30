@@ -1,13 +1,6 @@
 import { notFound } from 'next/navigation'
 import ProvidersGrid from '@/components/showcase/ProvidersGrid'
-import { CATEGORIES } from '@/constants/categories'
-import { providers } from '@/data/providers'
-
-export function generateStaticParams() {
-  return Object.keys(CATEGORIES).map(slug => ({
-    slug,
-  }))
-}
+import { fetchProvidersSummary, fetchSiteConfig, isSlugHidden } from '@/lib/api'
 
 interface Props {
   params: Promise<{
@@ -17,24 +10,36 @@ interface Props {
 
 export default async function CategoryPage({ params }: Props) {
   const { slug } = await params
+  const normalizedSlug = slug.trim().toLowerCase()
 
-  if (!(slug in CATEGORIES)) {
+  const [siteConfig, providersRaw] = await Promise.all([
+    fetchSiteConfig(),
+    fetchProvidersSummary(),
+  ])
+
+  const category = siteConfig.categories.find(
+    (c) => c.slug.toLowerCase() === normalizedSlug
+  )
+
+  if (!category) {
     notFound()
   }
 
-  const category = CATEGORIES[slug as keyof typeof CATEGORIES]
-
-  const filteredProviders = providers.filter(provider =>
-    provider.categories.includes(slug)
+  const hiddenSlugs = siteConfig.visibility.hiddenSlugs
+  const filteredProviders = providersRaw.filter(
+    (p) =>
+      !isSlugHidden(p.slug, hiddenSlugs) &&
+      (p.categories ?? []).some((c) => c.toLowerCase() === normalizedSlug)
   )
 
   return (
-    <section className="relative z-1">
+    <section className="relative z-1" data-grid-sentinel>
       <ProvidersGrid
-      key={slug}
-      providers={filteredProviders}
-      title={category.label}
-    />
+        key={normalizedSlug}
+        providers={filteredProviders}
+        title={category.label}
+        showAll={true}
+      />
     </section>
   )
 }

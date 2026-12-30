@@ -98,3 +98,21 @@ export function dockPhaseDelayStyle(args: {
   const ms = (open ? openSteps : closeSteps) * stepMs
   return { "--dock-phase-delay": `${ms}ms` }
 }
+
+/**
+ * Shared Isotope-style filter show/hide/reflow preset for Framer Motion grids
+ * (reused across `ProvidersGrid` and `ProviderMediaTabs` for consistent motion).
+ */
+export const FILTER_GRID_TRANSITION = {
+  layout: { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const },
+  opacity: { duration: 0.22, ease: "easeOut" as const },
+  scale: { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const },
+}
+
+export const FILTER_ITEM_MOTION = {
+  layout: true as const,
+  initial: { opacity: 0, scale: 0.85 },
+  animate: { opacity: 1, scale: 1 },
+  exit: { opacity: 0, scale: 0.85 },
+  transition: FILTER_GRID_TRANSITION,
+}

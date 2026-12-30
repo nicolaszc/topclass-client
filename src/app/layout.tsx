@@ -5,10 +5,11 @@ import './globals.css'
 import { ThemeProvider } from '@/context/ThemeContext'
 import { UIProvider } from '@/context/UIContext'
 import { SiteConfigProvider } from '@/context/SiteConfigContext'
+import { SearchProvider } from '@/context/SearchContext'
 import LayoutShell from '@/components/layout/LayoutShell'
 import { getHtmlFontClasses } from '@/styles/fonts/fonts'
 import { buildThemeCss } from '@/lib/theme'
-import { fetchSiteConfig } from '@/lib/api'
+import { fetchProvidersSummary, fetchSiteConfig, isSlugHidden } from '@/lib/api'
 import { config } from '@fortawesome/fontawesome-svg-core'
 
 import '@fortawesome/fontawesome-svg-core/styles.css'
@@ -44,7 +45,15 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  const siteConfig = await fetchSiteConfig()
+  const [siteConfig, providersRaw] = await Promise.all([
+    fetchSiteConfig(),
+    fetchProvidersSummary(),
+  ])
+  const hiddenSlugs = siteConfig.visibility.hiddenSlugs
+  const visibleProviders = hiddenSlugs.length
+    ? providersRaw.filter((p) => !isSlugHidden(p.slug, hiddenSlugs))
+    : providersRaw
+
   const htmlFontClasses = getHtmlFontClasses(siteConfig.typography)
   const themeCss = buildThemeCss(siteConfig.theme, siteConfig.typography)
 
@@ -64,11 +73,13 @@ export default async function RootLayout({
       </head>
       <body className="font-sans min-h-screen flex flex-col relative">
         <SiteConfigProvider config={siteConfig}>
-          <ThemeProvider>
-            <UIProvider>
-              <LayoutShell>{children}</LayoutShell>
-            </UIProvider>
-          </ThemeProvider>
+          <SearchProvider initialProviders={visibleProviders}>
+            <ThemeProvider>
+              <UIProvider>
+                <LayoutShell>{children}</LayoutShell>
+              </UIProvider>
+            </ThemeProvider>
+          </SearchProvider>
         </SiteConfigProvider>
 
         {siteConfig.integrations.gtagId ? (

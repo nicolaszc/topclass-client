@@ -105,6 +105,11 @@ export interface SiteContactConfig {
   formId: string
 }
 
+export interface SiteCategoryItem {
+  slug: string
+  label: string
+}
+
 export interface SiteIntegrationsConfig {
   gtagId: string
   metaPixelId: string
@@ -122,6 +127,7 @@ export interface SiteConfig {
   animations: SiteAnimationsConfig
   theme: SiteThemeModes
   contact: SiteContactConfig
+  categories: SiteCategoryItem[]
   customCss: string
   customJs: string
   integrations: SiteIntegrationsConfig
@@ -194,6 +200,9 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   },
   theme: DEFAULT_SITE_THEME,
   contact: defaultThemeJson.contact,
+  categories: Array.isArray(defaultThemeJson.categories)
+    ? defaultThemeJson.categories
+    : [],
   customCss: defaultThemeJson.customCss ?? '',
   customJs: defaultThemeJson.customJs ?? '',
   integrations: {
@@ -341,6 +350,25 @@ function sanitizeHiddenSlugs(raw: unknown): string[] {
   return result
 }
 
+function sanitizeCategories(
+  raw: unknown,
+  fallback: SiteCategoryItem[]
+): SiteCategoryItem[] {
+  if (!Array.isArray(raw)) return fallback
+  const seen = new Set<string>()
+  const result: SiteCategoryItem[] = []
+  for (const entry of raw) {
+    if (!entry || typeof entry !== 'object') continue
+    const obj = entry as Record<string, unknown>
+    const slug = typeof obj.slug === 'string' ? obj.slug.trim().toLowerCase() : ''
+    const label = typeof obj.label === 'string' ? obj.label.trim() : ''
+    if (!slug || !label || seen.has(slug)) continue
+    seen.add(slug)
+    result.push({ slug, label })
+  }
+  return result.length > 0 ? result : fallback
+}
+
 /**
  * Safely merges a remote `/wp-json/mp/v1/site-config` payload over `DEFAULT_SITE_CONFIG`.
  */
@@ -463,6 +491,7 @@ export function mergeSiteConfig(remote?: unknown): SiteConfig {
           ? remoteContact.formId.trim()
           : DEFAULT_SITE_CONFIG.contact.formId,
     },
+    categories: sanitizeCategories(data.categories, DEFAULT_SITE_CONFIG.categories),
     customCss: sanitizeCustomCss(data.customCss),
     customJs: sanitizeCustomJs(data.customJs),
     integrations: {

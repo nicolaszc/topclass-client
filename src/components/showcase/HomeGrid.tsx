@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import ProvidersGrid from '@/components/showcase/ProvidersGrid'
 import FeaturedProviders from '@/components/showcase/FeaturedProviders'
 import { useUI } from '@/context/UIContext'
+import { useSearch } from '@/context/SearchContext'
 import type { Provider } from '@/interfaces/provider'
 import type {
   HeroBannerSlide,
@@ -137,6 +138,7 @@ function composeHomeShowcase(
 
 export default function HomeGrid({ providers, moodsData, heroBannersData }: Props) {
   const { actions } = useUI()
+  const { hasActiveFilters, filteredProviders } = useSearch()
 
   // Deterministic initial state for SSR/hydration safety
   const [showcase, setShowcase] = useState<HomeShowcase>(() =>
@@ -177,9 +179,11 @@ export default function HomeGrid({ providers, moodsData, heroBannersData }: Prop
 
       <section id="home-models" className="relative mt-0 z-1" data-grid-sentinel>
         <ProvidersGrid
-          key="home"
-          providers={showcase.orderedCards}
+          key={hasActiveFilters ? 'home-filtered' : 'home'}
+          providers={hasActiveFilters ? filteredProviders : showcase.orderedCards}
           title=""
+          showActiveFiltersBar={hasActiveFilters}
+          showAll={hasActiveFilters}
         />
       </section>
     </>
