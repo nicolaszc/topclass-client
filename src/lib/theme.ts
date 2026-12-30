@@ -105,6 +105,12 @@ export interface SiteContactConfig {
   formId: string
 }
 
+export interface SiteIntegrationsConfig {
+  gtagId: string
+  metaPixelId: string
+  googleMapsApiKey: string
+}
+
 export interface SiteVisibilityConfig {
   hiddenSlugs: string[]
 }
@@ -117,6 +123,8 @@ export interface SiteConfig {
   theme: SiteThemeModes
   contact: SiteContactConfig
   customCss: string
+  customJs: string
+  integrations: SiteIntegrationsConfig
   visibility: SiteVisibilityConfig
 }
 
@@ -187,6 +195,12 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   theme: DEFAULT_SITE_THEME,
   contact: defaultThemeJson.contact,
   customCss: defaultThemeJson.customCss ?? '',
+  customJs: defaultThemeJson.customJs ?? '',
+  integrations: {
+    gtagId: defaultThemeJson.integrations?.gtagId ?? 'G-GDY39XBR13',
+    metaPixelId: defaultThemeJson.integrations?.metaPixelId ?? '',
+    googleMapsApiKey: defaultThemeJson.integrations?.googleMapsApiKey ?? '',
+  },
   visibility: {
     hiddenSlugs: Array.isArray(defaultThemeJson.visibility?.hiddenSlugs)
       ? defaultThemeJson.visibility.hiddenSlugs
@@ -290,6 +304,28 @@ function sanitizeCustomCss(raw: unknown): string {
     .slice(0, 65536)
 }
 
+function sanitizeCustomJs(raw: unknown): string {
+  if (typeof raw !== 'string') return ''
+  return raw
+    .replace(/<\/?script\b[^>]*>/gi, '')
+    .trim()
+    .slice(0, 65536)
+}
+
+function sanitizeGtagId(raw: unknown, fallback: string): string {
+  if (raw === undefined) return fallback
+  if (typeof raw !== 'string') return ''
+  const trimmed = raw.trim().toUpperCase()
+  if (trimmed === '') return ''
+  return /^(G|AW|GT|DC)-[A-Z0-9]{4,20}$/.test(trimmed) ? trimmed : ''
+}
+
+function sanitizeMetaPixelId(raw: unknown): string {
+  if (typeof raw !== 'string') return ''
+  const digits = raw.replace(/\D+/g, '').slice(0, 25)
+  return /^\d{5,25}$/.test(digits) ? digits : ''
+}
+
 function sanitizeHiddenSlugs(raw: unknown): string[] {
   if (!Array.isArray(raw)) return []
   const seen = new Set<string>()
@@ -333,6 +369,10 @@ export function mergeSiteConfig(remote?: unknown): SiteConfig {
   const remoteContact =
     data.contact && typeof data.contact === 'object'
       ? (data.contact as Record<string, unknown>)
+      : {}
+  const remoteIntegrations =
+    data.integrations && typeof data.integrations === 'object'
+      ? (data.integrations as Record<string, unknown>)
       : {}
   const remoteVisibility =
     data.visibility && typeof data.visibility === 'object'
@@ -424,6 +464,18 @@ export function mergeSiteConfig(remote?: unknown): SiteConfig {
           : DEFAULT_SITE_CONFIG.contact.formId,
     },
     customCss: sanitizeCustomCss(data.customCss),
+    customJs: sanitizeCustomJs(data.customJs),
+    integrations: {
+      gtagId: sanitizeGtagId(
+        remoteIntegrations.gtagId,
+        DEFAULT_SITE_CONFIG.integrations.gtagId
+      ),
+      metaPixelId: sanitizeMetaPixelId(remoteIntegrations.metaPixelId),
+      googleMapsApiKey:
+        typeof remoteIntegrations.googleMapsApiKey === 'string'
+          ? remoteIntegrations.googleMapsApiKey.trim()
+          : DEFAULT_SITE_CONFIG.integrations.googleMapsApiKey,
+    },
     visibility: {
       hiddenSlugs: sanitizeHiddenSlugs(remoteVisibility.hiddenSlugs),
     },

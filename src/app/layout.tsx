@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import Script from 'next/script'
 
 import './globals.css'
 import { ThemeProvider } from '@/context/ThemeContext'
@@ -69,6 +70,42 @@ export default async function RootLayout({
             </UIProvider>
           </ThemeProvider>
         </SiteConfigProvider>
+
+        {siteConfig.integrations.gtagId ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(siteConfig.integrations.gtagId)}`}
+              strategy="afterInteractive"
+            />
+            <Script id="site-gtag-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', ${JSON.stringify(siteConfig.integrations.gtagId)});`}
+            </Script>
+          </>
+        ) : null}
+
+        {siteConfig.integrations.metaPixelId ? (
+          <Script id="site-meta-pixel" strategy="afterInteractive">
+            {`!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', ${JSON.stringify(siteConfig.integrations.metaPixelId)});
+fbq('track', 'PageView');`}
+          </Script>
+        ) : null}
+
+        {siteConfig.customJs ? (
+          <Script id="site-custom-js" strategy="afterInteractive">
+            {siteConfig.customJs}
+          </Script>
+        ) : null}
       </body>
     </html>
   )

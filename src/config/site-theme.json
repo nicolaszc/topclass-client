@@ -100,6 +100,12 @@
     "formId": ""
   },
   "customCss": "",
+  "customJs": "",
+  "integrations": {
+    "gtagId": "G-GDY39XBR13",
+    "metaPixelId": "",
+    "googleMapsApiKey": ""
+  },
   "visibility": {
     "hiddenSlugs": []
   }
