@@ -4,6 +4,19 @@ const nextConfig: NextConfig = {
   experimental: {
     inlineCss: true,
   },
+  async headers() {
+    return [
+      {
+        source: '/video/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+    ]
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 2678400,

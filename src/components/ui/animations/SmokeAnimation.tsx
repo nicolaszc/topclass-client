@@ -28,7 +28,7 @@ export default function SmokeAnimation({
         style={{ opacity }}
       >
         <source
-          src="https://trans.topclassclub.com/wp-content/themes/topclass/assets/video/smoke.mp4"
+          src="/video/smoke.mp4"
           type="video/mp4"
         />
       </video>
