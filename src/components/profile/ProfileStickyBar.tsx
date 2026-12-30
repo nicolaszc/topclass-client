@@ -29,7 +29,7 @@ export default function ProfileStickyBar({ data, isMobile }: Props) {
             CLP$ {formatPrice(data.salePrice)}
           </span>
           <span className="hidden sm:inline text-xs text-white/70">{data.unit}</span>
-          <span className="self-center rounded-full bg-(--brand-accent) px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white leading-none">
+          <span className="self-center rounded-full bg-(--brand-accent) px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-(--brand-bg-dark) dark:text-white leading-none">
             Sale
           </span>
         </>

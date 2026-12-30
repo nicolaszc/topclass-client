@@ -111,13 +111,13 @@ export default function Header() {
               
               <div className='rrss mt-4 mb-8 text-center'>
                 <p className='mb-1'>Siguenos en:</p>
-                <Link href="" className='w-8 h-8 text-2xl mx-3' aria-label="LinkedIn de Zervired">
+                <Link href="#" className='w-8 h-8 text-2xl mx-3' aria-label="LinkedIn de TopClassClub">
                   <FontAwesomeIcon icon={faLinkedinIn} />
                 </Link>
-                <Link href="" className='w-8 h-8 text-2xl mx-3' aria-label="Twitter de Zervired">
+                <Link href="#" className='w-8 h-8 text-2xl mx-3' aria-label="X de TopClassClub">
                   <FontAwesomeIcon icon={faXTwitter} />
                 </Link>
-                <Link href="" className='w-8 h-8 text-2xl mx-3' aria-label="Instagram de Zervired">
+                <Link href="#" className='w-8 h-8 text-2xl mx-3' aria-label="Instagram de TopClassClub">
                   <FontAwesomeIcon icon={faInstagram} />
                 </Link>
               </div>      

@@ -358,6 +358,7 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
               type="text"
               value={term}
               name="mp-provider-search"
+              aria-label="Buscar modelos, ubicaciones o categorías"
               autoComplete="off"
               autoCorrect="off"
               autoCapitalize="none"
@@ -392,6 +393,7 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
           <button
             type="button"
             onClick={handleSearch}
+            aria-label="Buscar"
             className={cn(
               'px-6 py-2 cta-bg rounded-r-full rounded-l-none basis-1/3 cursor-pointer'
             )}

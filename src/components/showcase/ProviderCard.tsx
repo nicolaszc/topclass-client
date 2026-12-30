@@ -155,13 +155,14 @@ export default function ProviderCard({ provider, featured = false, background = 
           </Link>
 
           {showOfferBadge && (
-            <span className="absolute top-2 left-2 z-10 rounded-full bg-(--brand-accent) px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm pointer-events-none leading-tight">
+            <span className="absolute top-2 left-2 z-10 rounded-full bg-(--brand-accent) px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-(--brand-bg-dark) dark:text-white shadow-sm pointer-events-none leading-tight">
               Sale
             </span>
           )}
 
           {availabilityMeta && (
             <span
+              role="img"
               title={availabilityMeta.label}
               aria-label={availabilityMeta.label}
               className="absolute top-2 right-2 size-3 flex items-center justify-center rounded-full bg-white/30 backdrop-blur-sm pointer-events-none"
@@ -186,17 +187,17 @@ export default function ProviderCard({ provider, featured = false, background = 
                 rel="noopener noreferrer"
                 className="block w-full pointer-events-auto hover:scale-[1.05] transition-all duration-500"
               >
-                <h3 className="font-normal text-sm md:text-base flex justify-center items-center whitespace-nowrap">
+                <h2 className="font-normal text-sm md:text-base flex justify-center items-center whitespace-nowrap">
                   <FontAwesomeIcon icon={faWhatsapp} className="text-xl text-[#25D366] md:me-1" />
                   {name}
-                </h3>
+                </h2>
               </a>
             ) : (
               <Link href={`/modelo/${slug}`} className="pointer-events-auto hover:scale-[1.05] transition-all duration-500">
-                <h3 className="font-normal text-lg flex justify-center items-center">
+                <h2 className="font-normal text-lg flex justify-center items-center">
                   <FontAwesomeIcon icon={faWhatsapp} className="text-xl text-white me-1" />
                   {name}
-                </h3>
+                </h2>
               </Link>
             )}
 

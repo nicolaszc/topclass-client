@@ -305,7 +305,9 @@ export default function MobileSearch({ className }: Props) {
               />
             )}
 
-            <div className={cn(
+            <div
+              aria-hidden={!peek}
+              className={cn(
               "flex relative w-full max-w-full min-w-0 px-6 py-4 transition-opacity duration-400",
               peek ? "opacity-100 delay-100 duration-400" : "opacity-0 delay-100 duration-400 pointer-events-none"
 

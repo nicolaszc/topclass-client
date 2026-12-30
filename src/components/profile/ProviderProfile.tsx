@@ -299,7 +299,7 @@ export default function ProviderProfile({
                           CLP$ {formatPrice(displaySalePrice)}
                         </span>
                         <span className="text-xs text-white/70">{displayUnit}</span>
-                        <span className="self-center rounded-full bg-(--brand-accent) px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white leading-none">
+                        <span className="self-center rounded-full bg-(--brand-accent) px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-(--brand-bg-dark) dark:text-white leading-none">
                           Sale
                         </span>
                       </p>
