@@ -346,7 +346,7 @@ export default function ProviderProfile({
 
             {/* Mis datos (borderless white/12.5) */}
             {detailRows.length > 0 && (
-              <div className="rounded-md bg-white/12.5 p-5">
+              <div className="rounded-md bg-(--brand-glass-bg) p-5">
                 <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                   {detailRows.map((row) => (
                     <div key={row.label} className="flex flex-col">

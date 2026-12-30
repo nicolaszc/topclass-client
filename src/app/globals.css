@@ -9,7 +9,7 @@
   --brand-bg-light: #9d0e49;
   --brand-bg-light-deep: #61042b;
   --brand-bg-dark: #041926;
-  --brand-bg-dark-deep: #020e16;
+  --brand-bg-dark-deep: #010910;
   --brand-surface-dark: #062235;
   --brand-cta: #eb0063;
   --brand-cta-hover: #ca0256;
@@ -17,7 +17,20 @@
   --brand-text-dark: #360218;
   --brand-gradient-mid-light: #dd357b;
   --brand-gradient-mid-dark: #0369a1;
-  --brand-tab-active-bg: rgba(0, 0, 0, 0.125);
+  --brand-glass-bg: rgba(255, 255, 255, 0.15);
+  --brand-glass-hover-bg: rgba(255, 255, 255, 0.25);
+  --brand-glass-active-bg: rgba(0, 0, 0, 0.125);
+  --brand-glass-blur: 8px;
+  --brand-form-focus: #6ecdff;
+  --brand-form-error-bg: rgba(239, 68, 68, 0.18);
+  --brand-form-error-text: #fecaca;
+  --brand-form-error-border: rgba(248, 113, 113, 0.45);
+  --brand-form-warning-bg: rgba(245, 158, 11, 0.18);
+  --brand-form-warning-text: #fde68a;
+  --brand-form-warning-border: rgba(251, 191, 36, 0.45);
+  --brand-form-success-bg: rgba(16, 185, 129, 0.18);
+  --brand-form-success-text: #a7f3d0;
+  --brand-form-success-border: rgba(52, 211, 153, 0.45);
   --brand-silhouette: #31151a;
   --brand-sticker-from: #6ecdff;
   --brand-sticker-to: #1783bb;
@@ -36,6 +49,11 @@
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+}
+
+@utility glass-blur {
+  -webkit-backdrop-filter: blur(var(--brand-glass-blur));
+  backdrop-filter: blur(var(--brand-glass-blur));
 }
 
 @layer components {
@@ -81,7 +99,7 @@
       bg-linear-to-b    
       from-(--brand-bg-light) to-(--brand-bg-light-deep) to-80%
       via-(--brand-gradient-mid-light) dark:via-(--brand-gradient-mid-dark)
-      dark:from-(--brand-bg-dark) dark:to-(--brand-bg-light);
+      dark:from-(--brand-bg-dark) dark:to-(--brand-bg-dark-deep);
   }
 
   .card-body-gradient{
@@ -258,6 +276,27 @@
     gap-y-2;
   }
 
+  .form-msg-error {
+    @apply rounded-md border px-3 py-2 text-xs;
+    background-color: var(--brand-form-error-bg);
+    color: var(--brand-form-error-text);
+    border-color: var(--brand-form-error-border);
+  }
+
+  .form-msg-warning {
+    @apply rounded-md border px-3 py-2 text-xs;
+    background-color: var(--brand-form-warning-bg);
+    color: var(--brand-form-warning-text);
+    border-color: var(--brand-form-warning-border);
+  }
+
+  .form-msg-success {
+    @apply rounded-md border px-3 py-2 text-xs;
+    background-color: var(--brand-form-success-bg);
+    color: var(--brand-form-success-text);
+    border-color: var(--brand-form-success-border);
+  }
+
   /* Dock */
  
   #dock button{
@@ -266,9 +305,10 @@
     w-9 min-h-13 max-w-9
     text-xl
     rounded-l-lg
-    bg-white/15 backdrop-blur-sm
+    bg-(--brand-glass-bg) glass-blur
     text-white/80
-    hover:bg-white/25
+    hover:bg-(--brand-glass-hover-bg)
+    active:bg-(--brand-glass-active-bg)
     cursor-pointer;
   }
 
@@ -298,7 +338,20 @@
   --brand-cta-hover: #1783bb;
   --brand-accent: #eb0063;
   --brand-text-dark: #041926;
-  --brand-tab-active-bg: rgba(255, 255, 255, 0.25);
+  --brand-glass-bg: rgba(255, 255, 255, 0.125);
+  --brand-glass-hover-bg: rgba(255, 255, 255, 0.22);
+  --brand-glass-active-bg: rgba(255, 255, 255, 0.25);
+  --brand-glass-blur: 8px;
+  --brand-form-focus: #eb0063;
+  --brand-form-error-bg: rgba(239, 68, 68, 0.18);
+  --brand-form-error-text: #fecaca;
+  --brand-form-error-border: rgba(248, 113, 113, 0.45);
+  --brand-form-warning-bg: rgba(245, 158, 11, 0.18);
+  --brand-form-warning-text: #fde68a;
+  --brand-form-warning-border: rgba(251, 191, 36, 0.45);
+  --brand-form-success-bg: rgba(16, 185, 129, 0.18);
+  --brand-form-success-text: #a7f3d0;
+  --brand-form-success-border: rgba(52, 211, 153, 0.45);
   --brand-silhouette: #0f2b3c;
   --brand-sticker-from: #eb0063;
   --brand-sticker-to: #9d0e49;
@@ -306,14 +359,49 @@
   --brand-banner-mid: #1783bb;
   --brand-banner-center: #6ecdff;
   --brand-banner-eyebrow: rgba(4, 25, 38, 0.8);
-  --brand-footer-gradient: #020e16;
+  --brand-footer-gradient: #010910;
 }
 
-html{
-  background-color: var(--brand-bg-light-deep);
+html,
+body {
+  background-color: var(--brand-footer-gradient);
 }
-html.dark{
-  background-color: var(--brand-bg-dark-deep);
+
+a:focus,
+button:focus,
+[role="button"]:focus {
+  outline: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--brand-form-focus) 70%, transparent);
+  outline-offset: 2px;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff;
+  caret-color: #ffffff;
+  box-shadow: 0 0 0 1000px transparent inset;
+  transition: background-color 99999s ease-in-out 0s;
+}
+
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--brand-text-dark);
+  caret-color: var(--brand-text-dark);
+  box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.9) inset;
+  transition: background-color 99999s ease-in-out 0s;
 }
 
 #tcc-banner{

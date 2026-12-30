@@ -195,7 +195,7 @@ const SuggestionsContent = React.memo(function SuggestionsContent({
           onClick={onSubmit}
           className={cn(
             'w-full text-center uppercase md:px-8 py-2 font-normal cursor-pointer md:w-42 md:rounded-full text-white',
-            'bg-white/15',
+            'bg-(--brand-glass-bg)',
             'hover:bg-white/25'
           )}
         >
@@ -389,7 +389,13 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
           ref={inputRef}
           type="text"
           value={term}
-          name="search"
+          name="mp-provider-search"
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          data-lpignore="true"
+          data-form-type="other"
           onChange={(e) => setTerm(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && handleSearch()} 
           placeholder="¿Qué modelo buscas?"

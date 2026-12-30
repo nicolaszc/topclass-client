@@ -96,7 +96,7 @@ export default function MobileSearch({ className }: Props) {
     <>
       {state.hintToast && (
         <div className="fixed bottom-5 inset-x-3 z-999">
-          <div className="flex items-center gap-2 rounded-lg px-3 py-2 bg-yellow-100 text-yellow-900">
+          <div className="flex items-center gap-2 form-msg-warning glass-blur">
             <span>⚠️</span>
             <span className="text-sm">{state.hintToast}</span>
           </div>
@@ -134,7 +134,7 @@ export default function MobileSearch({ className }: Props) {
 
         {/* Backdrop FULL (siempre parte en 0 visual) */}
         <div className={cn(
-          "absolute inset-0 bg-white/15 backdrop-blur-sm transition-opacity duration-600 overflow-x-hidden",
+          "absolute inset-0 bg-(--brand-glass-bg) glass-blur transition-opacity duration-600 overflow-x-hidden",
           open ? "opacity-100" : "opacity-0 pointer-events-none")}  
           onPointerDown={(e) => e.stopPropagation()}
           onClick={(e) => {
@@ -148,7 +148,7 @@ export default function MobileSearch({ className }: Props) {
             "relative h-full",
             "transition-transform-color duration-500", 
             "pointer-events-auto",
-            peek && "bg-white/15 backdrop-blur-sm",
+            peek && "bg-(--brand-glass-bg) glass-blur",
             open && "bg-white/0"
           )}
           style={{
@@ -179,7 +179,7 @@ export default function MobileSearch({ className }: Props) {
                 aria-label="Dismiss hint"
               >
               <div className="btn-close rounded-full w-6.5! h-6.5! overflow-hidden relative">
-              <span className="backdrop-blur-sm absolute top-0 left-0 w-6.5! h-3.25! bg-white/10"></span>
+              <span className="glass-blur absolute top-0 left-0 w-6.5! h-3.25! bg-(--brand-glass-bg)"></span>
               <span className="flex items-center justify-center w-6.5! h-6.5!">
                 <FontAwesomeIcon icon={faXmark} className="w-3.25! h-3.25!" />
               </span>

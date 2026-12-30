@@ -33,7 +33,7 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
       <Header />
 
       <main className="flex-1 relative">
-        <div className="backdrop-blur-sm relative z-1">
+        <div className="glass-blur relative z-1">
           {children}
           <Footer />
         </div>

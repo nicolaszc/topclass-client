@@ -221,7 +221,7 @@ export default function ProviderComments({
             'rounded-md p-4 transition-colors',
             comment.isProvider
               ? 'bg-(--brand-accent)/15'
-              : 'bg-white/12.5',
+              : 'bg-(--brand-glass-bg)',
             comment.pending && 'bg-white/15'
           )}
         >
@@ -302,7 +302,7 @@ export default function ProviderComments({
   const formCard = (
     <div
       id="comment-form"
-      className="rounded-md bg-white/12.5 p-5 md:p-6"
+      className="rounded-md bg-(--brand-glass-bg) p-5 md:p-6"
     >
       <h2 className="mb-1 flex items-center gap-2 text-xl font-semibold text-white">
         <FontAwesomeIcon icon={faComments} className="text-white" />
@@ -361,7 +361,7 @@ export default function ProviderComments({
             value={authorName}
             onChange={(e) => setAuthorName(e.target.value)}
             placeholder="Tu nombre o apodo"
-            className="w-full rounded-md border border-white/15 bg-black/25 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-(--brand-accent) focus:outline-none"
+            className="w-full rounded-md border border-white/15 bg-black/25 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-(--brand-form-focus) focus:outline-none"
           />
         </div>
 
@@ -376,7 +376,7 @@ export default function ProviderComments({
             value={authorEmail}
             onChange={(e) => setAuthorEmail(e.target.value)}
             placeholder="tu@correo.com"
-            className="w-full rounded-md border border-white/15 bg-black/25 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-(--brand-accent) focus:outline-none"
+            className="w-full rounded-md border border-white/15 bg-black/25 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-(--brand-form-focus) focus:outline-none"
           />
         </div>
 
@@ -393,18 +393,18 @@ export default function ProviderComments({
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder="Comparte tu experiencia o haz una pregunta respetuosa..."
-            className="w-full rounded-md border border-white/15 bg-black/25 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-(--brand-accent) focus:outline-none resize-y"
+            className="w-full rounded-md border border-white/15 bg-black/25 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-(--brand-form-focus) focus:outline-none resize-y"
           />
         </div>
 
         {error && (
-          <p className="rounded-md border border-red-400/30 bg-red-500/15 px-3 py-2 text-xs text-red-200">
+          <p className="form-msg-error">
             {error}
           </p>
         )}
 
         {successMessage && (
-          <p className="flex items-start gap-2 rounded-md border border-emerald-400/30 bg-emerald-500/15 px-3 py-2 text-xs text-emerald-200">
+          <p className="flex items-start gap-2 form-msg-success">
             <FontAwesomeIcon icon={faCheckCircle} className="mt-0.5 shrink-0" />
             <span>{successMessage}</span>
           </p>

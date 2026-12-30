@@ -9,7 +9,20 @@ export interface SiteThemeModePalette {
   accent: string
   textDark: string
   gradientMid: string
-  tabActiveBg: string
+  glassBg: string
+  glassHoverBg: string
+  glassActiveBg: string
+  glassBlur: string
+  formFocus: string
+  formErrorBg: string
+  formErrorText: string
+  formErrorBorder: string
+  formWarningBg: string
+  formWarningText: string
+  formWarningBorder: string
+  formSuccessBg: string
+  formSuccessText: string
+  formSuccessBorder: string
   silhouette: string
   stickerFrom: string
   stickerTo: string
@@ -40,6 +53,7 @@ export interface SiteThemeConfig {
 
 const HEX_COLOR_RE = /^#[0-9a-fA-F]{3,8}$/
 const RGB_COLOR_RE = /^rgba?\(\s*[\d.\s,%\/]+\)$/
+const PX_SIZE_RE = /^\d+(?:\.\d+)?px$/
 
 export const DEFAULT_SITE_THEME: SiteThemeModes = defaultThemeJson.theme
 
@@ -48,7 +62,20 @@ const MODE_CSS_VAR_MAP: Array<[keyof SiteThemeModePalette, string]> = [
   ['ctaHover', '--brand-cta-hover'],
   ['accent', '--brand-accent'],
   ['textDark', '--brand-text-dark'],
-  ['tabActiveBg', '--brand-tab-active-bg'],
+  ['glassBg', '--brand-glass-bg'],
+  ['glassHoverBg', '--brand-glass-hover-bg'],
+  ['glassActiveBg', '--brand-glass-active-bg'],
+  ['glassBlur', '--brand-glass-blur'],
+  ['formFocus', '--brand-form-focus'],
+  ['formErrorBg', '--brand-form-error-bg'],
+  ['formErrorText', '--brand-form-error-text'],
+  ['formErrorBorder', '--brand-form-error-border'],
+  ['formWarningBg', '--brand-form-warning-bg'],
+  ['formWarningText', '--brand-form-warning-text'],
+  ['formWarningBorder', '--brand-form-warning-border'],
+  ['formSuccessBg', '--brand-form-success-bg'],
+  ['formSuccessText', '--brand-form-success-text'],
+  ['formSuccessBorder', '--brand-form-success-border'],
   ['silhouette', '--brand-silhouette'],
   ['stickerFrom', '--brand-sticker-from'],
   ['stickerTo', '--brand-sticker-to'],
@@ -59,9 +86,13 @@ const MODE_CSS_VAR_MAP: Array<[keyof SiteThemeModePalette, string]> = [
   ['bgDeep', '--brand-footer-gradient'],
 ]
 
-function sanitizeCssColor(value: unknown, fallback: string): string {
+function sanitizeCssValue(key: keyof SiteThemeModePalette, value: unknown, fallback: string): string {
   if (typeof value === 'string') {
     const trimmed = value.trim()
+    if (key === 'glassBlur') {
+      if (PX_SIZE_RE.test(trimmed)) return trimmed
+      return fallback
+    }
     if (HEX_COLOR_RE.test(trimmed) || RGB_COLOR_RE.test(trimmed)) {
       return trimmed
     }
@@ -74,8 +105,8 @@ function buildModeDeclarations(
   overrides?: Partial<SiteThemeModePalette> | null
 ): string {
   return MODE_CSS_VAR_MAP.map(([key, cssVar]) => {
-    const color = sanitizeCssColor(overrides?.[key], defaults[key])
-    return `${cssVar}:${color};`
+    const value = sanitizeCssValue(key, overrides?.[key], defaults[key])
+    return `${cssVar}:${value};`
   }).join('')
 }
 
@@ -90,13 +121,13 @@ export function buildThemeCss(overrides?: SiteThemeOverrides | null): string {
   const darkOv = overrides?.dark
 
   const fixedDeclarations = [
-    `--brand-bg-light:${sanitizeCssColor(lightOv?.bg, light.bg)};`,
-    `--brand-bg-light-deep:${sanitizeCssColor(lightOv?.bgDeep, light.bgDeep)};`,
-    `--brand-bg-dark:${sanitizeCssColor(darkOv?.bg, dark.bg)};`,
-    `--brand-bg-dark-deep:${sanitizeCssColor(darkOv?.bgDeep, dark.bgDeep)};`,
-    `--brand-surface-dark:${sanitizeCssColor(darkOv?.surface, dark.surface)};`,
-    `--brand-gradient-mid-light:${sanitizeCssColor(lightOv?.gradientMid, light.gradientMid)};`,
-    `--brand-gradient-mid-dark:${sanitizeCssColor(darkOv?.gradientMid, dark.gradientMid)};`,
+    `--brand-bg-light:${sanitizeCssValue('bg', lightOv?.bg, light.bg)};`,
+    `--brand-bg-light-deep:${sanitizeCssValue('bgDeep', lightOv?.bgDeep, light.bgDeep)};`,
+    `--brand-bg-dark:${sanitizeCssValue('bg', darkOv?.bg, dark.bg)};`,
+    `--brand-bg-dark-deep:${sanitizeCssValue('bgDeep', darkOv?.bgDeep, dark.bgDeep)};`,
+    `--brand-surface-dark:${sanitizeCssValue('surface', darkOv?.surface, dark.surface)};`,
+    `--brand-gradient-mid-light:${sanitizeCssValue('gradientMid', lightOv?.gradientMid, light.gradientMid)};`,
+    `--brand-gradient-mid-dark:${sanitizeCssValue('gradientMid', darkOv?.gradientMid, dark.gradientMid)};`,
   ].join('')
 
   const lightDecls = buildModeDeclarations(light, lightOv)

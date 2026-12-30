@@ -24,7 +24,7 @@ export default function MainMenu({ className }: Props) {
       </Link>
       <Link
         href="https://girls.topclassclub.com"
-        className="bg-white/20 hover:bg-white/25 rounded-l-md text-white flex justify-center items-center text-base h-9 w-12 backdrop-blur-sm venus"
+        className="bg-(--brand-glass-bg) hover:bg-(--brand-glass-hover-bg) active:bg-(--brand-glass-active-bg) rounded-l-md text-white flex justify-center items-center text-base h-9 w-12 glass-blur venus"
         aria-label="Acompañantes mujeres"
       >
         <FontAwesomeIcon icon={faVenus} />
@@ -33,7 +33,7 @@ export default function MainMenu({ className }: Props) {
         <button
           type="button"
           aria-label={`Carrito (${state.cartCount})`}
-          className="relative bg-white/20 hover:bg-white/25 rounded-md text-white flex justify-center items-center text-base h-9 w-12 me-4 cursor-pointer backdrop-blur-sm"
+          className="relative bg-(--brand-glass-bg) hover:bg-(--brand-glass-hover-bg) active:bg-(--brand-glass-active-bg) rounded-md text-white flex justify-center items-center text-base h-9 w-12 me-4 cursor-pointer glass-blur"
         >
           <FontAwesomeIcon icon={faShoppingBag} />
           <span className="absolute -top-1.5 -right-1.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-(--brand-cta) px-1 text-[10px] font-semibold leading-none text-white tabular-nums">

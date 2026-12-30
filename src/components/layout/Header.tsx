@@ -90,7 +90,7 @@ export default function Header() {
 
               <Link
                 href="#"
-                className="w-full md:w-auto cta bg-white/15 backdrop-blur-sm mt-4"
+                className="w-full md:w-auto cta bg-(--brand-glass-bg) hover:bg-(--brand-glass-hover-bg) active:bg-(--brand-glass-active-bg) glass-blur mt-4"
               >
                 Registrarse
               </Link>

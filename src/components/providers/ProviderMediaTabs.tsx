@@ -140,8 +140,8 @@ export default function ProviderMediaTabs({
             className={cn(
               'rounded-t-md px-5 py-2.5 text-sm font-medium transition cursor-pointer',
               activeTab === 'gallery'
-                ? 'bg-white/12.5 text-white'
-                : 'bg-white/5 text-white/70 hover:bg-white/10 hover:text-white'
+                ? 'bg-(--brand-glass-bg) text-white'
+                : 'bg-white/5 text-white/70 hover:bg-(--brand-glass-hover-bg) hover:text-white'
             )}
           >
             Galería
@@ -156,8 +156,8 @@ export default function ProviderMediaTabs({
               className={cn(
                 'flex items-center gap-1.5 rounded-t-md px-5 py-2.5 text-sm font-medium transition cursor-pointer',
                 activeTab === 'content'
-                  ? 'bg-white/12.5 text-white'
-                  : 'bg-white/5 text-white/70 hover:bg-white/10 hover:text-white'
+                  ? 'bg-(--brand-glass-bg) text-white'
+                  : 'bg-white/5 text-white/70 hover:bg-(--brand-glass-hover-bg) hover:text-white'
               )}
             >
               Contenido
@@ -188,7 +188,7 @@ export default function ProviderMediaTabs({
       {activeTab === 'gallery' && (
         <div>
           {filteredPublic.length === 0 ? (
-            <div className="flex min-h-48 items-center justify-center rounded-md bg-white/12.5 px-6 py-12 text-center text-sm text-white/60">
+            <div className="flex min-h-48 items-center justify-center rounded-md bg-(--brand-glass-bg) px-6 py-12 text-center text-sm text-white/60">
               {publicItems.length === 0
                 ? 'Este perfil aún no tiene fotos ni videos públicos.'
                 : 'No hay archivos para el filtro seleccionado.'}
