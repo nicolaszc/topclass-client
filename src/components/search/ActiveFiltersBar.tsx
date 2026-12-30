@@ -60,7 +60,7 @@ export default function ActiveFiltersBar({
             key={slug}
             type="button"
             onClick={() => toggleCategory(slug, { navigate: navigateOnChange })}
-            className="inline-flex items-center gap-1.5 rounded-full bg-(--brand-accent)/85 px-3 py-1 font-medium text-(--brand-bg-dark) dark:text-white hover:bg-(--brand-accent) transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-(--brand-cta) px-3 py-1 font-medium text-white hover:bg-(--brand-cta-hover) transition cursor-pointer"
           >
             <span>{labelForCategory(slug)}</span>
             <FontAwesomeIcon icon={faXmark} className="text-[10px]" />

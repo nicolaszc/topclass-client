@@ -90,10 +90,10 @@ export default function AdvancedSearch({ className }: Props) {
                         aria-pressed={isActive}
                         onClick={() => toggleLocation(loc, { navigate: true })}
                         className={cn(
-                          'px-3.5 py-1.5 rounded-full text-xs transition cursor-pointer font-light',
+                          'px-3.5 py-1.5 rounded-full text-xs transition cursor-pointer',
                           isActive
-                            ? 'bg-(--brand-cta) text-white font-medium shadow-sm'
-                            : 'bg-white/12 text-white hover:bg-white/22'
+                            ? 'bg-(--brand-cta) text-white font-medium ring-2 ring-white shadow-md'
+                            : 'bg-(--brand-cta)/75 hover:bg-(--brand-cta) text-white font-light'
                         )}
                       >
                         {loc}

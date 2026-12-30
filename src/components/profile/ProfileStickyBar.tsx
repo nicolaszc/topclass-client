@@ -92,7 +92,7 @@ export default function ProfileStickyBar({ data, isMobile }: Props) {
   return (
     <div
       className={cn(
-        'relative z-2 grid transition-[grid-template-rows,opacity] duration-200 ease-out bg-(--brand-bg-light) dark:bg-(--brand-bg-dark)',
+        'relative z-10 grid transition-[grid-template-rows,opacity] duration-200 ease-out bg-(--brand-bg-light) dark:bg-(--brand-bg-dark)',
         data.visible
           ? 'grid-rows-[1fr] opacity-100'
           : 'grid-rows-[0fr] opacity-0 pointer-events-none'

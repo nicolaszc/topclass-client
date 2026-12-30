@@ -35,7 +35,7 @@ export default function Header() {
           isDesktopSearchResultsOpen ? 'z-70' : 'z-40'
         )}
       >
-        <div className="mx-auto max-w-screen px-3 md:px-10 h-20 md:h-22.5 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] bg-(--brand-bg-light) dark:bg-(--brand-bg-dark) relative z-2">
+        <div className="mx-auto max-w-screen px-3 md:px-10 h-20 md:h-22.5 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] bg-(--brand-bg-light) dark:bg-(--brand-bg-dark) relative z-20">
           
           <Link href="/" className="md:justify-self-start">
             <Logo className='scale-95'/>
