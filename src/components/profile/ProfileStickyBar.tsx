@@ -1,8 +1,10 @@
 'use client'
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faShoppingBag } from '@fortawesome/free-solid-svg-icons'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import type { ProfileStickyBarData } from '@/context/UIContext'
+import { useCart } from '@/context/CartContext'
 import ServicePaymentButton from '@/components/profile/ServicePaymentButton'
 import { cn, formatPrice } from '@/lib/utils'
 
@@ -12,6 +14,8 @@ interface Props {
 }
 
 export default function ProfileStickyBar({ data, isMobile }: Props) {
+  const { itemCount, openCart } = useCart()
+
   if (!data) {
     return null
   }
@@ -60,6 +64,20 @@ export default function ProfileStickyBar({ data, isMobile }: Props) {
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
+          {itemCount > 0 && (
+            <button
+              type="button"
+              onClick={openCart}
+              aria-label={`Abrir carrito (${itemCount})`}
+              className="relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-(--brand-glass-bg) text-white transition hover:bg-(--brand-glass-hover-bg) cursor-pointer glass-blur"
+            >
+              <FontAwesomeIcon icon={faShoppingBag} className="text-sm" />
+              <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-(--brand-cta) px-1 text-[9px] font-bold leading-none text-white tabular-nums">
+                {itemCount}
+              </span>
+            </button>
+          )}
+
           {data.whatsappUrl && (
             <a
               href={data.whatsappUrl}
@@ -75,7 +93,9 @@ export default function ProfileStickyBar({ data, isMobile }: Props) {
           {data.serviceOptions.length > 0 && (
             <ServicePaymentButton
               providerId={data.providerId}
+              providerSlug={data.slug}
               providerName={data.name}
+              providerImage={data.image}
               options={data.serviceOptions}
               selectedId={data.selectedOptionId}
               onSelectOption={data.onSelectOption}

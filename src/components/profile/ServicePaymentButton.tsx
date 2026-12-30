@@ -8,11 +8,14 @@ import {
   faCreditCard,
 } from '@fortawesome/free-solid-svg-icons'
 import type { ProviderServiceOption } from '@/interfaces/provider'
+import { useCart } from '@/context/CartContext'
 import { cn, formatPrice } from '@/lib/utils'
 
 interface Props {
   providerId: number
+  providerSlug?: string
   providerName: string
+  providerImage?: string | null
   options: ProviderServiceOption[]
   selectedId?: string | null
   fullWidth?: boolean
@@ -23,7 +26,9 @@ interface Props {
 
 export default function ServicePaymentButton({
   providerId,
+  providerSlug = '',
   providerName,
+  providerImage = null,
   options,
   selectedId: controlledSelectedId,
   fullWidth = false,
@@ -31,6 +36,7 @@ export default function ServicePaymentButton({
   dropdownAlign = 'left',
   onSelectOption,
 }: Props) {
+  const { addServiceItem } = useCart()
   const containerRef = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
   const [internalSelectedId, setInternalSelectedId] = useState<string>(
@@ -80,6 +86,22 @@ export default function ServicePaymentButton({
   const effectivePrice =
     hasSale && selected.salePrice ? selected.salePrice : selected.price
 
+  const handlePayClick = () => {
+    setOpen(false)
+    addServiceItem({
+      providerId,
+      providerSlug,
+      providerName,
+      providerImage,
+      optionId: selected.id,
+      label: selected.label,
+      productId: selected.productId ?? null,
+      variationId: selected.variationId ?? null,
+      price: selected.price,
+      salePrice: selected.salePrice ?? null,
+    })
+  }
+
   const widthClass = fullWidth ? 'w-full' : 'w-auto'
   const padSingleClass = compact
     ? 'h-9 px-3.5 py-2 text-xs md:px-6 md:text-sm'
@@ -94,6 +116,7 @@ export default function ServicePaymentButton({
     return (
       <button
         type="button"
+        onClick={handlePayClick}
         data-online-payment="true"
         data-provider-id={providerId}
         data-option-id={selected.id}
@@ -128,6 +151,7 @@ export default function ServicePaymentButton({
       >
         <button
           type="button"
+          onClick={handlePayClick}
           data-online-payment="true"
           data-provider-id={providerId}
           data-option-id={selected.id}

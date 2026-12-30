@@ -4,9 +4,10 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import ProvidersSearch from '@/components/search/ProvidersSearch'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons'
+import { faBars, faShoppingBag, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { faXTwitter, faLinkedinIn, faInstagram } from '@fortawesome/free-brands-svg-icons'
 import { useUI } from "@/context/UIContext"
+import { useCart } from '@/context/CartContext'
 import { cn } from '@/lib/utils'
 import Logo from '@/components/ui/Logo'
 import MainMenu from '@/components/layout/MainMenu'
@@ -14,6 +15,7 @@ import ProfileStickyBar from '@/components/profile/ProfileStickyBar'
 
 export default function Header() {
   const { state } = useUI()
+  const { itemCount, openCart } = useCart()
   const [open, setOpen] = useState(false)
   const isMobile = state.isMobile
   const isDesktopSearchResultsOpen = !isMobile && state.searchResultsOpen
@@ -48,13 +50,29 @@ export default function Header() {
             </>         
           )}                          
           {isMobile && (
-            <button
-              onClick={() => setOpen(!open)}
-              className="mobile-menu-btn md:hidden -me-3 text-xl w-13 h-13 flex items-center justify-center"
-              aria-label="Toggle menu"
-            >
-              <FontAwesomeIcon icon={open ? faXmark : faBars} />
-            </button>
+            <div className="flex items-center gap-1 -me-3 md:hidden">
+              {itemCount > 0 && (
+                <button
+                  type="button"
+                  onClick={openCart}
+                  aria-label={`Abrir carrito (${itemCount})`}
+                  className="relative flex h-11 w-11 items-center justify-center text-lg text-white cursor-pointer"
+                >
+                  <FontAwesomeIcon icon={faShoppingBag} />
+                  <span className="absolute top-1.5 right-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-(--brand-cta) px-1 text-[10px] font-semibold leading-none text-white tabular-nums">
+                    {itemCount}
+                  </span>
+                </button>
+              )}
+
+              <button
+                onClick={() => setOpen(!open)}
+                className="mobile-menu-btn text-xl w-13 h-13 flex items-center justify-center"
+                aria-label="Toggle menu"
+              >
+                <FontAwesomeIcon icon={open ? faXmark : faBars} />
+              </button>
+            </div>
           )}
         </div>
 
@@ -86,7 +104,7 @@ export default function Header() {
                 <FontAwesomeIcon icon={open ? faXmark : faBars} />
               </button>
 
-              <MainMenu className="mb-12"/>
+              <MainMenu className="mb-12" hideCart />
 
               <Link
                 href="#"

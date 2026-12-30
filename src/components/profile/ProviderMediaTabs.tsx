@@ -6,6 +6,7 @@ import dynamic from 'next/dynamic'
 import { AnimatePresence, motion } from 'framer-motion'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
+  faCheck,
   faClock,
   faImage,
   faLock,
@@ -14,6 +15,7 @@ import {
   faVideo,
 } from '@fortawesome/free-solid-svg-icons'
 import type { ProviderMediaBuckets } from '@/interfaces/media'
+import { useCart } from '@/context/CartContext'
 import MediaCounter from '@/components/ui/MediaCounter'
 import type { LightboxMediaItem } from '@/components/ui/MediaLightbox'
 import { FILTER_ITEM_MOTION } from '@/lib/uiMotion'
@@ -25,7 +27,10 @@ const MediaLightbox = dynamic(() => import('@/components/ui/MediaLightbox'), {
 
 interface Props {
   media: ProviderMediaBuckets
+  providerId: number
+  providerSlug: string
   providerName: string
+  providerImage?: string | null
   onLayoutChange?: () => void
 }
 
@@ -39,9 +44,13 @@ interface LightboxState {
 
 export default function ProviderMediaTabs({
   media,
+  providerId,
+  providerSlug,
   providerName,
+  providerImage = null,
   onLayoutChange,
 }: Props) {
+  const { addContentItem, hasProduct } = useCart()
   const [activeTab, setActiveTab] = useState<MediaTab>('gallery')
   const [mediaFilter, setMediaFilter] = useState<MediaFilter>('all')
   const [contentFilter, setContentFilter] = useState<MediaFilter>('all')
@@ -369,9 +378,32 @@ export default function ProviderMediaTabs({
                             <span>{item.duration}</span>
                           </p>
                         )}
-                        <span className="mt-1.5 inline-block rounded-full bg-(--brand-accent) px-3 py-1 text-[11px] font-semibold text-(--brand-bg-dark) dark:text-white">
-                          + CLP$ {formatPrice(item.price)}
-                        </span>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            addContentItem({
+                              providerId,
+                              providerSlug,
+                              providerName,
+                              providerImage,
+                              productId: item.productId,
+                              title: item.title,
+                              price: item.price,
+                              thumb: item.thumb,
+                            })
+                          }}
+                          className="pointer-events-auto mt-1.5 inline-flex items-center gap-1 rounded-full bg-(--brand-accent) px-3 py-1 text-[11px] font-semibold text-(--brand-bg-dark) dark:text-white transition hover:brightness-110 cursor-pointer"
+                        >
+                          {hasProduct(item.productId) ? (
+                            <>
+                              <FontAwesomeIcon icon={faCheck} className="text-[10px]" />
+                              <span>En carrito</span>
+                            </>
+                          ) : (
+                            <span>+ CLP$ {formatPrice(item.price)}</span>
+                          )}
+                        </button>
                       </div>
                     </div>
                   </motion.div>

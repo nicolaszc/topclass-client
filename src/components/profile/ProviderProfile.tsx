@@ -155,6 +155,8 @@ export default function ProviderProfile({
     actions.setProfileStickyBar({
       visible: stickyBarVisible,
       providerId,
+      slug,
+      image: image ?? null,
       name,
       location,
       price: displayPrice,
@@ -170,6 +172,8 @@ export default function ProviderProfile({
     actions,
     stickyBarVisible,
     providerId,
+    slug,
+    image,
     name,
     location,
     displayPrice,
@@ -334,7 +338,9 @@ export default function ProviderProfile({
                     {effectiveServiceOptions.length > 0 && (
                       <ServicePaymentButton
                         providerId={providerId}
+                        providerSlug={slug}
                         providerName={name}
+                        providerImage={image ?? null}
                         options={effectiveServiceOptions}
                         selectedId={activeOption?.id ?? null}
                         onSelectOption={setSelectedOption}
@@ -387,7 +393,10 @@ export default function ProviderProfile({
           <div ref={mediaRef} className="md:col-span-7 md:sticky">
             <ProviderMediaTabs
               media={media}
+              providerId={providerId}
+              providerSlug={slug}
               providerName={name}
+              providerImage={image ?? null}
               onLayoutChange={recalculate}
             />
           </div>

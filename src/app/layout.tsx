@@ -4,6 +4,7 @@ import Script from 'next/script'
 import './globals.css'
 import { ThemeProvider } from '@/context/ThemeContext'
 import { UIProvider } from '@/context/UIContext'
+import { CartProvider } from '@/context/CartContext'
 import { SiteConfigProvider } from '@/context/SiteConfigContext'
 import { SearchProvider } from '@/context/SearchContext'
 import LayoutShell from '@/components/layout/LayoutShell'
@@ -114,7 +115,9 @@ export default async function RootLayout({
           <SearchProvider initialProviders={visibleProviders}>
             <ThemeProvider>
               <UIProvider>
-                <LayoutShell>{children}</LayoutShell>
+                <CartProvider>
+                  <LayoutShell>{children}</LayoutShell>
+                </CartProvider>
               </UIProvider>
             </ThemeProvider>
           </SearchProvider>

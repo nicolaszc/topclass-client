@@ -37,6 +37,8 @@ export type MapModalTarget = {
 export type ProfileStickyBarData = {
   visible: boolean
   providerId: number
+  slug: string
+  image: string | null
   name: string
   location: string
   price: number

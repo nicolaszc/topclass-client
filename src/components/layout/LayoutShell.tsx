@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic"
 import { useUI, type IntersectRule } from "@/context/UIContext"
+import { useCart } from "@/context/CartContext"
 import BackgroundAnimationsLayer from "@/components/ui/animations/BackgroundAnimationsLayer"
 import HomeTabs from "@/components/layout/HomeTabs"
 import Header from "@/components/layout/Header"
@@ -13,6 +14,7 @@ import { usePathname } from "next/navigation";
 const MobileSearch = dynamic(() => import("@/components/search/MobileSearch"), { ssr: false })
 const AdvancedSearch = dynamic(() => import("@/components/search/AdvancedSearch"), { ssr: false })
 const ProviderMapModal = dynamic(() => import("@/components/ui/ProviderMapModal"), { ssr: false })
+const FastCartDrawer = dynamic(() => import("@/components/cart/FastCartDrawer"), { ssr: false })
 
 const HERO_INTERSECT_RULES: IntersectRule[] = [
   { target: "[data-header-sentinel]", when: "out", threshold: 0.01, margin: "0px 0px -99% 0px" },
@@ -24,6 +26,7 @@ const DOCK_INTERSECT_RULES: IntersectRule[] = [
 
 export default function LayoutShell({ children }: { children: React.ReactNode }) {
   const { state } = useUI()
+  const { hasOpenedOnce, itemCount } = useCart()
   const pathname = usePathname();
   return (
     <>
@@ -51,6 +54,7 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
 
       {state.isMobile ? <MobileSearch /> : <AdvancedSearch />}
       {state.mapModal && <ProviderMapModal />}
+      {(hasOpenedOnce || itemCount > 0) && <FastCartDrawer />}
 
     </>
   )

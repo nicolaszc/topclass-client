@@ -4,13 +4,20 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*',
-      allow: '/',
+      allow: ['/', '/api/og', '/api/qr'],
       disallow: [
         '/admin',
-        '/api',
         '/auth',
+        '/checkout',
+        '/confirmar-servicio',
+        '/gracias',
+        '/pendiente',
+        '/error',
+        '/api/mercadopago',
+        '/api/checkout',
+        '/api/service-confirm',
       ],
     },
-    sitemap: 'https://zervired.cl/sitemap.xml',
+    sitemap: 'https://topclassclub.com/sitemap.xml',
   }
 }

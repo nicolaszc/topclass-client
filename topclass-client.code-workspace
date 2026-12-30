@@ -8,6 +8,9 @@
 		},
 		{
 			"path": "../Local Sites/topclass-api"
+		},
+		{
+			"path": "../woof/nextjs-wordpress-headless-cms"
 		}
 	],
 	"settings": {}
