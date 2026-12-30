@@ -86,9 +86,9 @@ export default async function RootLayout({
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(siteConfig.integrations.gtagId)}`}
-              strategy="afterInteractive"
+              strategy="lazyOnload"
             />
-            <Script id="site-gtag-init" strategy="afterInteractive">
+            <Script id="site-gtag-init" strategy="lazyOnload">
               {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
@@ -98,7 +98,7 @@ gtag('config', ${JSON.stringify(siteConfig.integrations.gtagId)});`}
         ) : null}
 
         {siteConfig.integrations.metaPixelId ? (
-          <Script id="site-meta-pixel" strategy="afterInteractive">
+          <Script id="site-meta-pixel" strategy="lazyOnload">
             {`!function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -113,7 +113,7 @@ fbq('track', 'PageView');`}
         ) : null}
 
         {siteConfig.customJs ? (
-          <Script id="site-custom-js" strategy="afterInteractive">
+          <Script id="site-custom-js" strategy="lazyOnload">
             {siteConfig.customJs}
           </Script>
         ) : null}

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
+import dynamic from 'next/dynamic'
 import { AnimatePresence, motion } from 'framer-motion'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
@@ -14,9 +15,13 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 import type { ProviderMediaBuckets } from '@/interfaces/media'
 import MediaCounter from '@/components/ui/MediaCounter'
-import MediaLightbox, { type LightboxMediaItem } from '@/components/ui/MediaLightbox'
+import type { LightboxMediaItem } from '@/components/ui/MediaLightbox'
 import { FILTER_ITEM_MOTION } from '@/lib/uiMotion'
 import { cn, formatPrice } from '@/lib/utils'
+
+const MediaLightbox = dynamic(() => import('@/components/ui/MediaLightbox'), {
+  ssr: false,
+})
 
 interface Props {
   media: ProviderMediaBuckets

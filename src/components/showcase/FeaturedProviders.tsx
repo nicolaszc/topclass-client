@@ -1,10 +1,15 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import dynamic from 'next/dynamic'
 import { AnimatePresence, motion } from 'framer-motion'
 import ProviderCard from '@/components/showcase/ProviderCard'
-import MoodViewerModal from '@/components/showcase/MoodViewerModal'
 import { providers as defaultProviders } from '@/data/providers'
+
+const MoodViewerModal = dynamic(
+  () => import('@/components/showcase/MoodViewerModal'),
+  { ssr: false }
+)
 import type { Provider } from '@/interfaces/provider'
 import type { ProviderMoodEntry } from '@/interfaces/home'
 import { cn } from '@/lib/utils'

@@ -1,16 +1,18 @@
 "use client"
 
+import dynamic from "next/dynamic"
 import { useUI, type IntersectRule } from "@/context/UIContext"
 import BackgroundAnimationsLayer from "@/components/ui/animations/BackgroundAnimationsLayer"
 import HomeTabs from "@/components/layout/HomeTabs"
 import Header from "@/components/layout/Header"
 import Footer from "@/components/layout/Footer"
 import Dock from "@/components/layout/Dock"
-import MobileSearch from "@/components/search/MobileSearch"
-import AdvancedSearch from "@/components/search/AdvancedSearch"
 import Hero from '@/components/showcase/Hero'
-import ProviderMapModal from '@/components/ui/ProviderMapModal'
 import { usePathname } from "next/navigation";
+
+const MobileSearch = dynamic(() => import("@/components/search/MobileSearch"), { ssr: false })
+const AdvancedSearch = dynamic(() => import("@/components/search/AdvancedSearch"), { ssr: false })
+const ProviderMapModal = dynamic(() => import("@/components/ui/ProviderMapModal"), { ssr: false })
 
 const HERO_INTERSECT_RULES: IntersectRule[] = [
   { target: "[data-header-sentinel]", when: "out", threshold: 0.01, margin: "0px 0px -99% 0px" },
@@ -48,7 +50,7 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
       )}
 
       {state.isMobile ? <MobileSearch /> : <AdvancedSearch />}
-      <ProviderMapModal />
+      {state.mapModal && <ProviderMapModal />}
 
     </>
   )

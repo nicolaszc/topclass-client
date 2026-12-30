@@ -1,7 +1,5 @@
 import type { ComponentType, CSSProperties } from 'react'
-import BubblesAnimation from '@/components/ui/animations/BubblesAnimation'
-import SmokeAnimation from '@/components/ui/animations/SmokeAnimation'
-import BackgroundAnimation from '@/components/ui/animations/BackgroundAnimation'
+import dynamic from 'next/dynamic'
 import type { AnimationSlot } from '@/lib/theme'
 
 export interface RegisteredAnimationProps {
@@ -13,6 +11,21 @@ export interface AnimationRegistryEntry {
   slot: AnimationSlot
   Component: ComponentType<RegisteredAnimationProps>
 }
+
+const SmokeAnimation = dynamic<RegisteredAnimationProps>(
+  () => import('@/components/ui/animations/SmokeAnimation'),
+  { ssr: false }
+)
+
+const BackgroundAnimation = dynamic<RegisteredAnimationProps>(
+  () => import('@/components/ui/animations/BackgroundAnimation'),
+  { ssr: false }
+)
+
+const BubblesAnimation = dynamic<RegisteredAnimationProps>(
+  () => import('@/components/ui/animations/BubblesAnimation'),
+  { ssr: false }
+)
 
 export const ANIMATION_REGISTRY: Record<string, AnimationRegistryEntry> = {
   smoke: {
