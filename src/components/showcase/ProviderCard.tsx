@@ -93,7 +93,8 @@ export default function ProviderCard({ provider, featured = false, background = 
                         alt={name}
                         width={90}
                         height={90}
-                        unoptimized
+                        sizes="90px"
+                        quality={75}
                         className="h-22.5 w-22.5 rounded-full object-cover mask-radial-at-top-left mask-radial-[40px]"
                       />
                     ) : (
@@ -141,7 +142,9 @@ export default function ProviderCard({ provider, featured = false, background = 
                 width={300}
                 height={400}
                 priority={priority}
-                unoptimized
+                fetchPriority={priority ? 'high' : undefined}
+                sizes="(max-width: 768px) 50vw, (max-width: 1024px) 25vw, 20vw"
+                quality={75}
                 className="h-auto w-full aspect-3/4 object-cover transition-all duration-300 hover:mix-blend-luminosity hover:grayscale"
               />
             ) : (

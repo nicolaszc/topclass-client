@@ -312,7 +312,8 @@ export default function MoodViewerModal({
                   alt={provider.name}
                   width={36}
                   height={36}
-                  unoptimized
+                  sizes="40px"
+                  quality={75}
                   className="h-full w-full rounded-full object-cover object-top"
                 />
               ) : (

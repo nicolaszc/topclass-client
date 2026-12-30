@@ -229,7 +229,9 @@ export default function ProviderProfile({
                       width={144}
                       height={144}
                       priority
-                      unoptimized
+                      fetchPriority="high"
+                      sizes="144px"
+                      quality={80}
                       className="h-30 w-30 md:h-36 md:w-36 rounded-full object-cover object-top"
                     />
                   ) : (

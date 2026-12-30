@@ -233,7 +233,8 @@ export default function ProviderComments({
                   alt={comment.authorName}
                   width={36}
                   height={36}
-                  unoptimized
+                  sizes="40px"
+                  quality={75}
                   className="h-9 w-9 shrink-0 rounded-full object-cover object-top ring-1 ring-white/20"
                 />
               ) : (

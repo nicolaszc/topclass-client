@@ -241,7 +241,8 @@ export default function ProviderMediaTabs({
                             alt={item.title || `${providerName} ${idx + 1}`}
                             width={300}
                             height={400}
-                            unoptimized
+                            sizes="(max-width: 768px) 50vw, 20vw"
+                            quality={75}
                             className="h-full w-full object-cover transition-all duration-300 group-hover:scale-105 group-hover:mix-blend-luminosity group-hover:grayscale"
                           />
                         ) : (
@@ -325,7 +326,8 @@ export default function ProviderMediaTabs({
                           alt={item.title}
                           width={300}
                           height={400}
-                          unoptimized
+                          sizes="(max-width: 768px) 50vw, 20vw"
+                          quality={75}
                           className="h-full w-full object-cover transition-all duration-300 group-hover:scale-105 group-hover:mix-blend-luminosity group-hover:grayscale"
                         />
                       ) : (

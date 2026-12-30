@@ -21,11 +21,11 @@ export default function Footer() {
       <section className="partners mx-auto max-w-7xl px-6 mt-12 mb-24">
         <h6 className="text-center text-white font-medium mb-8">Partners</h6>
         <div className="partners flex flex-wrap md:flex-nowrap items-center justify-around">
-          <a href="#" className="inline-block opacity-65 m-3 md:m-0" ><Image src={logoJd} alt="logo partner" className="h-16 w-auto" height={64}/></a>   
-          <a href="#" className="inline-block opacity-65 m-3 md:m-0" ><Image src={logoJj} alt="logo partner" className="h-20 w-auto" height={80}/></a>
+          <a href="#" className="inline-block opacity-65 m-3 md:m-0" ><Image src={logoJd} alt="logo partner" className="h-16 w-auto" height={64} sizes="160px" quality={75} /></a>   
+          <a href="#" className="inline-block opacity-65 m-3 md:m-0" ><Image src={logoJj} alt="logo partner" className="h-20 w-auto" height={80} sizes="160px" quality={75} /></a>
           <a href="#" className="inline-block opacity-65 m-3 md:m-0" ><Image src={logoPh} alt="logo partner" className="h-10 w-auto" height={40}/></a>
-          <a href="#" className="inline-block opacity-65 m-3 md:m-0" ><Image src={logoLs} alt="logo partner" className="h-20 w-auto" height={80}/></a>
-          <a href="#" className="inline-block opacity-65 m-3 md:m-0" ><Image src={logoNn} alt="logo partner" className="h-20 w-auto" height={80}/></a>       
+          <a href="#" className="inline-block opacity-65 m-3 md:m-0" ><Image src={logoLs} alt="logo partner" className="h-20 w-auto" height={80} sizes="160px" quality={75} /></a>
+          <a href="#" className="inline-block opacity-65 m-3 md:m-0" ><Image src={logoNn} alt="logo partner" className="h-20 w-auto" height={80} sizes="160px" quality={75} /></a>       
         </div>
       </section>
 
@@ -33,8 +33,8 @@ export default function Footer() {
           
         <Link href="https://topclassclub.com/" className="notranslate flex justify-center items-center h-20 max-h-20 w-full" translate="no">
           
-          <Image src={topBanner} alt="banner" className="hidden md:block m-auto absolute h-20 max-h-20 mix-blend-luminosity grayscale" height={80} />
-          <Image src={topBannerMobile} alt="banner" className="block md:hidden m-auto absolute h-20 max-h-20 mix-blend-luminosity grayscale opacity-50" height={80} />          
+          <Image src={topBanner} alt="banner" className="hidden md:block m-auto absolute h-20 max-h-20 w-full object-cover mix-blend-luminosity grayscale" height={80} sizes="(max-width: 768px) 100vw, 1280px" quality={75} />
+          <Image src={topBannerMobile} alt="banner" className="block md:hidden m-auto absolute h-20 max-h-20 w-full object-cover mix-blend-luminosity grayscale opacity-50" height={80} sizes="(max-width: 768px) 100vw, 1280px" quality={75} />          
 
           <h4 className="m-0 text-center text-white relative flex flex-col text-xl md:text-2xl font-light tracking-[4px] text-shadow-md md:text-shadow-none ">
             <small className="block text-white/75 md:text-(--brand-banner-eyebrow) text-xs font-normal tracking-widest">NightClub Online, foros y más</small>

@@ -7,6 +7,7 @@ import {
   fetchSiteConfig,
   isSlugHidden,
 } from '@/lib/api'
+import { composeHomeShowcase } from '@/lib/homeShowcase'
 
 export default async function HomePage() {
   const [siteConfig, providersRaw, moodsRaw, heroBannersRaw] = await Promise.all([
@@ -39,12 +40,20 @@ export default async function HomePage() {
         }
       : heroBannersRaw
 
+  const initialShowcase = composeHomeShowcase(
+    providers,
+    moodsData,
+    heroBannersData,
+    true
+  )
+
   return (
     <>
       <HomeGrid
         providers={providers}
         moodsData={moodsData}
         heroBannersData={heroBannersData}
+        initialShowcase={initialShowcase}
       />
     </>
   )

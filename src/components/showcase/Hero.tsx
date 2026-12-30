@@ -163,7 +163,7 @@ export default function Hero({ intersect }: Props) {
         className={cn('overflow-hidden sticky h-[40vh] top-0', bannerSlugClass, !heroActive && 'invisible')}
       >
         {/* Background slideshow */}
-        <AnimatePresence>
+        <AnimatePresence initial={false}>
           <motion.div
             key={currentSlide.id}
             initial={{ opacity: 0 }}
@@ -177,7 +177,9 @@ export default function Hero({ intersect }: Props) {
               alt={currentSlide.title}
               fill
               priority
-              unoptimized
+              fetchPriority="high"
+              sizes="100vw"
+              quality={75}
               className="object-cover"
             />
           </motion.div>
@@ -257,7 +259,7 @@ export default function Hero({ intersect }: Props) {
         )}
 
         <div className="grid gap-12 mx-auto max-w-7xl px-10 md:px-14 h-[40vh]">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={currentSlide.id}
               initial={{ opacity: 0, y: 12 }}

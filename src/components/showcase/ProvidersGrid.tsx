@@ -91,10 +91,10 @@ export default function ProvidersGrid({
         </div>
       ) : (
         <div className="grid gap-2 md:gap-3 grid-cols-2 md:grid-cols-4 lg:grid-cols-5 basis-full">
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence mode="popLayout" initial={false}>
             {shown.map((provider, index) => (
               <motion.div key={provider.id} {...FILTER_ITEM_MOTION}>
-                <ProviderCard provider={provider} priority={index < 4} />
+                <ProviderCard provider={provider} priority={index < 2} />
               </motion.div>
             ))}
           </AnimatePresence>

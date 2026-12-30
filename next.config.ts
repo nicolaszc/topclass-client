@@ -1,26 +1,29 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
   images: {
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 2678400,
+    imageSizes: [48, 96, 128, 192, 256, 384],
+    deviceSizes: [480, 640, 750, 828, 1080, 1200, 1920],
     remotePatterns: [
       {
-        protocol: "https",
-        hostname: "images.unsplash.com", 
-        pathname: "/**",
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+        pathname: '/**',
       },
       {
-        protocol: "https",
-        hostname: "randomuser.me", 
-        pathname: "/**",
+        protocol: 'https',
+        hostname: 'randomuser.me',
+        pathname: '/**',
       },
       {
-        protocol: "https",
-        hostname: "cdn.topclassclub.com", 
-        pathname: "/**",
+        protocol: 'https',
+        hostname: 'cdn.topclassclub.com',
+        pathname: '/**',
       },
     ],
   },
-};
+}
 
-export default nextConfig;
-
+export default nextConfig
