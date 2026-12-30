@@ -114,7 +114,10 @@ export default function FeaturedProviders({
               {visibleSlots.map(({ provider, poolIndex }, slotIdx) => (
                 <div
                   key={`${provider.id}-${slotIdx}`}
-                  className="provider-mood snap-start min-w-29 last:min-w-28 md:min-w-0 pe-4 last:pe-3"
+                  className={cn(
+                    'provider-mood snap-start min-w-29 last:min-w-28 md:min-w-0 pe-4 last:pe-3',
+                    `mood-${provider.slug}`
+                  )}
                 >
                   <ProviderCard
                     provider={provider}

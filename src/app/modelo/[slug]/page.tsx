@@ -6,6 +6,8 @@ import {
   fetchProviderCommentsBySlug,
   fetchProviderMediaBySlug,
   fetchProvidersSummary,
+  fetchSiteConfig,
+  isSlugHidden,
 } from '@/lib/api'
 
 interface Props {
@@ -20,9 +22,12 @@ function stripHtml(html: string): string {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const provider = await fetchProviderBySlug(slug)
+  const [siteConfig, provider] = await Promise.all([
+    fetchSiteConfig(),
+    fetchProviderBySlug(slug),
+  ])
 
-  if (!provider) {
+  if (isSlugHidden(slug, siteConfig.visibility.hiddenSlugs) || !provider) {
     return { title: 'Perfil no encontrado – TopClass' }
   }
 
@@ -36,6 +41,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProviderPage({ params }: Props) {
   const { slug } = await params
+  const siteConfig = await fetchSiteConfig()
+  const hiddenSlugs = siteConfig.visibility.hiddenSlugs
+
+  if (isSlugHidden(slug, hiddenSlugs)) {
+    notFound()
+  }
 
   const [provider, mediaPayload, summaryProviders, initialComments] = await Promise.all([
     fetchProviderBySlug(slug),
@@ -44,11 +55,13 @@ export default async function ProviderPage({ params }: Props) {
     fetchProviderCommentsBySlug(slug),
   ])
 
-  if (!provider) {
+  if (!provider || isSlugHidden(provider.slug, hiddenSlugs)) {
     notFound()
   }
 
-  const others = summaryProviders.filter((p) => p.id !== provider.id)
+  const others = summaryProviders.filter(
+    (p) => p.id !== provider.id && !isSlugHidden(p.slug, hiddenSlugs)
+  )
   const featured = others.filter((p) => p.featured)
   const nonFeatured = others.filter((p) => !p.featured)
   const relatedProviders = [...featured, ...nonFeatured].slice(0, 6)

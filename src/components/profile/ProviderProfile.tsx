@@ -214,7 +214,7 @@ export default function ProviderProfile({
 
   return (
     <>
-      <section className="mx-auto max-w-7xl px-4 md:px-6 relative z-1">
+      <section className={cn('mx-auto max-w-7xl px-4 md:px-6 relative z-1', `profile-${provider.slug}`)}>
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start pt-12">
           {/* ----- Left Sticky Column: Identity, CTAs, Details, Bio & Map ----- */}
           <div ref={infoRef} className="md:col-span-5 md:sticky space-y-12">

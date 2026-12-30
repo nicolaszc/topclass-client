@@ -219,7 +219,11 @@ export default function MoodViewerModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-80 flex items-center justify-center bg-black/85 backdrop-blur-sm"
+      className={cn(
+        'fixed inset-0 z-80 flex items-center justify-center bg-black/85 backdrop-blur-sm',
+        `mood-${provider.slug}`,
+        `mood-modal-${provider.slug}`
+      )}
       role="dialog"
       aria-modal="true"
       aria-label={`Estados de ${provider.name}`}

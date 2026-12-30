@@ -98,5 +98,9 @@
   },
   "contact": {
     "formId": ""
+  },
+  "customCss": "",
+  "visibility": {
+    "hiddenSlugs": []
   }
 }

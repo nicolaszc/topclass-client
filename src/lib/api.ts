@@ -232,6 +232,12 @@ export async function fetchHeroBanners(): Promise<HeroBannersPayload | null> {
   }
 }
 
+export function isSlugHidden(slug: string | undefined | null, hiddenSlugs: string[]): boolean {
+  if (!slug || !hiddenSlugs.length) return false
+  const normalized = slug.trim().toLowerCase()
+  return hiddenSlugs.some((hidden) => hidden.trim().toLowerCase() === normalized)
+}
+
 export async function fetchSiteConfig(): Promise<SiteConfig> {
   const baseUrl = await resolveApiBaseUrl()
   const url = `${baseUrl}/wp-json/mp/v1/site-config`

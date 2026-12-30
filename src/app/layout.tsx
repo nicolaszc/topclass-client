@@ -54,6 +54,12 @@ export default async function RootLayout({
           id="site-theme-vars"
           dangerouslySetInnerHTML={{ __html: themeCss }}
         />
+        {siteConfig.customCss ? (
+          <style
+            id="site-custom-css"
+            dangerouslySetInnerHTML={{ __html: siteConfig.customCss }}
+          />
+        ) : null}
       </head>
       <body className="font-sans min-h-screen flex flex-col relative">
         <SiteConfigProvider config={siteConfig}>

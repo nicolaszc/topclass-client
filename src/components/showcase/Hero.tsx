@@ -92,6 +92,9 @@ export default function Hero({ intersect }: Props) {
     o <= 0.05 ? 'none' : 'auto'
   )
   const currentSlide = slides[safeIndex]
+  const bannerSlugClass = currentSlide.providerSlug
+    ? `banner-${currentSlide.providerSlug}`
+    : `banner-admin-${currentSlide.id}`
 
   useEffect(() => {
     if (!heroActive || slides.length < 2) return
@@ -157,7 +160,7 @@ export default function Hero({ intersect }: Props) {
       <section
         id="hero"
         data-hero
-        className={cn('overflow-hidden sticky h-[40vh] top-0', !heroActive && 'invisible')}
+        className={cn('overflow-hidden sticky h-[40vh] top-0', bannerSlugClass, !heroActive && 'invisible')}
       >
         {/* Background slideshow */}
         <AnimatePresence>
@@ -167,7 +170,7 @@ export default function Hero({ intersect }: Props) {
             animate={{ opacity: .75 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 1.5, ease: 'easeInOut' }}
-            className="absolute inset-0 z-0 mix-blend-multiply"
+            className={cn('absolute inset-0 z-0 mix-blend-multiply', bannerSlugClass)}
           >
             <Image
               src={currentSlide.image}
@@ -211,6 +214,7 @@ export default function Hero({ intersect }: Props) {
         id="hero-captions"
         className={cn(
           'absolute z-60 top-0 left-0 w-full will-change-[opacity]',
+          bannerSlugClass,
           !heroActive && 'invisible'
         )}
         style={{
@@ -260,7 +264,7 @@ export default function Hero({ intersect }: Props) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.4, ease: 'easeInOut' }}
-              className="flex flex-col row-span-1 h-full justify-center items-center"
+              className={cn('flex flex-col row-span-1 h-full justify-center items-center', bannerSlugClass)}
             >
               {currentSlide.eyebrow && (
                 <p

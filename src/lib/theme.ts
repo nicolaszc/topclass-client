@@ -105,6 +105,10 @@ export interface SiteContactConfig {
   formId: string
 }
 
+export interface SiteVisibilityConfig {
+  hiddenSlugs: string[]
+}
+
 export interface SiteConfig {
   site: SiteMetaConfig
   branding: SiteBrandingConfig
@@ -112,6 +116,8 @@ export interface SiteConfig {
   animations: SiteAnimationsConfig
   theme: SiteThemeModes
   contact: SiteContactConfig
+  customCss: string
+  visibility: SiteVisibilityConfig
 }
 
 /** @deprecated Use SiteConfig instead */
@@ -180,6 +186,12 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   },
   theme: DEFAULT_SITE_THEME,
   contact: defaultThemeJson.contact,
+  customCss: defaultThemeJson.customCss ?? '',
+  visibility: {
+    hiddenSlugs: Array.isArray(defaultThemeJson.visibility?.hiddenSlugs)
+      ? defaultThemeJson.visibility.hiddenSlugs
+      : [],
+  },
 }
 
 const MODE_CSS_VAR_MAP: Array<[keyof SiteThemeModePalette, string]> = [
@@ -269,6 +281,30 @@ function mergeAnimationSlot(
   return { effects, desktop, mobile, blendMode, opacity }
 }
 
+function sanitizeCustomCss(raw: unknown): string {
+  if (typeof raw !== 'string') return ''
+  return raw
+    .replace(/<\/?style\b[^>]*>/gi, '')
+    .replace(/<\/?script\b[^>]*>/gi, '')
+    .trim()
+    .slice(0, 65536)
+}
+
+function sanitizeHiddenSlugs(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return []
+  const seen = new Set<string>()
+  const result: string[] = []
+  for (const item of raw) {
+    if (typeof item !== 'string') continue
+    const slug = item.trim().toLowerCase()
+    if (slug && !seen.has(slug)) {
+      seen.add(slug)
+      result.push(slug)
+    }
+  }
+  return result
+}
+
 /**
  * Safely merges a remote `/wp-json/mp/v1/site-config` payload over `DEFAULT_SITE_CONFIG`.
  */
@@ -297,6 +333,10 @@ export function mergeSiteConfig(remote?: unknown): SiteConfig {
   const remoteContact =
     data.contact && typeof data.contact === 'object'
       ? (data.contact as Record<string, unknown>)
+      : {}
+  const remoteVisibility =
+    data.visibility && typeof data.visibility === 'object'
+      ? (data.visibility as Record<string, unknown>)
       : {}
 
   const enabledFonts = Array.isArray(remoteTypo.enabled)
@@ -382,6 +422,10 @@ export function mergeSiteConfig(remote?: unknown): SiteConfig {
         typeof remoteContact.formId === 'string'
           ? remoteContact.formId.trim()
           : DEFAULT_SITE_CONFIG.contact.formId,
+    },
+    customCss: sanitizeCustomCss(data.customCss),
+    visibility: {
+      hiddenSlugs: sanitizeHiddenSlugs(remoteVisibility.hiddenSlugs),
     },
   }
 }

@@ -81,7 +81,7 @@ export default function ProviderCard({ provider, featured = false, background = 
   return (
     <>
       {featured?(
-        <article className="hover:scale-[1.05] transition-all duration-500 cursor-pointer text-center isolate">
+        <article className={cn('hover:scale-[1.05] transition-all duration-500 cursor-pointer text-center isolate', `mood-card-${slug}`)}>
           {(() => {
             const inner = (
               <>
@@ -130,7 +130,7 @@ export default function ProviderCard({ provider, featured = false, background = 
         </article>
       ):(    
         <article
-          className="relative theme-card theme-shadow overflow-hidden isolate bg-(--brand-cta)"
+          className={cn('relative theme-card theme-shadow overflow-hidden isolate bg-(--brand-cta)', `card-${slug}`)}
           onMouseLeave={() => setActiveTab('location')}
         >
           <Link href={`/modelo/${slug}`} className="block">
