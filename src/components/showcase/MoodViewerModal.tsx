@@ -248,7 +248,7 @@ export default function MoodViewerModal({
 
       {/* Centered vertical story frame */}
       <div
-        className="relative h-[82vh] max-h-[760px] w-[92vw] max-w-[420px] overflow-hidden rounded-md bg-(--brand-bg-dark) shadow-2xl"
+        className="relative h-[82vh] max-h-190 w-[92vw] max-w-105 overflow-hidden rounded-md bg-(--brand-bg-dark) shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Ambient blurred backdrop */}
