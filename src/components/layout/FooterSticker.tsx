@@ -1,18 +1,16 @@
 'use client'
 
-import { useId } from 'react'
-
 interface Props {
   className?: string
+  idPrefix?: string
 }
 
-export default function FooterSticker({ className }: Props) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const filter0Id = `${uid}_filter0`
-  const filter1Id = `${uid}_filter1`
-  const radial0Id = `${uid}_radial0`
-  const linear1Id = `${uid}_linear1`
-  const linear2Id = `${uid}_linear2`
+export default function FooterSticker({ className, idPrefix = 'footer-sticker' }: Props) {
+  const filter0Id = `${idPrefix}-filter0`
+  const filter1Id = `${idPrefix}-filter1`
+  const radial0Id = `${idPrefix}-radial0`
+  const linear1Id = `${idPrefix}-linear1`
+  const linear2Id = `${idPrefix}-linear2`
 
   return (
     <svg
