@@ -8,6 +8,20 @@ import { DEFAULT_SITE_CONFIG, mergeSiteConfig, type SiteConfig } from '@/lib/the
 const DEFAULT_REVALIDATE_SECONDS = 60
 const SITE_CONFIG_REVALIDATE_SECONDS = 300
 
+export async function resolveSiteOrigin(): Promise<string> {
+  try {
+    const hdrs = await headers()
+    const host = (hdrs.get('x-forwarded-host') || hdrs.get('host') || '').split(',')[0].trim()
+    const proto = (hdrs.get('x-forwarded-proto') || 'https').split(',')[0].trim()
+    if (host) {
+      return `${proto}://${host}`
+    }
+  } catch {
+    // Fallback outside request context
+  }
+  return 'https://dev.topclassclub.com'
+}
+
 export async function resolveApiBaseUrl(): Promise<string> {
   let host = ''
   try {

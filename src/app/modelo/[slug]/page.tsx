@@ -32,10 +32,34 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const plainDesc = stripHtml(provider.description || '').slice(0, 160)
+  const title = `${provider.name} – TopClass`
+  const description = plainDesc || `Conoce a ${provider.name} en ${provider.location}.`
+  const ogImageUrl = `/api/og?type=profile&slug=${encodeURIComponent(provider.slug)}`
 
   return {
-    title: `${provider.name} – TopClass`,
-    description: plainDesc || `Conoce a ${provider.name} en ${provider.location}.`,
+    title,
+    description,
+    openGraph: {
+      type: 'profile',
+      locale: 'es_CL',
+      url: `/modelo/${provider.slug}`,
+      title,
+      description,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: provider.name,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [ogImageUrl],
+    },
   }
 }
 

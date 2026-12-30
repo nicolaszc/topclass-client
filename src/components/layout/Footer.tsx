@@ -12,6 +12,7 @@ import topBanner from '@/assets/img/top-banner.png'
 import topBannerMobile from '@/assets/img/top-banner-mobile.png'
 import FooterSticker from '@/components/layout/FooterSticker'
 import FooterSilhouette from '@/components/layout/FooterSilhouette'
+import FooterQr from '@/components/layout/FooterQr'
 import { cn } from '@/lib/utils'
 import Logo from '@/components/ui/Logo'
 export default function Footer() {
@@ -93,8 +94,10 @@ export default function Footer() {
           </div>  
 
           <Link href="/">
-              <Logo className='scale-80 mb-12'/>
+              <Logo className='scale-80 mb-8'/>
           </Link>
+
+          <FooterQr />
           
           <div className="w-full flex flex-col md:flex-row items-center justify-center mb-12 md:mb-3 text-center text-sm font-normal">
             <a href="#" className="md:px-4 block md:inline-block mt-3 md:mt-0 text-white">Términos y condiciones</a><span className="hidden md:inline-block text-white">|</span>

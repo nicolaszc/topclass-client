@@ -9,29 +9,67 @@ import { SearchProvider } from '@/context/SearchContext'
 import LayoutShell from '@/components/layout/LayoutShell'
 import { getHtmlFontClasses } from '@/styles/fonts/fonts'
 import { buildThemeCss } from '@/lib/theme'
-import { fetchProvidersSummary, fetchSiteConfig, isSlugHidden } from '@/lib/api'
+import {
+  fetchProvidersSummary,
+  fetchSiteConfig,
+  isSlugHidden,
+  resolveSiteOrigin,
+} from '@/lib/api'
 import { config } from '@fortawesome/fontawesome-svg-core'
 
 import '@fortawesome/fontawesome-svg-core/styles.css'
 
 config.autoAddCss = false
 
-export const metadata: Metadata = {
-  title: 'TopClass Trans – Adult Entertainment Network',
-  description:
-    'Escort Trans y Travestis en Chile: anuncios de chicas trans con fotos, videos y los servicios de cada anunciante. Encuentra tu cita en TopClassClub.',
-  icons: {
-    icon: [
-      {
-        url: '/icon-light.svg',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark.svg',
-        media: '(prefers-color-scheme: dark)',
-      },
-    ],
-  },
+export async function generateMetadata(): Promise<Metadata> {
+  const [origin, siteConfig] = await Promise.all([
+    resolveSiteOrigin(),
+    fetchSiteConfig(),
+  ])
+  const siteTitle = `${siteConfig.branding.brandText} ${siteConfig.branding.subBrandText} – Adult Entertainment Network`.trim()
+  const description =
+    'Escort Trans y Travestis en Chile: anuncios de chicas trans con fotos, videos y los servicios de cada anunciante. Encuentra tu cita en TopClassClub.'
+  const ogImageUrl = '/api/og?type=home'
+
+  return {
+    metadataBase: new URL(origin),
+    title: siteTitle,
+    description,
+    icons: {
+      icon: [
+        {
+          url: '/icon-light.svg',
+          media: '(prefers-color-scheme: light)',
+        },
+        {
+          url: '/icon-dark.svg',
+          media: '(prefers-color-scheme: dark)',
+        },
+      ],
+    },
+    openGraph: {
+      type: 'website',
+      locale: 'es_CL',
+      url: origin,
+      siteName: `${siteConfig.branding.brandText} ${siteConfig.branding.subBrandText}`.trim(),
+      title: siteTitle,
+      description,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: siteTitle,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: siteTitle,
+      description,
+      images: [ogImageUrl],
+    },
+  }
 }
 
 export const viewport: Viewport = {
