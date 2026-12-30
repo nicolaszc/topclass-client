@@ -48,9 +48,7 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
       )}
 
       {state.isMobile ? <MobileSearch /> : <AdvancedSearch />}
-      {pathname == '/' &&  (
-        <ProviderMapModal />
-      )}
+      <ProviderMapModal />
 
     </>
   )

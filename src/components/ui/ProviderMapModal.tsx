@@ -82,6 +82,9 @@ export default function ProviderMapModal() {
                 lat={mapModal.lat}
                 lng={mapModal.lng}
                 location={mapModal.location}
+                title={mapModal.title}
+                allowExpand={false}
+                interactiveByDefault={true}
               />
             </div>
           </motion.div>

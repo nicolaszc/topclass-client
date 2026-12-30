@@ -1,6 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faExpand } from '@fortawesome/free-solid-svg-icons'
+import { useUI } from '@/context/UIContext'
 import { cn } from '@/lib/utils'
 
 interface GoogleLatLngLiteral {
@@ -84,21 +87,29 @@ interface ProviderMapProps {
   lat?: number
   lng?: number
   location: string
+  title?: string
   zoom?: number
   className?: string
+  allowExpand?: boolean
+  interactiveByDefault?: boolean
 }
 
 export default function ProviderMap({
   lat,
   lng,
   location,
+  title,
   zoom = DEFAULT_ZOOM,
   className,
+  allowExpand = true,
+  interactiveByDefault = false,
 }: ProviderMapProps) {
+  const { actions } = useUI()
   const mapContainerRef = useRef<HTMLDivElement>(null)
   const mapInstanceRef = useRef<GoogleMapInstance | null>(null)
   const markerInstanceRef = useRef<GoogleMarkerInstance | null>(null)
   const [sdkError, setSdkError] = useState(false)
+  const [interactive, setInteractive] = useState(interactiveByDefault)
 
   const hasCoords =
     typeof lat === 'number' &&
@@ -169,19 +180,63 @@ export default function ProviderMap({
   const embedQuery = hasCoords ? `${lat},${lng}` : `${location}, Chile`
   const embedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(embedQuery)}&z=${zoom}&output=embed`
 
+  const handleExpand = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation()
+    actions.openMapModal({
+      lat,
+      lng,
+      location,
+      title: title || location,
+    })
+  }
+
   return (
-    <div className={cn('relative w-full h-full bg-(--brand-bg-dark)', className)}>
+    <div
+      className={cn('relative w-full h-full bg-(--brand-bg-dark)', className)}
+      onMouseLeave={() => {
+        if (!interactiveByDefault) setInteractive(false)
+      }}
+    >
       {useJsSdk ? (
         <div ref={mapContainerRef} className="w-full h-full" />
       ) : (
-        <iframe
-          title={`Mapa de ${location}`}
-          src={embedSrc}
-          className="w-full h-full border-0 invert-90 hue-rotate-180 brightness-90 contrast-110"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          allowFullScreen
-        />
+        <>
+          <iframe
+            title={`Mapa de ${location}`}
+            src={embedSrc}
+            className={cn(
+              'w-full h-full border-0 invert-90 hue-rotate-180 brightness-90 contrast-110',
+              interactive ? 'pointer-events-auto' : 'pointer-events-none'
+            )}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+          {!interactive && (
+            <button
+              type="button"
+              onClick={() => setInteractive(true)}
+              aria-label="Activar interacción con el mapa"
+              className="absolute inset-0 z-1 flex items-end justify-start p-2.5 cursor-pointer bg-transparent"
+            >
+              <span className="rounded-full bg-black/65 px-2.5 py-1 text-[10px] font-medium text-white/90 backdrop-blur-xs shadow-sm">
+                Click para mover
+              </span>
+            </button>
+          )}
+        </>
+      )}
+
+      {allowExpand && (
+        <button
+          type="button"
+          onClick={handleExpand}
+          aria-label="Agrandar mapa"
+          title="Ver mapa grande"
+          className="absolute top-2.5 right-2.5 z-2 flex h-8 w-8 items-center justify-center rounded-md bg-black/65 text-white hover:bg-black/85 transition-colors backdrop-blur-xs shadow-sm cursor-pointer"
+        >
+          <FontAwesomeIcon icon={faExpand} className="text-xs" />
+        </button>
       )}
     </div>
   )

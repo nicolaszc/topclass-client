@@ -373,6 +373,7 @@ export default function ProviderProfile({
                   lat={lat}
                   lng={lng}
                   location={location}
+                  title={name}
                   zoom={14}
                   className="absolute inset-0"
                 />
