@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import ProvidersGrid from '@/components/providers/ProvidersGrid'
-import FeaturedProviders from '@/components/providers/FeaturedProviders'
+import ProvidersGrid from '@/components/showcase/ProvidersGrid'
+import FeaturedProviders from '@/components/showcase/FeaturedProviders'
 import { useUI } from '@/context/UIContext'
 import type { Provider } from '@/interfaces/provider'
 import type {

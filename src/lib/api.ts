@@ -3,8 +3,10 @@ import type { Provider } from '@/interfaces/provider'
 import type { ProviderMediaPayload } from '@/interfaces/media'
 import type { ProviderCommentsPayload } from '@/interfaces/comment'
 import type { HeroBannersPayload, MoodsPayload } from '@/interfaces/home'
+import { DEFAULT_SITE_CONFIG, mergeSiteConfig, type SiteConfig } from '@/lib/theme'
 
 const DEFAULT_REVALIDATE_SECONDS = 60
+const SITE_CONFIG_REVALIDATE_SECONDS = 300
 
 export async function resolveApiBaseUrl(): Promise<string> {
   let host = ''
@@ -227,5 +229,24 @@ export async function fetchHeroBanners(): Promise<HeroBannersPayload | null> {
   } catch (error) {
     console.error(`fetchHeroBanners error for ${url}:`, error)
     return null
+  }
+}
+
+export async function fetchSiteConfig(): Promise<SiteConfig> {
+  const baseUrl = await resolveApiBaseUrl()
+  const url = `${baseUrl}/wp-json/mp/v1/site-config`
+
+  try {
+    const res = await fetch(url, {
+      next: { revalidate: SITE_CONFIG_REVALIDATE_SECONDS },
+      signal: AbortSignal.timeout(4000),
+    })
+    if (!res.ok) {
+      return DEFAULT_SITE_CONFIG
+    }
+    const data: unknown = await res.json()
+    return mergeSiteConfig(data)
+  } catch {
+    return DEFAULT_SITE_CONFIG
   }
 }

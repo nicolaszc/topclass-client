@@ -44,7 +44,9 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-poppins);
+  --font-sans: var(--site-font-primary, var(--font-montserrat), sans-serif);
+  --font-display: var(--site-font-display, var(--font-six-caps), sans-serif);
+  --font-accent: var(--site-font-accent, var(--site-font-primary), sans-serif);
   --font-mono: var(--font-geist-mono);
 
   --color-background: var(--background);
@@ -219,7 +221,7 @@
       hover:scale-[1.025]; 
   }
   .theme-card .brand{
-    @apply -ms-[20%] md:ms-0
+    @apply ms-[-20%] md:ms-0
   }
 
   /* input */
@@ -854,7 +856,7 @@ animation: sparkle 6s infinite;
 }
 .bkg-video{
   object-fit: cover;
-  opacity: .8;
+  opacity: 1;
   height: 100%;
   width: 100%;
 }

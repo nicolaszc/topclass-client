@@ -321,15 +321,6 @@ const intersectMap = useMemo(() => {
     markHydrated()
   }, [])
 
-  useEffect(() => {
-    if (!hydrated) return
-     const bindDockToDevice = () => {
-      setDockOpen(false)
-      setDockSettled(true)   // ✅ estado inicial “en reposo”
-    }
-    bindDockToDevice()
-  }, [hydrated, isMobile])
-
   // --- Search layers ---
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   const [mobileSearchPeek, setMobileSearchPeek] = useState(false)
@@ -508,6 +499,24 @@ const notifyDockSettled = useCallback(() => {
   const [profileStickyBar, setProfileStickyBar] = useState<ProfileStickyBarData | null>(null)
   const [cartCount, setCartCount] = useState(0)
   const [homeHeroSlides, setHomeHeroSlides] = useState<HeroBannerSlide[] | null>(null)
+
+  useEffect(() => {
+    if (!hydrated) return
+    const syncDeviceTransition = () => {
+      setDockOpen(false)
+      setDockSettled(true)   // ✅ estado inicial “en reposo”
+      setMobileSearchOpen(false)
+      setMobileSearchPeek(false)
+      setAdvancedSearchOpen(false)
+      setSearchResultsOpenState(false)
+      setAutoSearchSuppressed(false)
+      setDockToSearchPending(false)
+      dockToSearchPendingRef.current = false
+      pendingSearchModeRef.current = null
+      if (!isMobile) setVvh(null)
+    }
+    syncDeviceTransition()
+  }, [hydrated, isMobile])
 
   const openMapModal = useCallback((target: MapModalTarget) => {
     setMapModal(target)

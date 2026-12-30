@@ -2,8 +2,8 @@
 "use client"
 
 import { cn } from "@/lib/utils"
-import ProvidersSearch from "@/components/providers/ProvidersSearch"
-import type { ProvidersSearchHandle } from "@/components/providers/ProvidersSearch"
+import ProvidersSearch from "@/components/search/ProvidersSearch"
+import type { ProvidersSearchHandle } from "@/components/search/ProvidersSearch"
 import { useLayoutEffect, useMemo, useRef, useState, useEffect } from "react"
 import { useUI } from "@/context/UIContext"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"

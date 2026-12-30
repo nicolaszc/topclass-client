@@ -1,4 +1,5 @@
 import defaultThemeJson from '@/config/site-theme.json'
+import { FONT_REGISTRY, isFontKey, type FontKey } from '@/styles/fonts/fonts'
 
 export interface SiteThemeModePalette {
   bg: string
@@ -42,20 +43,144 @@ export interface SiteThemeOverrides {
   dark?: Partial<SiteThemeModePalette>
 }
 
-export interface SiteThemeConfig {
-  site: {
-    slug: string
-    brandName: string
-    label: string
-  }
-  theme: SiteThemeModes
+export interface SiteMetaConfig {
+  slug: string
+  brandName: string
+  label: string
+  namespace?: string
+  url?: string
+  cdnDomain?: string | null
+  analyticsId?: string | null
 }
+
+export interface SiteBrandingConfig {
+  brandText: string
+  subBrandText: string
+  iso: string | null
+  copyright: boolean
+}
+
+export interface SiteTypographyConfig {
+  enabled: FontKey[]
+  primary: FontKey
+  display: FontKey
+  accent: FontKey | ''
+}
+
+export type AnimationBlendMode =
+  | 'normal'
+  | 'multiply'
+  | 'screen'
+  | 'overlay'
+  | 'darken'
+  | 'lighten'
+  | 'color-dodge'
+  | 'color-burn'
+  | 'hard-light'
+  | 'soft-light'
+  | 'difference'
+  | 'exclusion'
+  | 'hue'
+  | 'saturation'
+  | 'color'
+  | 'luminosity'
+  | 'plus-lighter'
+
+export type AnimationSlot = 'body' | 'main'
+
+export interface AnimationSlotConfig {
+  effects: string[]
+  desktop: boolean
+  mobile: boolean
+  blendMode: AnimationBlendMode
+  opacity: number
+}
+
+export interface SiteAnimationsConfig {
+  body: AnimationSlotConfig
+  main: AnimationSlotConfig
+}
+
+export interface SiteContactConfig {
+  formId: string
+}
+
+export interface SiteConfig {
+  site: SiteMetaConfig
+  branding: SiteBrandingConfig
+  typography: SiteTypographyConfig
+  animations: SiteAnimationsConfig
+  theme: SiteThemeModes
+  contact: SiteContactConfig
+}
+
+/** @deprecated Use SiteConfig instead */
+export type SiteThemeConfig = SiteConfig
 
 const HEX_COLOR_RE = /^#[0-9a-fA-F]{3,8}$/
 const RGB_COLOR_RE = /^rgba?\(\s*[\d.\s,%\/]+\)$/
 const PX_SIZE_RE = /^\d+(?:\.\d+)?px$/
 
+const VALID_BLEND_MODES = new Set<string>([
+  'normal',
+  'multiply',
+  'screen',
+  'overlay',
+  'darken',
+  'lighten',
+  'color-dodge',
+  'color-burn',
+  'hard-light',
+  'soft-light',
+  'difference',
+  'exclusion',
+  'hue',
+  'saturation',
+  'color',
+  'luminosity',
+  'plus-lighter',
+])
+
 export const DEFAULT_SITE_THEME: SiteThemeModes = defaultThemeJson.theme
+
+export const DEFAULT_SITE_CONFIG: SiteConfig = {
+  site: defaultThemeJson.site,
+  branding: defaultThemeJson.branding,
+  typography: {
+    enabled: defaultThemeJson.typography.enabled.filter(isFontKey),
+    primary: isFontKey(defaultThemeJson.typography.primary)
+      ? defaultThemeJson.typography.primary
+      : 'montserrat',
+    display: isFontKey(defaultThemeJson.typography.display)
+      ? defaultThemeJson.typography.display
+      : 'six-caps',
+    accent: isFontKey(defaultThemeJson.typography.accent)
+      ? defaultThemeJson.typography.accent
+      : '',
+  },
+  animations: {
+    body: {
+      effects: defaultThemeJson.animations.body.effects,
+      desktop: defaultThemeJson.animations.body.desktop,
+      mobile: defaultThemeJson.animations.body.mobile,
+      blendMode: VALID_BLEND_MODES.has(defaultThemeJson.animations.body.blendMode)
+        ? (defaultThemeJson.animations.body.blendMode as AnimationBlendMode)
+        : 'difference',
+      opacity: defaultThemeJson.animations.body.opacity,
+    },
+    main: {
+      effects: defaultThemeJson.animations.main.effects,
+      desktop: defaultThemeJson.animations.main.desktop,
+      mobile: defaultThemeJson.animations.main.mobile,
+      blendMode: VALID_BLEND_MODES.has(defaultThemeJson.animations.main.blendMode)
+        ? (defaultThemeJson.animations.main.blendMode as AnimationBlendMode)
+        : 'normal',
+      opacity: defaultThemeJson.animations.main.opacity,
+    },
+  },
+  theme: DEFAULT_SITE_THEME,
+  contact: defaultThemeJson.contact,
+}
 
 const MODE_CSS_VAR_MAP: Array<[keyof SiteThemeModePalette, string]> = [
   ['cta', '--brand-cta'],
@@ -86,7 +211,11 @@ const MODE_CSS_VAR_MAP: Array<[keyof SiteThemeModePalette, string]> = [
   ['bgDeep', '--brand-footer-gradient'],
 ]
 
-function sanitizeCssValue(key: keyof SiteThemeModePalette, value: unknown, fallback: string): string {
+function sanitizeCssValue(
+  key: keyof SiteThemeModePalette,
+  value: unknown,
+  fallback: string
+): string {
   if (typeof value === 'string') {
     const trimmed = value.trim()
     if (key === 'glassBlur') {
@@ -100,6 +229,163 @@ function sanitizeCssValue(key: keyof SiteThemeModePalette, value: unknown, fallb
   return fallback
 }
 
+function mergePaletteMode(
+  defaults: SiteThemeModePalette,
+  raw: unknown
+): SiteThemeModePalette {
+  const src = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {}
+  const result = { ...defaults }
+
+  for (const key of Object.keys(defaults) as Array<keyof SiteThemeModePalette>) {
+    result[key] = sanitizeCssValue(key, src[key], defaults[key])
+  }
+
+  return result
+}
+
+function mergeAnimationSlot(
+  defaults: AnimationSlotConfig,
+  raw: unknown
+): AnimationSlotConfig {
+  if (!raw || typeof raw !== 'object') return defaults
+  const src = raw as Record<string, unknown>
+
+  const effects = Array.isArray(src.effects)
+    ? src.effects.filter((v): v is string => typeof v === 'string' && v.trim() !== '')
+    : defaults.effects
+
+  const desktop = typeof src.desktop === 'boolean' ? src.desktop : defaults.desktop
+  const mobile = typeof src.mobile === 'boolean' ? src.mobile : defaults.mobile
+  const blendMode =
+    typeof src.blendMode === 'string' && VALID_BLEND_MODES.has(src.blendMode)
+      ? (src.blendMode as AnimationBlendMode)
+      : defaults.blendMode
+
+  const rawOpacity = typeof src.opacity === 'number' ? src.opacity : Number(src.opacity)
+  const opacity = Number.isFinite(rawOpacity)
+    ? Math.max(0, Math.min(1, rawOpacity))
+    : defaults.opacity
+
+  return { effects, desktop, mobile, blendMode, opacity }
+}
+
+/**
+ * Safely merges a remote `/wp-json/mp/v1/site-config` payload over `DEFAULT_SITE_CONFIG`.
+ */
+export function mergeSiteConfig(remote?: unknown): SiteConfig {
+  if (!remote || typeof remote !== 'object') {
+    return DEFAULT_SITE_CONFIG
+  }
+
+  const data = remote as Record<string, unknown>
+  const remoteSite =
+    data.site && typeof data.site === 'object' ? (data.site as Record<string, unknown>) : {}
+  const remoteBranding =
+    data.branding && typeof data.branding === 'object'
+      ? (data.branding as Record<string, unknown>)
+      : {}
+  const remoteTypo =
+    data.typography && typeof data.typography === 'object'
+      ? (data.typography as Record<string, unknown>)
+      : {}
+  const remoteAnims =
+    data.animations && typeof data.animations === 'object'
+      ? (data.animations as Record<string, unknown>)
+      : {}
+  const remoteTheme =
+    data.theme && typeof data.theme === 'object' ? (data.theme as Record<string, unknown>) : {}
+  const remoteContact =
+    data.contact && typeof data.contact === 'object'
+      ? (data.contact as Record<string, unknown>)
+      : {}
+
+  const enabledFonts = Array.isArray(remoteTypo.enabled)
+    ? remoteTypo.enabled.filter(isFontKey).slice(0, 3)
+    : DEFAULT_SITE_CONFIG.typography.enabled
+  const finalEnabled =
+    enabledFonts.length > 0 ? enabledFonts : DEFAULT_SITE_CONFIG.typography.enabled
+
+  const primaryFont =
+    isFontKey(remoteTypo.primary) && finalEnabled.includes(remoteTypo.primary)
+      ? remoteTypo.primary
+      : finalEnabled[0]
+
+  const displayFont =
+    isFontKey(remoteTypo.display) && finalEnabled.includes(remoteTypo.display)
+      ? remoteTypo.display
+      : primaryFont
+
+  const accentFont =
+    isFontKey(remoteTypo.accent) && finalEnabled.includes(remoteTypo.accent)
+      ? remoteTypo.accent
+      : ''
+
+  const rawIso =
+    typeof remoteBranding.iso === 'string' && remoteBranding.iso.trim() !== ''
+      ? remoteBranding.iso.trim()
+      : null
+
+  return {
+    site: {
+      slug:
+        typeof remoteSite.slug === 'string' && remoteSite.slug.trim() !== ''
+          ? remoteSite.slug.trim()
+          : DEFAULT_SITE_CONFIG.site.slug,
+      brandName:
+        typeof remoteSite.brandName === 'string' && remoteSite.brandName.trim() !== ''
+          ? remoteSite.brandName.trim()
+          : DEFAULT_SITE_CONFIG.site.brandName,
+      label:
+        typeof remoteSite.label === 'string' && remoteSite.label.trim() !== ''
+          ? remoteSite.label.trim()
+          : DEFAULT_SITE_CONFIG.site.label,
+      namespace:
+        typeof remoteSite.namespace === 'string' ? remoteSite.namespace : undefined,
+      url: typeof remoteSite.url === 'string' ? remoteSite.url : undefined,
+      cdnDomain:
+        typeof remoteSite.cdnDomain === 'string' ? remoteSite.cdnDomain : null,
+      analyticsId:
+        typeof remoteSite.analyticsId === 'string' ? remoteSite.analyticsId : null,
+    },
+    branding: {
+      brandText:
+        typeof remoteBranding.brandText === 'string' && remoteBranding.brandText.trim() !== ''
+          ? remoteBranding.brandText.trim()
+          : DEFAULT_SITE_CONFIG.branding.brandText,
+      subBrandText:
+        typeof remoteBranding.subBrandText === 'string' &&
+        remoteBranding.subBrandText.trim() !== ''
+          ? remoteBranding.subBrandText.trim()
+          : DEFAULT_SITE_CONFIG.branding.subBrandText,
+      iso: rawIso,
+      copyright:
+        typeof remoteBranding.copyright === 'boolean'
+          ? remoteBranding.copyright
+          : DEFAULT_SITE_CONFIG.branding.copyright,
+    },
+    typography: {
+      enabled: finalEnabled,
+      primary: primaryFont,
+      display: displayFont,
+      accent: accentFont,
+    },
+    animations: {
+      body: mergeAnimationSlot(DEFAULT_SITE_CONFIG.animations.body, remoteAnims.body),
+      main: mergeAnimationSlot(DEFAULT_SITE_CONFIG.animations.main, remoteAnims.main),
+    },
+    theme: {
+      light: mergePaletteMode(DEFAULT_SITE_THEME.light, remoteTheme.light),
+      dark: mergePaletteMode(DEFAULT_SITE_THEME.dark, remoteTheme.dark),
+    },
+    contact: {
+      formId:
+        typeof remoteContact.formId === 'string'
+          ? remoteContact.formId.trim()
+          : DEFAULT_SITE_CONFIG.contact.formId,
+    },
+  }
+}
+
 function buildModeDeclarations(
   defaults: SiteThemeModePalette,
   overrides?: Partial<SiteThemeModePalette> | null
@@ -111,16 +397,35 @@ function buildModeDeclarations(
 }
 
 /**
- * Generates an inline `:root { ... } .dark { ... }` CSS block with validated brand tokens.
- * Ready to accept remote overrides from `/wp-json/mp/v1/site-config`.
+ * Generates an inline `:root { ... } .dark { ... }` CSS block with validated brand & font tokens.
  */
-export function buildThemeCss(overrides?: SiteThemeOverrides | null): string {
+export function buildThemeCss(
+  overrides?: SiteThemeOverrides | null,
+  typography?: Partial<SiteTypographyConfig> | null
+): string {
   const light = DEFAULT_SITE_THEME.light
   const dark = DEFAULT_SITE_THEME.dark
   const lightOv = overrides?.light
   const darkOv = overrides?.dark
 
+  const primaryKey = isFontKey(typography?.primary)
+    ? typography.primary
+    : DEFAULT_SITE_CONFIG.typography.primary
+  const displayKey = isFontKey(typography?.display)
+    ? typography.display
+    : DEFAULT_SITE_CONFIG.typography.display
+  const accentKey = isFontKey(typography?.accent) ? typography.accent : null
+
+  const primaryEntry = FONT_REGISTRY[primaryKey]
+  const displayEntry = FONT_REGISTRY[displayKey]
+  const accentValue = accentKey
+    ? `var(${FONT_REGISTRY[accentKey].cssVar}), ${FONT_REGISTRY[accentKey].fallbackStack}`
+    : 'var(--site-font-primary)'
+
   const fixedDeclarations = [
+    `--site-font-primary:var(${primaryEntry.cssVar}), ${primaryEntry.fallbackStack};`,
+    `--site-font-display:var(${displayEntry.cssVar}), var(--site-font-primary);`,
+    `--site-font-accent:${accentValue};`,
     `--brand-bg-light:${sanitizeCssValue('bg', lightOv?.bg, light.bg)};`,
     `--brand-bg-light-deep:${sanitizeCssValue('bgDeep', lightOv?.bgDeep, light.bgDeep)};`,
     `--brand-bg-dark:${sanitizeCssValue('bg', darkOv?.bg, dark.bg)};`,

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import ProviderProfile from '@/components/providers/ProviderProfile'
+import ProviderProfile from '@/components/profile/ProviderProfile'
 import {
   fetchProviderBySlug,
   fetchProviderCommentsBySlug,

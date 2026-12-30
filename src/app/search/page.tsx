@@ -1,4 +1,4 @@
-import ProvidersGrid from '@/components/providers/ProvidersGrid'
+import ProvidersGrid from '@/components/showcase/ProvidersGrid'
 import { providers } from '@/data/providers'
 
 interface Props {

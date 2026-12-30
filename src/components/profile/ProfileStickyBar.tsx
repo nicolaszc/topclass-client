@@ -3,7 +3,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import type { ProfileStickyBarData } from '@/context/UIContext'
-import ServicePaymentButton from '@/components/providers/ServicePaymentButton'
+import ServicePaymentButton from '@/components/profile/ServicePaymentButton'
 import { cn, formatPrice } from '@/lib/utils'
 
 interface Props {

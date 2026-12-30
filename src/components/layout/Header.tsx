@@ -1,22 +1,29 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
-import ProvidersSearch from '@/components/providers/ProvidersSearch'
+import { useEffect, useState } from 'react'
+import ProvidersSearch from '@/components/search/ProvidersSearch'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { faXTwitter, faLinkedinIn, faInstagram } from '@fortawesome/free-brands-svg-icons'
 import { useUI } from "@/context/UIContext"
 import { cn } from '@/lib/utils'
 import Logo from '@/components/ui/Logo'
-import MainMenu from '@/components/ui/MainMenu'
-import ProfileStickyBar from '@/components/providers/ProfileStickyBar'
+import MainMenu from '@/components/layout/MainMenu'
+import ProfileStickyBar from '@/components/profile/ProfileStickyBar'
 
 export default function Header() {
   const { state } = useUI()
   const [open, setOpen] = useState(false)
   const isMobile = state.isMobile
   const isDesktopSearchResultsOpen = !isMobile && state.searchResultsOpen
+
+  useEffect(() => {
+    if (!isMobile) {
+      const closeMenu = () => setOpen(false)
+      closeMenu()
+    }
+  }, [isMobile])
 
   return (
     <>

@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import ProviderCard from '@/components/providers/ProviderCard'
-import MoodViewerModal from '@/components/providers/MoodViewerModal'
+import ProviderCard from '@/components/showcase/ProviderCard'
+import MoodViewerModal from '@/components/showcase/MoodViewerModal'
 import { providers as defaultProviders } from '@/data/providers'
 import type { Provider } from '@/interfaces/provider'
 import type { ProviderMoodEntry } from '@/interfaces/home'

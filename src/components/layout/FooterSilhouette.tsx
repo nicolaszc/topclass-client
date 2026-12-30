@@ -4,7 +4,7 @@ import { useUI } from '@/context/UIContext'
 import {
   SILHOUETTE_DESKTOP_PATHS,
   SILHOUETTE_MOBILE_PATHS,
-} from '@/components/ui/footerSilhouettePaths'
+} from '@/data/footerSilhouettePaths'
 
 export default function FooterSilhouette() {
   const { state } = useUI()

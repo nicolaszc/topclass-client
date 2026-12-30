@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import ProvidersGrid from '@/components/providers/ProvidersGrid'
+import ProvidersGrid from '@/components/showcase/ProvidersGrid'
 import { CATEGORIES } from '@/constants/categories'
 import { providers } from '@/data/providers'
 

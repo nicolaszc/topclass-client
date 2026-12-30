@@ -9,7 +9,7 @@
 
 */
 
-import ProviderCard from '@/components/providers/ProviderCard'
+import ProviderCard from '@/components/showcase/ProviderCard'
 import { providers as defaultProviders } from '@/data/providers'
 import type { Provider } from '@/interfaces/provider'
 

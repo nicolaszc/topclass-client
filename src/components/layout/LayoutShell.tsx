@@ -1,15 +1,14 @@
 "use client"
 
 import { useUI, type IntersectRule } from "@/context/UIContext"
-import BubblesAnimation from "@/components/ui/BubblesAnimation"
-import SmokeAnimation from "@/components/ui/SmokeAnimation"
-import HomeTabs from "@/components/ui/HomeTabs"
+import BackgroundAnimationsLayer from "@/components/ui/animations/BackgroundAnimationsLayer"
+import HomeTabs from "@/components/layout/HomeTabs"
 import Header from "@/components/layout/Header"
 import Footer from "@/components/layout/Footer"
-import Dock from "@/components/ui/Dock"
-import MobileSearch from "@/components/ui/MobileSearch"
-import AdvancedSearch from "@/components/ui/AdvancedSearch"
-import Hero from '@/components/home/Hero'
+import Dock from "@/components/layout/Dock"
+import MobileSearch from "@/components/search/MobileSearch"
+import AdvancedSearch from "@/components/search/AdvancedSearch"
+import Hero from '@/components/showcase/Hero'
 import ProviderMapModal from '@/components/ui/ProviderMapModal'
 import { usePathname } from "next/navigation";
 
@@ -37,10 +36,10 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
           {children}
           <Footer />
         </div>
-        <BubblesAnimation />
+        <BackgroundAnimationsLayer slot="main" />
       </main>
 
-      <SmokeAnimation />
+      <BackgroundAnimationsLayer slot="body" />
       
       <Dock intersect={DOCK_INTERSECT_RULES} />
 

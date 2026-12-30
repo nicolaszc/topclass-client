@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import ProviderCard from '@/components/providers/ProviderCard'
+import ProviderCard from '@/components/showcase/ProviderCard'
 import type { Provider } from '@/interfaces/provider'
 import SectionTitle  from '@/components/ui/SectionTitle'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'

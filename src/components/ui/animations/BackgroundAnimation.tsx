@@ -1,5 +1,12 @@
 'use client'
 
+import type { CSSProperties } from 'react'
+
+export interface BackgroundAnimationProps {
+  blendMode?: CSSProperties['mixBlendMode']
+  opacity?: number
+}
+
 const lineGroups = [
   { startY: 150, count: 10, gap: 14 },
   { startY: 570, count: 9, gap: 16 },
@@ -15,10 +22,18 @@ const NODE_SIZES = [
 
 const NODE_KEYPOINTS = [0.3, 0.5, 0.75]
 
-export default function BackgroundAnimation() {
+export default function BackgroundAnimation({
+  blendMode,
+  opacity,
+}: BackgroundAnimationProps = {}) {
+  const style: CSSProperties = {}
+  if (blendMode) style.mixBlendMode = blendMode
+  if (typeof opacity === 'number') style.opacity = opacity
+
   return (
     <svg
       className="fixed inset-0 w-full h-full z-0 pointer-events-none opacity-[0.3] dark:opacity-[0.2] text-(--brand-cta) dark:text-(--brand-accent)"
+      style={style}
       viewBox="0 0 1200 700"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

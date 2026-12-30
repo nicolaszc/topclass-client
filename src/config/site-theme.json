@@ -4,6 +4,34 @@
     "brandName": "TopClass",
     "label": "Trans"
   },
+  "branding": {
+    "brandText": "TopClass",
+    "subBrandText": "Trans",
+    "iso": null,
+    "copyright": true
+  },
+  "typography": {
+    "enabled": ["montserrat", "six-caps"],
+    "primary": "montserrat",
+    "display": "six-caps",
+    "accent": ""
+  },
+  "animations": {
+    "body": {
+      "effects": ["smoke"],
+      "desktop": true,
+      "mobile": true,
+      "blendMode": "difference",
+      "opacity": 0.8
+    },
+    "main": {
+      "effects": ["bubbles"],
+      "desktop": true,
+      "mobile": true,
+      "blendMode": "normal",
+      "opacity": 1
+    }
+  },
   "theme": {
     "light": {
       "bg": "#9d0e49",
@@ -67,5 +95,8 @@
       "bannerCenter": "#6ecdff",
       "bannerEyebrow": "rgba(4, 25, 38, 0.8)"
     }
+  },
+  "contact": {
+    "formId": ""
   }
 }

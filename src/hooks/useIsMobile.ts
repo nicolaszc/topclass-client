@@ -1,4 +1,4 @@
-// useIsMobile.js (use client directive at the top if in App Router)
+// useIsMobile.ts (use client directive at the top if in App Router)
 "use client";
 
 import { useState, useEffect } from "react";
@@ -7,15 +7,22 @@ const useIsMobile = (breakpoint = 768) => {
   const [isMobile, setIsMobile] = useState(false); // Default to false for SSR safety
 
   useEffect(() => {
-    const handleWindowSizeChange = () => {
-      setIsMobile(window.innerWidth <= breakpoint);
+    const query = window.matchMedia(`(max-width: ${breakpoint - 1}px)`);
+    const handleChange = () => {
+      setIsMobile(query.matches);
     };
 
-    handleWindowSizeChange(); // Set initial value
-    window.addEventListener("resize", handleWindowSizeChange);
+    handleChange(); // Set initial value
+    if (typeof query.addEventListener === "function") {
+      query.addEventListener("change", handleChange);
+      return () => {
+        query.removeEventListener("change", handleChange);
+      };
+    }
 
+    query.addListener(handleChange);
     return () => {
-      window.removeEventListener("resize", handleWindowSizeChange);
+      query.removeListener(handleChange);
     };
   }, [breakpoint]);
 

@@ -3,9 +3,9 @@
 //import { useState, useCallback } from 'react'
 import { useRef } from "react"
 import { cn } from '@/lib/utils'
-import type { ProvidersSearchHandle } from '@/components/providers/ProvidersSearch'
+import type { ProvidersSearchHandle } from '@/components/search/ProvidersSearch'
 import { useUI } from "@/context/UIContext"
-import ProviderCategories from '@/components/providers/ProviderCategories'
+import ProviderCategories from '@/components/showcase/ProviderCategories'
 import SectionTitle  from '@/components/ui/SectionTitle'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { faXmark } from "@fortawesome/free-solid-svg-icons"

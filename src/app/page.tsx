@@ -1,5 +1,5 @@
 
-import HomeGrid from '@/components/home/HomeGrid'
+import HomeGrid from '@/components/showcase/HomeGrid'
 import {
   fetchHeroBanners,
   fetchMoods,
