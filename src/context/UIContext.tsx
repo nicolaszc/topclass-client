@@ -66,6 +66,7 @@ type UIState = {
 
   // Desktop search layer (AdvancedSearch)
   advancedSearchOpen: boolean
+  advancedSearchHeight: number
 
   // Desktop header search results dropdown
   searchResultsOpen: boolean
@@ -111,6 +112,7 @@ type UIActions = {
 
   // Desktop advanced panel
   setAdvancedSearchOpen: React.Dispatch<React.SetStateAction<boolean>>
+  setAdvancedSearchHeight: React.Dispatch<React.SetStateAction<number>>
 
   // Desktop header search results dropdown
   setSearchResultsOpen: (v: boolean) => void
@@ -327,6 +329,7 @@ const intersectMap = useMemo(() => {
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   const [mobileSearchPeek, setMobileSearchPeek] = useState(false)
   const [advancedSearchOpen, setAdvancedSearchOpen] = useState(false)
+  const [advancedSearchHeight, setAdvancedSearchHeight] = useState(0)
   const [searchResultsOpen, setSearchResultsOpenState] = useState(false)
   const [autoSearchSuppressed, setAutoSearchSuppressed] = useState(false)
 
@@ -510,6 +513,7 @@ const notifyDockSettled = useCallback(() => {
       setMobileSearchOpen(false)
       setMobileSearchPeek(false)
       setAdvancedSearchOpen(false)
+      setAdvancedSearchHeight(0)
       setSearchResultsOpenState(false)
       setAutoSearchSuppressed(false)
       setDockToSearchPending(false)
@@ -588,6 +592,7 @@ const notifyDockSettled = useCallback(() => {
       mobileSearchOpen,
       mobileSearchPeek,
       advancedSearchOpen,
+      advancedSearchHeight,
       searchResultsOpen,
       autoSearchSuppressed,
       dockToSearchPending,
@@ -608,6 +613,7 @@ const notifyDockSettled = useCallback(() => {
       mobileSearchOpen,
       mobileSearchPeek,
       advancedSearchOpen,
+      advancedSearchHeight,
       searchResultsOpen,
       autoSearchSuppressed,
       dockToSearchPending,
@@ -635,6 +641,7 @@ const notifyDockSettled = useCallback(() => {
 
       setMobileSearchPeek,
       setAdvancedSearchOpen,
+      setAdvancedSearchHeight,
       setSearchResultsOpen,
 
       setAutoSearchSuppressed,
@@ -658,6 +665,7 @@ const notifyDockSettled = useCallback(() => {
       requestMobileSearch,
       setMobileSearchPeek,
       setAdvancedSearchOpen,
+      setAdvancedSearchHeight,
       setSearchResultsOpen,
       setAutoSearchSuppressed,
       openSearchFromDock,

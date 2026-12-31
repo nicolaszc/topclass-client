@@ -5,6 +5,7 @@ import './globals.css'
 import { ThemeProvider } from '@/context/ThemeContext'
 import { UIProvider } from '@/context/UIContext'
 import { CartProvider } from '@/context/CartContext'
+import { AuthProvider } from '@/context/AuthContext'
 import { SiteConfigProvider } from '@/context/SiteConfigContext'
 import { SearchProvider } from '@/context/SearchContext'
 import LayoutShell from '@/components/layout/LayoutShell'
@@ -29,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
   ])
   const siteTitle = `${siteConfig.branding.brandText} ${siteConfig.branding.subBrandText} – Adult Entertainment Network`.trim()
   const description =
-    'Escort Trans y Travestis en Chile: anuncios de chicas trans con fotos, videos y los servicios de cada anunciante. Encuentra tu cita en TopClassClub.'
+    'Escorts y venta de contenido Trans en Chile: anuncios de chicas trans con fotos, videos exclusivos y los servicios de cada anunciante. Encuentra tu cita en TopClassClub.'
   const ogImageUrl = '/api/og?type=home'
 
   return {
@@ -116,7 +117,9 @@ export default async function RootLayout({
             <ThemeProvider>
               <UIProvider>
                 <CartProvider>
-                  <LayoutShell>{children}</LayoutShell>
+                  <AuthProvider>
+                    <LayoutShell>{children}</LayoutShell>
+                  </AuthProvider>
                 </CartProvider>
               </UIProvider>
             </ThemeProvider>

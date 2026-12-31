@@ -24,6 +24,12 @@ export interface CatalogFacets {
   priceBounds: PriceBounds
 }
 
+export interface ActiveSearchContext {
+  label: 'Comuna' | 'Categoría' | 'Búsqueda'
+  value: string
+  full: string
+}
+
 export const EMPTY_SEARCH_FILTERS: SearchFilters = {
   q: '',
   categories: [],
@@ -160,11 +166,10 @@ export function filterProviders(
   })
 }
 
-export function hasActiveSearchFilters(
+export function hasActiveFacetFilters(
   filters: SearchFilters,
   priceBounds: PriceBounds
 ): boolean {
-  if (filters.q.trim() !== '') return true
   if (filters.categories.length > 0) return true
   if (filters.locations.length > 0) return true
 
@@ -176,6 +181,54 @@ export function hasActiveSearchFilters(
     filters.maxPrice < priceBounds.max
 
   return minActive || maxActive
+}
+
+export function hasActiveSearchFilters(
+  filters: SearchFilters,
+  priceBounds: PriceBounds
+): boolean {
+  if (filters.q.trim() !== '') return true
+  return hasActiveFacetFilters(filters, priceBounds)
+}
+
+export function formatActiveSearchContext(
+  q: string,
+  facets: CatalogFacets
+): ActiveSearchContext | null {
+  const clean = q.trim()
+  if (!clean) return null
+
+  const qNorm = normalizeSearchText(clean)
+
+  const matchedLocation = facets.locations.find(
+    (loc) => normalizeSearchText(loc) === qNorm
+  )
+  if (matchedLocation) {
+    return {
+      label: 'Comuna',
+      value: matchedLocation,
+      full: `Comuna: ${matchedLocation}`,
+    }
+  }
+
+  const matchedCategory = facets.categories.find(
+    (cat) =>
+      normalizeSearchText(cat.label) === qNorm ||
+      normalizeSearchText(cat.slug) === qNorm
+  )
+  if (matchedCategory) {
+    return {
+      label: 'Categoría',
+      value: matchedCategory.label,
+      full: `Categoría: ${matchedCategory.label}`,
+    }
+  }
+
+  return {
+    label: 'Búsqueda',
+    value: clean,
+    full: `Búsqueda: ${clean}`,
+  }
 }
 
 export function serializeFiltersToQuery(

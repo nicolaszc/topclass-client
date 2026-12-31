@@ -331,9 +331,9 @@ export async function GET(req: NextRequest) {
   }
 
   // HOME / CATEGORY / SEARCH OG CARD
-  let headline = 'Escort Trans y Travestis en Chile'
+  let headline = 'Escorts y venta de contenido Trans en Chile'
   let eyebrow = brandLabel
-  let subtitle = 'Perfiles verificados, fotos, videos y reservas directas.'
+  let subtitle = 'Perfiles verificados, fotos, videos exclusivos y reservas directas.'
 
   if (type === 'category' && slug) {
     const found = siteConfig.categories.find(

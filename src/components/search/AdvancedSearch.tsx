@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { cn } from '@/lib/utils'
 import type { ProvidersSearchHandle } from '@/components/search/ProvidersSearch'
 import { useUI } from '@/context/UIContext'
@@ -27,6 +27,31 @@ export default function AdvancedSearch({ className }: Props) {
     resetFilters,
   } = useSearch()
   const searchRef = useRef<ProvidersSearchHandle>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (state.isMobile) return
+    const el = panelRef.current
+    if (!el) return
+
+    const measure = () => {
+      const next = Math.round(el.getBoundingClientRect().height)
+      actions.setAdvancedSearchHeight((prev) => (prev === next ? prev : next))
+    }
+
+    measure()
+    let observer: ResizeObserver | null = null
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measure)
+      observer.observe(el)
+    }
+    window.addEventListener('resize', measure)
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('resize', measure)
+      actions.setAdvancedSearchHeight(0)
+    }
+  }, [state.isMobile, actions, facets.categories.length, facets.locations.length])
 
   // Solo desktop
   if (state.isMobile) return null
@@ -45,7 +70,7 @@ export default function AdvancedSearch({ className }: Props) {
         className
       )}
     >
-      <div className="relative bg-(--brand-glass-bg) glass-blur mt-6.5 py-10">
+      <div ref={panelRef} className="relative bg-(--brand-glass-bg) glass-blur mt-6.5 py-10">
         <button
           type="button"
           onClick={(e) => {

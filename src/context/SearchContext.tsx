@@ -17,6 +17,7 @@ import {
   areFiltersEqual,
   computeCatalogFacets,
   filterProviders,
+  hasActiveFacetFilters,
   hasActiveSearchFilters,
   serializeFiltersToQuery,
   type CatalogFacets,
@@ -35,7 +36,9 @@ interface SearchContextValue {
   facets: CatalogFacets
   filteredProviders: Provider[]
   hasActiveFilters: boolean
+  hasFacetFilters: boolean
   setQuery: (q: string, options?: UpdateOptions) => void
+  clearQuery: (options?: UpdateOptions) => void
   toggleCategory: (slug: string, options?: UpdateOptions) => void
   toggleLocation: (location: string, options?: UpdateOptions) => void
   setPriceRange: (
@@ -43,6 +46,8 @@ interface SearchContextValue {
     maxPrice: number | null,
     options?: UpdateOptions
   ) => void
+  clearFacets: (options?: UpdateOptions) => void
+  navigateToSearch: () => void
   applyFiltersFromUrl: (next: SearchFilters) => void
   resetFilters: (options?: UpdateOptions) => void
 }
@@ -134,6 +139,11 @@ export function SearchProvider({
     [initialProviders, filters, siteConfig.categories]
   )
 
+  const hasFacetFilters = useMemo(
+    () => hasActiveFacetFilters(filters, facets.priceBounds),
+    [filters, facets.priceBounds]
+  )
+
   const hasActiveFilters = useMemo(
     () => hasActiveSearchFilters(filters, facets.priceBounds),
     [filters, facets.priceBounds]
@@ -173,6 +183,15 @@ export function SearchProvider({
       commitFilters(next, options)
     },
     [filters, commitFilters]
+  )
+
+  const clearQuery = useCallback(
+    (options?: UpdateOptions) => {
+      const next: SearchFilters = { ...filters, q: '' }
+      const shouldNavigate = Boolean(options?.navigate && pathname === '/search')
+      commitFilters(next, { navigate: shouldNavigate })
+    },
+    [filters, pathname, commitFilters]
   )
 
   const toggleCategory = useCallback(
@@ -224,6 +243,28 @@ export function SearchProvider({
     [filters, facets.priceBounds, commitFilters]
   )
 
+  const clearFacets = useCallback(
+    (options?: UpdateOptions) => {
+      const next: SearchFilters = {
+        ...EMPTY_SEARCH_FILTERS,
+        q: filters.q,
+      }
+      const shouldNavigate = Boolean(options?.navigate && pathname === '/search')
+      commitFilters(next, { navigate: shouldNavigate })
+    },
+    [filters.q, pathname, commitFilters]
+  )
+
+  const navigateToSearch = useCallback(() => {
+    const qs = serializeFiltersToQuery(filters, facets.priceBounds)
+    const targetUrl = qs ? `/search?${qs}` : '/search'
+    if (pathname === '/search') {
+      router.replace(targetUrl, { scroll: false })
+    } else {
+      router.push(targetUrl)
+    }
+  }, [filters, facets.priceBounds, pathname, router])
+
   const applyFiltersFromUrl = useCallback((next: SearchFilters) => {
     setFilters((prev) => (areFiltersEqual(prev, next) ? prev : next))
   }, [])
@@ -246,10 +287,14 @@ export function SearchProvider({
       facets,
       filteredProviders,
       hasActiveFilters,
+      hasFacetFilters,
       setQuery,
+      clearQuery,
       toggleCategory,
       toggleLocation,
       setPriceRange,
+      clearFacets,
+      navigateToSearch,
       applyFiltersFromUrl,
       resetFilters,
     }),
@@ -259,10 +304,14 @@ export function SearchProvider({
       facets,
       filteredProviders,
       hasActiveFilters,
+      hasFacetFilters,
       setQuery,
+      clearQuery,
       toggleCategory,
       toggleLocation,
       setPriceRange,
+      clearFacets,
+      navigateToSearch,
       applyFiltersFromUrl,
       resetFilters,
     ]

@@ -10,6 +10,7 @@ import { faEnvelope } from '@fortawesome/free-regular-svg-icons'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 
 import { useUIVisible, useUI, type IntersectRule } from '@/context/UIContext'
+import { useAuth } from '@/context/AuthContext'
 import { dockMotionStyle } from "@/lib/uiMotion"
 import { dockRootMotionStyle } from "@/lib/uiMotion"
 import { dockPhaseDelayStyle } from "@/lib/uiMotion"
@@ -20,6 +21,7 @@ interface Props {
 
 export default function Dock({ intersect }: Props) {
   const { state, actions } = useUI()
+  const { openAuthDrawer } = useAuth()
   const { visible, isMobile } = useUIVisible(intersect)
   const peek = state.mobileSearchPeek
   const open = state.dockOpen
@@ -85,11 +87,12 @@ const advancedJustToggled = prevAdvancedOpen !== undefined && prevAdvancedOpen !
 
   
   
-  const dockY = advancedOpen
-  ? "-translate-y-[170px]"         
-  : open
-    ? "translate-y-[20%]"
-    : "translate-y-0"
+  const advancedLiftPx =
+    state.advancedSearchHeight > 0
+      ? Math.max(0, Math.round(state.advancedSearchHeight + 36 - 100))
+      : 170
+
+  const dockY = !advancedOpen && open ? "translate-y-[20%]" : "translate-y-0"
 
   const transition_duration = 200
   const stepMs = transition_duration
@@ -150,7 +153,10 @@ useEffect(() => {
         'transition-transform ease-out',
         dockY
       )}
-      style={motionY()}
+      style={{
+        ...motionY(),
+        ...(!isMobile && advancedOpen ? { translate: `0 -${advancedLiftPx}px` } : {}),
+      }}
       ref={dockRef}
       onTransitionEnd={handleDockTransitionEnd}
     >
@@ -170,6 +176,10 @@ useEffect(() => {
           >
             <button
               type="button"
+              onClick={() => {
+                actions.closeDock()
+                openAuthDrawer()
+              }}
               className={cn('trigger', open ? 'translate-x-0' : 'translate-x-full cerrando')}
               style={motion(0)}
               aria-label="Mi cuenta / Iniciar sesión"

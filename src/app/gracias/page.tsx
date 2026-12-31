@@ -2,16 +2,20 @@
 
 import { Suspense, useEffect, useState } from 'react'
 import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCheckCircle, faSpinner } from '@fortawesome/free-solid-svg-icons'
+import { faCheckCircle, faPlayCircle, faSpinner } from '@fortawesome/free-solid-svg-icons'
 import { useCart } from '@/context/CartContext'
+import { useAuth } from '@/context/AuthContext'
+import type { AuthUser } from '@/interfaces/auth'
 import type { OrderStatusPayload } from '@/interfaces/commerce'
 import { formatPrice } from '@/lib/utils'
 
 function GraciasContent() {
+  const router = useRouter()
   const searchParams = useSearchParams()
   const { clearCart } = useCart()
+  const { user, openAuthDrawer, setUserState } = useAuth()
   const orderId = searchParams.get('order') || ''
   const orderKey = searchParams.get('key') || ''
   const paymentId =
@@ -19,6 +23,8 @@ function GraciasContent() {
 
   const [order, setOrder] = useState<OrderStatusPayload | null>(null)
   const [loading, setLoading] = useState(Boolean(orderId && orderKey))
+  const [claiming, setClaiming] = useState(false)
+  const [claimError, setClaimError] = useState<string | null>(null)
 
   useEffect(() => {
     clearCart()
@@ -126,6 +132,78 @@ function GraciasContent() {
               <span>Total</span>
               <span className="tabular-nums">CLP$ {formatPrice(order.total)}</span>
             </div>
+          </div>
+        )}
+
+        {order?.hasContent && order.isPaid && (
+          <div className="mt-5 rounded-lg border border-white/20 bg-black/25 p-4 text-sm text-white space-y-3">
+            <p className="text-xs text-white/85">
+              {order.onboardingToken
+                ? 'Creamos tu cuenta automáticamente para que veas tu video al tiro. Elige tu contraseña personal para futuros ingresos:'
+                : 'Tu contenido ya está disponible en tu zona privada:'}
+            </p>
+            {claimError && (
+              <p className="text-xs text-(--brand-form-error-text)">{claimError}</p>
+            )}
+            <button
+              type="button"
+              disabled={claiming}
+              onClick={async () => {
+                const firstPid = order.contentProductIds?.[0]
+                const targetPath = firstPid ? `/mi-cuenta/ver/${firstPid}` : '/mi-cuenta'
+                if (order.onboardingToken) {
+                  setClaiming(true)
+                  setClaimError(null)
+                  try {
+                    const res = await fetch('/api/auth/claim-order', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({
+                        orderId: order.orderId,
+                        orderKey,
+                        token: order.onboardingToken,
+                      }),
+                    })
+                    const data = (await res.json().catch(() => ({}))) as {
+                      user?: AuthUser
+                      message?: string
+                    }
+                    if (res.ok && data.user) {
+                      setUserState(data.user, true)
+                      router.push(
+                        `/mi-cuenta/datos?setupPassword=1&next=${encodeURIComponent(targetPath)}`
+                      )
+                      return
+                    }
+                    setClaimError(data.message || 'No se pudo activar tu acceso.')
+                  } catch {
+                    setClaimError('Error de conexión. Intenta nuevamente.')
+                  } finally {
+                    setClaiming(false)
+                  }
+                  return
+                }
+                if (user) {
+                  router.push(targetPath)
+                } else {
+                  openAuthDrawer({
+                    mode: 'login',
+                    email: order.customerEmail || '',
+                    redirectTo: targetPath,
+                  })
+                }
+              }}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-(--brand-accent) px-5 py-2.5 text-sm font-semibold text-(--brand-bg-dark) dark:text-white transition hover:brightness-110 cursor-pointer disabled:opacity-60"
+            >
+              {claiming ? (
+                <FontAwesomeIcon icon={faSpinner} className="animate-spin" />
+              ) : (
+                <FontAwesomeIcon icon={faPlayCircle} />
+              )}
+              <span>
+                {order.onboardingToken ? 'Crear mi clave y ver contenido' : 'Ver mi contenido'}
+              </span>
+            </button>
           </div>
         )}
 

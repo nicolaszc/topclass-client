@@ -66,6 +66,10 @@ export interface OrderStatusPayload {
   hasContent: boolean
   providerName: string
   serviceLabel: string
+  customerEmail?: string
+  contentProductIds?: number[]
+  autoCreatedCustomer?: boolean
+  onboardingToken?: string | null
   items: OrderStatusItem[]
   customerConfirmUrl?: string
 }

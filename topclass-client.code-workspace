@@ -1,16 +1,13 @@
 {
 	"folders": [
 		{
-			"path": "."
-		},
-		{
 			"path": "../Local Sites/tc-theme-plugin"
 		},
 		{
 			"path": "../Local Sites/topclass-api"
 		},
 		{
-			"path": "../woof/nextjs-wordpress-headless-cms"
+			"path": "."
 		}
 	],
 	"settings": {}

@@ -8,6 +8,7 @@ import { faBars, faShoppingBag, faXmark } from '@fortawesome/free-solid-svg-icon
 import { faXTwitter, faLinkedinIn, faInstagram } from '@fortawesome/free-brands-svg-icons'
 import { useUI } from "@/context/UIContext"
 import { useCart } from '@/context/CartContext'
+import { useAuth } from '@/context/AuthContext'
 import { cn } from '@/lib/utils'
 import Logo from '@/components/ui/Logo'
 import MainMenu from '@/components/layout/MainMenu'
@@ -20,6 +21,7 @@ interface HeaderProps {
 export default function Header({ minimal = false }: HeaderProps) {
   const { state } = useUI()
   const { itemCount, openCart } = useCart()
+  const { openAuthDrawer } = useAuth()
   const [open, setOpen] = useState(false)
   const isMobile = state.isMobile
   const isDesktopSearchResultsOpen = !isMobile && state.searchResultsOpen
@@ -125,19 +127,27 @@ export default function Header({ minimal = false }: HeaderProps) {
 
               <MainMenu className="mb-12" hideCart />
 
-              <Link
-                href="#"
-                className="w-full md:w-auto cta cta-bg mt-4"
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false)
+                  openAuthDrawer({ mode: 'login' })
+                }}
+                className="w-full md:w-auto cta cta-bg mt-4 cursor-pointer"
               >
                 Login / Publicar servicio
-              </Link>
+              </button>
 
-              <Link
-                href="#"
-                className="w-full md:w-auto cta bg-(--brand-glass-bg) hover:bg-(--brand-glass-hover-bg) active:bg-(--brand-glass-active-bg) glass-blur mt-4"
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false)
+                  openAuthDrawer({ mode: 'register' })
+                }}
+                className="w-full md:w-auto cta bg-(--brand-glass-bg) hover:bg-(--brand-glass-hover-bg) active:bg-(--brand-glass-active-bg) glass-blur mt-4 cursor-pointer"
               >
                 Registrarse
-              </Link>
+              </button>
             </div>
 
             <Link href="/">

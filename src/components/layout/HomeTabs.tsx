@@ -52,14 +52,20 @@ export default function HomeTabs({ intersect }: Props) {
   }
 
   const advancedOpen = state.advancedSearchOpen
+  const advancedLiftPx =
+    state.advancedSearchHeight > 0
+      ? Math.max(0, Math.round(state.advancedSearchHeight + 36 - 100))
+      : 170
 
   return (
     <div
       className={cn(
         'fixed bottom-25 left-0 z-50 flex flex-col items-start gap-y-2',
-        'transition-[translate] duration-500 ease-[cubic-bezier(0.2,0,0,1)]',
-        !isMobile && advancedOpen ? '-translate-y-42.5' : 'translate-y-0'
+        'transition-[translate] duration-500 ease-[cubic-bezier(0.2,0,0,1)]'
       )}
+      style={{
+        translate: !isMobile && advancedOpen ? `0 -${advancedLiftPx}px` : '0 0',
+      }}
     >
       <button
         type="button"
