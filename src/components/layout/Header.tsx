@@ -9,6 +9,7 @@ import { faXTwitter, faLinkedinIn, faInstagram } from '@fortawesome/free-brands-
 import { useUI } from "@/context/UIContext"
 import { useCart } from '@/context/CartContext'
 import { useAuth } from '@/context/AuthContext'
+import { useSiteConfig } from '@/context/SiteConfigContext'
 import { cn } from '@/lib/utils'
 import Logo from '@/components/ui/Logo'
 import MainMenu from '@/components/layout/MainMenu'
@@ -22,6 +23,8 @@ export default function Header({ minimal = false }: HeaderProps) {
   const { state } = useUI()
   const { itemCount, openCart } = useCart()
   const { openAuthDrawer } = useAuth()
+  const { failover } = useSiteConfig()
+  const commerceDisabled = Boolean(failover?.commerceDisabled)
   const [open, setOpen] = useState(false)
   const isMobile = state.isMobile
   const isDesktopSearchResultsOpen = !isMobile && state.searchResultsOpen
@@ -72,7 +75,7 @@ export default function Header({ minimal = false }: HeaderProps) {
           )}                          
           {isMobile && (
             <div className="flex items-center gap-1 -me-3 md:hidden">
-              {itemCount > 0 && (
+              {!commerceDisabled && itemCount > 0 && (
                 <button
                   type="button"
                   onClick={openCart}

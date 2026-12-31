@@ -128,6 +128,21 @@ export interface SiteSeoConfig {
   keywords: string
 }
 
+export interface SiteLayoutConfig {
+  homeTabsMinContent: number
+}
+
+export interface SiteStatsConfig {
+  contentCount: number
+}
+
+export interface SiteFailoverConfig {
+  readMode: 'auto' | 'static'
+  snapshotBaseUrl: string
+  active: boolean
+  commerceDisabled: boolean
+}
+
 export interface SiteConfig {
   site: SiteMetaConfig
   branding: SiteBrandingConfig
@@ -141,6 +156,9 @@ export interface SiteConfig {
   integrations: SiteIntegrationsConfig
   visibility: SiteVisibilityConfig
   seo: SiteSeoConfig
+  layout: SiteLayoutConfig
+  stats: SiteStatsConfig
+  failover: SiteFailoverConfig
 }
 
 /** @deprecated Use SiteConfig instead */
@@ -232,6 +250,18 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     profileDescriptionTemplate:
       'Conoce a {{nombre}} en {{comuna}}. Fotos, videos exclusivos y servicios en {{marca}} {{submarca}}.',
     keywords: '',
+  },
+  layout: {
+    homeTabsMinContent: 5,
+  },
+  stats: {
+    contentCount: 0,
+  },
+  failover: {
+    readMode: 'auto',
+    snapshotBaseUrl: '',
+    active: false,
+    commerceDisabled: false,
   },
 }
 
@@ -428,6 +458,34 @@ export function mergeSiteConfig(remote?: unknown): SiteConfig {
     data.seo && typeof data.seo === 'object'
       ? (data.seo as Record<string, unknown>)
       : {}
+  const remoteLayout =
+    data.layout && typeof data.layout === 'object'
+      ? (data.layout as Record<string, unknown>)
+      : {}
+  const remoteStats =
+    data.stats && typeof data.stats === 'object'
+      ? (data.stats as Record<string, unknown>)
+      : {}
+  const remoteFailover =
+    data.failover && typeof data.failover === 'object'
+      ? (data.failover as Record<string, unknown>)
+      : {}
+
+  const rawTabsMin = Number(remoteLayout.homeTabsMinContent)
+  const homeTabsMinContent = Number.isFinite(rawTabsMin)
+    ? Math.max(0, Math.min(500, Math.round(rawTabsMin)))
+    : DEFAULT_SITE_CONFIG.layout.homeTabsMinContent
+
+  const rawContentCount = Number(remoteStats.contentCount)
+  const contentCount = Number.isFinite(rawContentCount)
+    ? Math.max(0, Math.round(rawContentCount))
+    : DEFAULT_SITE_CONFIG.stats.contentCount
+
+  const readMode = remoteFailover.readMode === 'static' ? 'static' : 'auto'
+  const snapshotBaseUrl =
+    typeof remoteFailover.snapshotBaseUrl === 'string'
+      ? remoteFailover.snapshotBaseUrl.trim().replace(/\/+$/, '')
+      : ''
 
   const enabledFonts = Array.isArray(remoteTypo.enabled)
     ? remoteTypo.enabled.filter(isFontKey).slice(0, 3)
@@ -552,6 +610,18 @@ export function mergeSiteConfig(remote?: unknown): SiteConfig {
           : DEFAULT_SITE_CONFIG.seo.profileDescriptionTemplate,
       keywords:
         typeof remoteSeo.keywords === 'string' ? remoteSeo.keywords.trim() : '',
+    },
+    layout: {
+      homeTabsMinContent,
+    },
+    stats: {
+      contentCount,
+    },
+    failover: {
+      readMode,
+      snapshotBaseUrl,
+      active: Boolean(remoteFailover.active),
+      commerceDisabled: Boolean(remoteFailover.commerceDisabled),
     },
   }
 }

@@ -3,11 +3,17 @@ import type { Provider } from '@/interfaces/provider'
 import type { ProviderMediaPayload } from '@/interfaces/media'
 import type { ProviderCommentsPayload } from '@/interfaces/comment'
 import type { HeroBannersPayload, MoodsPayload } from '@/interfaces/home'
+import type { CampaignLandingContent } from '@/interfaces/landing'
 import { DEFAULT_SITE_CONFIG, mergeSiteConfig, type SiteConfig } from '@/lib/theme'
 
 const DEFAULT_REVALIDATE_SECONDS = 60
 const SITE_CONFIG_REVALIDATE_SECONDS = 300
 const API_FETCH_TIMEOUT_MS = 4500
+
+export interface FailoverResult<T> {
+  data: T | null
+  usedFailover: boolean
+}
 
 export async function resolveSiteOrigin(): Promise<string> {
   try {
@@ -49,6 +55,72 @@ export async function resolveApiBaseUrl(): Promise<string> {
   ).replace(/\/+$/, '')
 }
 
+export function resolveSnapshotBaseUrl(apiBaseUrl: string, override?: string): string {
+  const raw =
+    process.env.STATIC_SNAPSHOT_BASE_URL ||
+    (override && override.trim() !== '' ? override.trim() : '') ||
+    `${apiBaseUrl}/wp-content/uploads/mp-snapshots`
+  return raw.replace(/\/+$/, '')
+}
+
+async function fetchJsonWithFailover<T>(
+  liveUrl: string,
+  staticUrl: string,
+  revalidateSeconds: number,
+  options?: { forceStatic?: boolean; treat404AsEmpty?: boolean }
+): Promise<FailoverResult<T>> {
+  const forceStatic = Boolean(options?.forceStatic || process.env.FORCE_STATIC_SNAPSHOTS === 'true')
+
+  const tryFetch = async (url: string): Promise<{ ok: boolean; status: number; data: T | null }> => {
+    try {
+      const res = await fetch(url, {
+        next: { revalidate: revalidateSeconds },
+        signal: AbortSignal.timeout(API_FETCH_TIMEOUT_MS),
+      })
+      if (!res.ok) {
+        return { ok: false, status: res.status, data: null }
+      }
+      const data = (await res.json()) as T
+      return { ok: true, status: res.status, data }
+    } catch {
+      return { ok: false, status: 0, data: null }
+    }
+  }
+
+  if (forceStatic) {
+    const snap = await tryFetch(staticUrl)
+    if (snap.ok && snap.data !== null) {
+      return { data: snap.data, usedFailover: false }
+    }
+    const liveFallback = await tryFetch(liveUrl)
+    return {
+      data: liveFallback.ok ? liveFallback.data : null,
+      usedFailover: false,
+    }
+  }
+
+  const live = await tryFetch(liveUrl)
+  if (live.ok && live.data !== null) {
+    return { data: live.data, usedFailover: false }
+  }
+
+  if (options?.treat404AsEmpty && live.status === 404) {
+    return { data: null, usedFailover: false }
+  }
+
+  // Automatic failover on network error, timeout, or 5xx/non-404 outage
+  if (live.status === 0 || live.status >= 500) {
+    const snap = await tryFetch(staticUrl)
+    if (snap.ok && snap.data !== null) {
+      console.warn(`[failover] serving static snapshot ${staticUrl} after ${liveUrl} (${live.status})`)
+      return { data: snap.data, usedFailover: true }
+    }
+    return { data: null, usedFailover: true }
+  }
+
+  return { data: null, usedFailover: false }
+}
+
 export function toCardProvider(p: Provider): Provider {
   const card: Provider = {
     id: p.id,
@@ -71,6 +143,7 @@ export function toCardProvider(p: Provider): Provider {
     image: p.image ?? null,
     categories: Array.isArray(p.categories) ? p.categories : [],
     featured: p.featured,
+    relatedPriority: Boolean(p.relatedPriority),
     rank: p.rank,
     description: '',
   }
@@ -83,49 +156,37 @@ export function toCardProvider(p: Provider): Provider {
   return card
 }
 
-export async function fetchProvidersSummary(): Promise<Provider[]> {
+export async function fetchProvidersSummaryWithMeta(): Promise<FailoverResult<Provider[]>> {
   const baseUrl = await resolveApiBaseUrl()
-  const url = `${baseUrl}/wp-json/mp/v1/providers?view=card`
-
-  try {
-    const res = await fetch(url, {
-      next: { revalidate: DEFAULT_REVALIDATE_SECONDS },
-      signal: AbortSignal.timeout(API_FETCH_TIMEOUT_MS),
-    })
-    if (!res.ok) {
-      console.error(`fetchProvidersSummary failed (${res.status}) for ${url}`)
-      return []
-    }
-    const data: unknown = await res.json()
-    if (!Array.isArray(data)) {
-      return []
-    }
-    return (data as Provider[]).map(toCardProvider)
-  } catch (error) {
-    console.error(`fetchProvidersSummary error for ${url}:`, error)
-    return []
+  const snapBase = resolveSnapshotBaseUrl(baseUrl)
+  const res = await fetchJsonWithFailover<unknown>(
+    `${baseUrl}/wp-json/mp/v1/providers?view=card`,
+    `${snapBase}/providers-card.json`,
+    DEFAULT_REVALIDATE_SECONDS
+  )
+  if (!Array.isArray(res.data)) {
+    return { data: [], usedFailover: res.usedFailover }
   }
+  return {
+    data: (res.data as Provider[]).map(toCardProvider),
+    usedFailover: res.usedFailover,
+  }
+}
+
+export async function fetchProvidersSummary(): Promise<Provider[]> {
+  const res = await fetchProvidersSummaryWithMeta()
+  return res.data ?? []
 }
 
 export async function fetchProviders(): Promise<Provider[]> {
   const baseUrl = await resolveApiBaseUrl()
-  const url = `${baseUrl}/wp-json/mp/v1/providers`
-
-  try {
-    const res = await fetch(url, {
-      next: { revalidate: DEFAULT_REVALIDATE_SECONDS },
-      signal: AbortSignal.timeout(API_FETCH_TIMEOUT_MS),
-    })
-    if (!res.ok) {
-      console.error(`fetchProviders failed (${res.status}) for ${url}`)
-      return []
-    }
-    const data: unknown = await res.json()
-    return Array.isArray(data) ? (data as Provider[]) : []
-  } catch (error) {
-    console.error(`fetchProviders error for ${url}:`, error)
-    return []
-  }
+  const snapBase = resolveSnapshotBaseUrl(baseUrl)
+  const res = await fetchJsonWithFailover<unknown>(
+    `${baseUrl}/wp-json/mp/v1/providers`,
+    `${snapBase}/providers-card.json`,
+    DEFAULT_REVALIDATE_SECONDS
+  )
+  return Array.isArray(res.data) ? (res.data as Provider[]) : []
 }
 
 export async function fetchProviderBySlug(slug: string): Promise<Provider | null> {
@@ -133,25 +194,14 @@ export async function fetchProviderBySlug(slug: string): Promise<Provider | null
   if (!cleanSlug) return null
 
   const baseUrl = await resolveApiBaseUrl()
-  const url = `${baseUrl}/wp-json/mp/v1/providers/${encodeURIComponent(cleanSlug)}`
-
-  try {
-    const res = await fetch(url, {
-      next: { revalidate: DEFAULT_REVALIDATE_SECONDS },
-      signal: AbortSignal.timeout(API_FETCH_TIMEOUT_MS),
-    })
-    if (!res.ok) {
-      if (res.status !== 404) {
-        console.error(`fetchProviderBySlug failed (${res.status}) for ${url}`)
-      }
-      return null
-    }
-    const data: unknown = await res.json()
-    return data && typeof data === 'object' ? (data as Provider) : null
-  } catch (error) {
-    console.error(`fetchProviderBySlug error for ${url}:`, error)
-    return null
-  }
+  const snapBase = resolveSnapshotBaseUrl(baseUrl)
+  const res = await fetchJsonWithFailover<unknown>(
+    `${baseUrl}/wp-json/mp/v1/providers/${encodeURIComponent(cleanSlug)}`,
+    `${snapBase}/providers/${encodeURIComponent(cleanSlug)}.json`,
+    DEFAULT_REVALIDATE_SECONDS,
+    { treat404AsEmpty: true }
+  )
+  return res.data && typeof res.data === 'object' ? (res.data as Provider) : null
 }
 
 export async function fetchProviderMediaBySlug(slug: string): Promise<ProviderMediaPayload | null> {
@@ -159,25 +209,14 @@ export async function fetchProviderMediaBySlug(slug: string): Promise<ProviderMe
   if (!cleanSlug) return null
 
   const baseUrl = await resolveApiBaseUrl()
-  const url = `${baseUrl}/wp-json/mp/v1/providers-media/${encodeURIComponent(cleanSlug)}`
-
-  try {
-    const res = await fetch(url, {
-      next: { revalidate: DEFAULT_REVALIDATE_SECONDS },
-      signal: AbortSignal.timeout(API_FETCH_TIMEOUT_MS),
-    })
-    if (!res.ok) {
-      if (res.status !== 404) {
-        console.error(`fetchProviderMediaBySlug failed (${res.status}) for ${url}`)
-      }
-      return null
-    }
-    const data: unknown = await res.json()
-    return data && typeof data === 'object' ? (data as ProviderMediaPayload) : null
-  } catch (error) {
-    console.error(`fetchProviderMediaBySlug error for ${url}:`, error)
-    return null
-  }
+  const snapBase = resolveSnapshotBaseUrl(baseUrl)
+  const res = await fetchJsonWithFailover<unknown>(
+    `${baseUrl}/wp-json/mp/v1/providers-media/${encodeURIComponent(cleanSlug)}`,
+    `${snapBase}/providers-media/${encodeURIComponent(cleanSlug)}.json`,
+    DEFAULT_REVALIDATE_SECONDS,
+    { treat404AsEmpty: true }
+  )
+  return res.data && typeof res.data === 'object' ? (res.data as ProviderMediaPayload) : null
 }
 
 export async function fetchProviderCommentsBySlug(
@@ -210,48 +249,26 @@ export async function fetchProviderCommentsBySlug(
 
 export async function fetchMoods(): Promise<MoodsPayload | null> {
   const baseUrl = await resolveApiBaseUrl()
-  const url = `${baseUrl}/wp-json/mp/v1/moods`
-
-  try {
-    const res = await fetch(url, {
-      next: { revalidate: DEFAULT_REVALIDATE_SECONDS },
-      signal: AbortSignal.timeout(API_FETCH_TIMEOUT_MS),
-    })
-    if (!res.ok) {
-      if (res.status !== 404) {
-        console.error(`fetchMoods failed (${res.status}) for ${url}`)
-      }
-      return null
-    }
-    const data: unknown = await res.json()
-    return data && typeof data === 'object' ? (data as MoodsPayload) : null
-  } catch (error) {
-    console.error(`fetchMoods error for ${url}:`, error)
-    return null
-  }
+  const snapBase = resolveSnapshotBaseUrl(baseUrl)
+  const res = await fetchJsonWithFailover<unknown>(
+    `${baseUrl}/wp-json/mp/v1/moods`,
+    `${snapBase}/moods.json`,
+    DEFAULT_REVALIDATE_SECONDS,
+    { treat404AsEmpty: true }
+  )
+  return res.data && typeof res.data === 'object' ? (res.data as MoodsPayload) : null
 }
 
 export async function fetchHeroBanners(): Promise<HeroBannersPayload | null> {
   const baseUrl = await resolveApiBaseUrl()
-  const url = `${baseUrl}/wp-json/mp/v1/hero-banners`
-
-  try {
-    const res = await fetch(url, {
-      next: { revalidate: DEFAULT_REVALIDATE_SECONDS },
-      signal: AbortSignal.timeout(API_FETCH_TIMEOUT_MS),
-    })
-    if (!res.ok) {
-      if (res.status !== 404) {
-        console.error(`fetchHeroBanners failed (${res.status}) for ${url}`)
-      }
-      return null
-    }
-    const data: unknown = await res.json()
-    return data && typeof data === 'object' ? (data as HeroBannersPayload) : null
-  } catch (error) {
-    console.error(`fetchHeroBanners error for ${url}:`, error)
-    return null
-  }
+  const snapBase = resolveSnapshotBaseUrl(baseUrl)
+  const res = await fetchJsonWithFailover<unknown>(
+    `${baseUrl}/wp-json/mp/v1/hero-banners`,
+    `${snapBase}/hero-banners.json`,
+    DEFAULT_REVALIDATE_SECONDS,
+    { treat404AsEmpty: true }
+  )
+  return res.data && typeof res.data === 'object' ? (res.data as HeroBannersPayload) : null
 }
 
 export function isSlugHidden(slug: string | undefined | null, hiddenSlugs: string[]): boolean {
@@ -262,19 +279,42 @@ export function isSlugHidden(slug: string | undefined | null, hiddenSlugs: strin
 
 export async function fetchSiteConfig(): Promise<SiteConfig> {
   const baseUrl = await resolveApiBaseUrl()
-  const url = `${baseUrl}/wp-json/mp/v1/site-config`
+  const snapBase = resolveSnapshotBaseUrl(baseUrl)
+  const res = await fetchJsonWithFailover<unknown>(
+    `${baseUrl}/wp-json/mp/v1/site-config`,
+    `${snapBase}/site-config.json`,
+    SITE_CONFIG_REVALIDATE_SECONDS
+  )
+
+  const merged = res.data ? mergeSiteConfig(res.data) : DEFAULT_SITE_CONFIG
+  if (res.usedFailover) {
+    return {
+      ...merged,
+      failover: {
+        ...merged.failover,
+        active: true,
+        commerceDisabled: true,
+      },
+    }
+  }
+  return merged
+}
+
+export async function fetchCampaignLanding(): Promise<CampaignLandingContent | null> {
+  const baseUrl = await resolveApiBaseUrl()
+  const url = `${baseUrl}/wp-json/mp/v1/campaigns/landing`
 
   try {
     const res = await fetch(url, {
-      next: { revalidate: SITE_CONFIG_REVALIDATE_SECONDS },
-      signal: AbortSignal.timeout(4000),
+      next: { revalidate: 120 },
+      signal: AbortSignal.timeout(API_FETCH_TIMEOUT_MS),
     })
     if (!res.ok) {
-      return DEFAULT_SITE_CONFIG
+      return null
     }
     const data: unknown = await res.json()
-    return mergeSiteConfig(data)
+    return data && typeof data === 'object' ? (data as CampaignLandingContent) : null
   } catch {
-    return DEFAULT_SITE_CONFIG
+    return null
   }
 }

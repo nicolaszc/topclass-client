@@ -16,6 +16,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 import type { ProviderMediaBuckets } from '@/interfaces/media'
 import { useCart } from '@/context/CartContext'
+import { useSiteConfig } from '@/context/SiteConfigContext'
 import MediaCounter from '@/components/ui/MediaCounter'
 import type { LightboxMediaItem } from '@/components/ui/MediaLightbox'
 import { FILTER_ITEM_MOTION } from '@/lib/uiMotion'
@@ -51,6 +52,8 @@ export default function ProviderMediaTabs({
   onLayoutChange,
 }: Props) {
   const { addContentItem, hasProduct } = useCart()
+  const { failover } = useSiteConfig()
+  const commerceDisabled = Boolean(failover?.commerceDisabled)
   const [activeTab, setActiveTab] = useState<MediaTab>('gallery')
   const [mediaFilter, setMediaFilter] = useState<MediaFilter>('all')
   const [contentFilter, setContentFilter] = useState<MediaFilter>('all')
@@ -378,32 +381,38 @@ export default function ProviderMediaTabs({
                             <span>{item.duration}</span>
                           </p>
                         )}
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            addContentItem({
-                              providerId,
-                              providerSlug,
-                              providerName,
-                              providerImage,
-                              productId: item.productId,
-                              title: item.title,
-                              price: item.price,
-                              thumb: item.thumb,
-                            })
-                          }}
-                          className="pointer-events-auto mt-1.5 inline-flex items-center gap-1 rounded-full bg-(--brand-accent) px-3 py-1 text-[11px] font-semibold text-(--brand-bg-dark) dark:text-white transition hover:brightness-110 cursor-pointer"
-                        >
-                          {hasProduct(item.productId) ? (
-                            <>
-                              <FontAwesomeIcon icon={faCheck} className="text-[10px]" />
-                              <span>En carrito</span>
-                            </>
-                          ) : (
-                            <span>+ CLP$ {formatPrice(item.price)}</span>
-                          )}
-                        </button>
+                        {commerceDisabled ? (
+                          <span className="mt-1.5 inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-[10px] font-medium text-white/85">
+                            Compras en mantenimiento
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              addContentItem({
+                                providerId,
+                                providerSlug,
+                                providerName,
+                                providerImage,
+                                productId: item.productId,
+                                title: item.title,
+                                price: item.price,
+                                thumb: item.thumb,
+                              })
+                            }}
+                            className="pointer-events-auto mt-1.5 inline-flex items-center gap-1 rounded-full bg-(--brand-accent) px-3 py-1 text-[11px] font-semibold text-(--brand-bg-dark) dark:text-white transition hover:brightness-110 cursor-pointer"
+                          >
+                            {hasProduct(item.productId) ? (
+                              <>
+                                <FontAwesomeIcon icon={faCheck} className="text-[10px]" />
+                                <span>En carrito</span>
+                              </>
+                            ) : (
+                              <span>+ CLP$ {formatPrice(item.price)}</span>
+                            )}
+                          </button>
+                        )}
                       </div>
                     </div>
                   </motion.div>

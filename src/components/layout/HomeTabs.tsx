@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useUIVisible, useUI, type IntersectRule } from '@/context/UIContext'
+import { useSiteConfig } from '@/context/SiteConfigContext'
 import { cn } from '@/lib/utils'
 
 type HomeSection = 'models' | 'content'
@@ -13,7 +14,12 @@ interface Props {
 export default function HomeTabs({ intersect }: Props) {
   const { state } = useUI()
   const { isMobile } = useUIVisible(intersect)
+  const { layout, stats } = useSiteConfig()
   const [activeSection, setActiveSection] = useState<HomeSection>('models')
+
+  const minContent = layout?.homeTabsMinContent ?? 0
+  const contentCount = stats?.contentCount ?? 0
+  const hasEnoughContent = minContent <= 0 || contentCount >= minContent
 
   useEffect(() => {
     const updateActiveSection = () => {
@@ -56,6 +62,10 @@ export default function HomeTabs({ intersect }: Props) {
     state.advancedSearchHeight > 0
       ? Math.max(0, Math.round(state.advancedSearchHeight + 36 - 100))
       : 170
+
+  if (!hasEnoughContent) {
+    return null
+  }
 
   return (
     <div

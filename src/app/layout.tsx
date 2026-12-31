@@ -12,7 +12,7 @@ import LayoutShell from '@/components/layout/LayoutShell'
 import { getHtmlFontClasses } from '@/styles/fonts/fonts'
 import { buildThemeCss } from '@/lib/theme'
 import {
-  fetchProvidersSummary,
+  fetchProvidersSummaryWithMeta,
   fetchSiteConfig,
   isSlugHidden,
   resolveSiteOrigin,
@@ -43,11 +43,22 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  const [origin, siteConfig, providersRaw] = await Promise.all([
+  const [origin, siteConfigRaw, providersRes] = await Promise.all([
     resolveSiteOrigin(),
     fetchSiteConfig(),
-    fetchProvidersSummary(),
+    fetchProvidersSummaryWithMeta(),
   ])
+  const providersRaw = providersRes.data ?? []
+  const siteConfig = providersRes.usedFailover
+    ? {
+        ...siteConfigRaw,
+        failover: {
+          ...siteConfigRaw.failover,
+          active: true,
+          commerceDisabled: true,
+        },
+      }
+    : siteConfigRaw
   const hiddenSlugs = siteConfig.visibility.hiddenSlugs
   const visibleProviders = hiddenSlugs.length
     ? providersRaw.filter((p) => !isSlugHidden(p.slug, hiddenSlugs))

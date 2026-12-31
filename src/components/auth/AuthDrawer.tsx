@@ -75,6 +75,7 @@ export default function AuthDrawer() {
       })
       const data = (await res.json().catch(() => ({}))) as {
         user?: AuthUser
+        wpSsoUrl?: string | null
         message?: string
       }
       if (!res.ok || !data.user) {
@@ -85,6 +86,17 @@ export default function AuthDrawer() {
       setPassword('')
       setEmailDraft(null)
       closeAuthDrawer()
+
+      const shouldOpenWpAdmin =
+        Boolean(data.wpSsoUrl) &&
+        (data.user.isAdmin || data.user.isVendor || Boolean(data.user.wpAdminUrl)) &&
+        (!redirectTo || redirectTo === '/mi-cuenta')
+
+      if (shouldOpenWpAdmin && data.wpSsoUrl) {
+        window.location.assign(data.wpSsoUrl)
+        return
+      }
+
       router.push(redirectTo || '/mi-cuenta')
     } catch {
       setError('Error de conexión. Intenta nuevamente.')

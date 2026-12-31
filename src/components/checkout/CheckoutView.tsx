@@ -13,12 +13,15 @@ import {
   faTrash,
 } from '@fortawesome/free-solid-svg-icons'
 import { getCartItemEffectivePrice, useCart } from '@/context/CartContext'
+import { useSiteConfig } from '@/context/SiteConfigContext'
 import type { PendingConfirmationItem } from '@/interfaces/commerce'
 import ServiceConfirmView from '@/components/checkout/ServiceConfirmView'
 import { formatPrice } from '@/lib/utils'
 
 export default function CheckoutView() {
   const { items, subtotal, removeItem } = useCart()
+  const { failover } = useSiteConfig()
+  const commerceDisabled = Boolean(failover?.commerceDisabled)
 
   const [email, setEmail] = useState('')
   const [firstName, setFirstName] = useState('')
@@ -29,6 +32,27 @@ export default function CheckoutView() {
   const [pendingQueue, setPendingQueue] = useState<PendingConfirmationItem[]>([])
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
+
+  if (commerceDisabled) {
+    return (
+      <section className="mx-auto max-w-2xl px-4 py-20 text-center text-white">
+        <div className="rounded-xl border border-amber-300/35 bg-black/30 p-8 backdrop-blur-md">
+          <FontAwesomeIcon icon={faShieldHalved} className="mb-3 text-3xl text-amber-300" />
+          <h1 className="text-2xl font-semibold">Compras en pausa temporal</h1>
+          <p className="mt-2 text-sm text-white/80">
+            Estamos operando en modo respaldo para mantener el catálogo disponible. El pago online volverá a activarse en breve.
+          </p>
+          <Link
+            href="/"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-(--brand-cta) px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-(--brand-cta-hover)"
+          >
+            <FontAwesomeIcon icon={faArrowLeft} />
+            <span>Volver al catálogo</span>
+          </Link>
+        </div>
+      </section>
+    )
+  }
 
   const checkPendingForEmail = async (candidateEmail: string) => {
     const clean = candidateEmail.trim()

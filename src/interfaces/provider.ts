@@ -50,6 +50,7 @@ export interface Provider {
   image?: string | null
   categories: string[]
   featured?: boolean
+  relatedPriority?: boolean
   rank?: 0 | 1 | 2 | 3
   description: string
   profile?: ProviderProfile

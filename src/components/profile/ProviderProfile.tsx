@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
@@ -22,6 +23,7 @@ import type {
 } from '@/interfaces/provider'
 import type { ProviderMediaBuckets } from '@/interfaces/media'
 import type { ProviderCommentsPayload } from '@/interfaces/comment'
+import type { ProviderMoodEntry } from '@/interfaces/home'
 import ProviderMediaTabs from '@/components/profile/ProviderMediaTabs'
 import ProviderComments from '@/components/profile/ProviderComments'
 import ServicePaymentButton from '@/components/profile/ServicePaymentButton'
@@ -29,14 +31,24 @@ import ProviderMap from '@/components/ui/ProviderMap'
 import RelatedProviders from '@/components/profile/RelatedProviders'
 import { useDualStickyColumns } from '@/hooks/useDualStickyColumns'
 import { useUI } from '@/context/UIContext'
+import { useSiteConfig } from '@/context/SiteConfigContext'
 import { getRankIcon } from '@/lib/rank'
 import { cn, formatPrice } from '@/lib/utils'
+
+const MoodViewerModal = dynamic(
+  () => import('@/components/showcase/MoodViewerModal'),
+  { ssr: false }
+)
 
 interface Props {
   provider: Provider
   media: ProviderMediaBuckets
   relatedProviders?: Provider[]
   initialComments?: ProviderCommentsPayload | null
+  moodEntries?: ProviderMoodEntry[]
+  providerMoodIndex?: number | null
+  moodImageDurationSec?: number
+  moodVideoMaxDurationSec?: number
 }
 
 const AVAILABILITY_META: Record<
@@ -53,15 +65,29 @@ export default function ProviderProfile({
   media,
   relatedProviders,
   initialComments,
+  moodEntries,
+  providerMoodIndex = null,
+  moodImageDurationSec = 7,
+  moodVideoMaxDurationSec = 15,
 }: Props) {
   const infoRef = useRef<HTMLDivElement>(null)
   const mediaRef = useRef<HTMLDivElement>(null)
   const ctaSentinelRef = useRef<HTMLDivElement>(null)
   const { actions } = useUI()
+  const { failover } = useSiteConfig()
+  const commerceDisabled = Boolean(failover?.commerceDisabled)
 
   const [selectedOption, setSelectedOption] =
     useState<ProviderServiceOption | null>(null)
   const [stickyBarVisible, setStickyBarVisible] = useState(false)
+  const [activeMoodModalIndex, setActiveMoodModalIndex] = useState<number | null>(null)
+
+  const hasLinkedMood = Boolean(
+    providerMoodIndex !== null &&
+      providerMoodIndex >= 0 &&
+      moodEntries &&
+      moodEntries.length > 0
+  )
 
   const { recalculate } = useDualStickyColumns({
     leftRef: infoRef,
@@ -101,14 +127,14 @@ export default function ProviderProfile({
     : null
 
   const effectiveServiceOptions = useMemo<ProviderServiceOption[]>(() => {
-    if (!onlinePayment || !price || price <= 0) {
+    if (commerceDisabled || !onlinePayment || !price || price <= 0) {
       return []
     }
     if (serviceOptions && serviceOptions.length > 0) {
       return serviceOptions
     }
     return [{ id: '1-hora', label: '1 hora', price, salePrice: salePrice ?? null }]
-  }, [onlinePayment, price, serviceOptions, salePrice])
+  }, [commerceDisabled, onlinePayment, price, serviceOptions, salePrice])
 
   const activeOption: ProviderServiceOption | null =
     selectedOption ??
@@ -225,25 +251,57 @@ export default function ProviderProfile({
             {/* Avatar + primary identity */}
             <div className="flex items-start gap-4 md:gap-5">
               <div className="flex flex-col items-center shrink-0">
-                <div className="profile-avatar-reflect rounded-full bg-white p-1.25 theme-shadow">
-                  {image ? (
-                    <Image
-                      src={image}
-                      alt={name}
-                      width={144}
-                      height={144}
-                      priority
-                      fetchPriority="high"
-                      sizes="144px"
-                      quality={80}
-                      className="h-30 w-30 md:h-36 md:w-36 rounded-full object-cover object-top"
-                    />
-                  ) : (
-                    <div className="h-30 w-30 md:h-36 md:w-36 rounded-full bg-(--brand-bg-dark) flex items-center justify-center text-4xl font-semibold text-white">
-                      {name.charAt(0)}
+                {hasLinkedMood && providerMoodIndex !== null ? (
+                  <button
+                    type="button"
+                    onClick={() => setActiveMoodModalIndex(providerMoodIndex)}
+                    aria-label={`Ver mood de ${name}`}
+                    className="group relative rounded-full cursor-pointer transition-transform duration-300 hover:scale-[1.03]"
+                  >
+                    <div className="profile-avatar-reflect rounded-full bg-white p-1.25 theme-shadow ring-2 ring-(--brand-accent) ring-offset-2 ring-offset-transparent">
+                      {image ? (
+                        <Image
+                          src={image}
+                          alt={name}
+                          width={144}
+                          height={144}
+                          priority
+                          fetchPriority="high"
+                          sizes="144px"
+                          quality={80}
+                          className="h-30 w-30 md:h-36 md:w-36 rounded-full object-cover object-top"
+                        />
+                      ) : (
+                        <div className="h-30 w-30 md:h-36 md:w-36 rounded-full bg-(--brand-bg-dark) flex items-center justify-center text-4xl font-semibold text-white">
+                          {name.charAt(0)}
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
+                    <span className="absolute right-1 bottom-1 flex h-8 w-8 items-center justify-center rounded-full bg-(--brand-accent) text-lg font-semibold leading-none text-(--brand-bg-dark) shadow-md ring-2 ring-white transition-transform group-hover:scale-110">
+                      +
+                    </span>
+                  </button>
+                ) : (
+                  <div className="profile-avatar-reflect rounded-full bg-white p-1.25 theme-shadow">
+                    {image ? (
+                      <Image
+                        src={image}
+                        alt={name}
+                        width={144}
+                        height={144}
+                        priority
+                        fetchPriority="high"
+                        sizes="144px"
+                        quality={80}
+                        className="h-30 w-30 md:h-36 md:w-36 rounded-full object-cover object-top"
+                      />
+                    ) : (
+                      <div className="h-30 w-30 md:h-36 md:w-36 rounded-full bg-(--brand-bg-dark) flex items-center justify-center text-4xl font-semibold text-white">
+                        {name.charAt(0)}
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 {socialLinks.length > 0 && (
                   <div className="mt-5 flex items-center justify-center gap-3 text-lg text-white/80">
@@ -415,6 +473,17 @@ export default function ProviderProfile({
       <section className="relative z-1 pt-12" data-grid-sentinel>
         <RelatedProviders items={relatedProviders} />
       </section>
+
+      {hasLinkedMood && moodEntries && activeMoodModalIndex !== null && (
+        <MoodViewerModal
+          entries={moodEntries}
+          activeProviderIndex={activeMoodModalIndex}
+          imageDurationSec={moodImageDurationSec}
+          videoMaxDurationSec={moodVideoMaxDurationSec}
+          onProviderChange={(nextIdx) => setActiveMoodModalIndex(nextIdx)}
+          onClose={() => setActiveMoodModalIndex(null)}
+        />
+      )}
     </>
   )
 }

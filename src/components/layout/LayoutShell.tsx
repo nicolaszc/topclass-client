@@ -5,6 +5,7 @@ import dynamic from "next/dynamic"
 import { useUI, type IntersectRule } from "@/context/UIContext"
 import { useCart } from "@/context/CartContext"
 import { useAuth } from "@/context/AuthContext"
+import { useSiteConfig } from "@/context/SiteConfigContext"
 import BackgroundAnimationsLayer from "@/components/ui/animations/BackgroundAnimationsLayer"
 import HomeTabs from "@/components/layout/HomeTabs"
 import Header from "@/components/layout/Header"
@@ -32,6 +33,9 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
   const { state } = useUI()
   const { hasOpenedOnce, itemCount } = useCart()
   const { hasOpenedOnce: authOpenedOnce, drawerOpen: authDrawerOpen } = useAuth()
+  const siteConfig = useSiteConfig()
+  const failoverActive = Boolean(siteConfig.failover?.active)
+  const commerceDisabled = Boolean(siteConfig.failover?.commerceDisabled)
   const pathname = usePathname()
   const isCheckoutTunnel =
     pathname === '/checkout' || pathname.startsWith('/checkout/')
@@ -62,7 +66,16 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
 
       {!isCheckoutTunnel && (state.isMobile ? <MobileSearch /> : <AdvancedSearch />)}
       {state.mapModal && <ProviderMapModal />}
-      {!isCheckoutTunnel && (hasOpenedOnce || itemCount > 0) && <FastCartDrawer />}
+      {failoverActive && (
+        <div
+          role="status"
+          className="fixed bottom-3 left-1/2 z-75 -translate-x-1/2 rounded-full border border-amber-300/40 bg-black/80 px-4 py-1.5 text-center text-[11px] font-medium text-amber-200 backdrop-blur-md shadow-lg whitespace-nowrap"
+        >
+          Modo respaldo activo · Compras online pausadas temporalmente
+        </div>
+      )}
+
+      {!isCheckoutTunnel && !commerceDisabled && (hasOpenedOnce || itemCount > 0) && <FastCartDrawer />}
       {!isCheckoutTunnel && (authOpenedOnce || authDrawerOpen) && <AuthDrawer />}
       {!isCheckoutTunnel && (
         <Suspense fallback={null}>

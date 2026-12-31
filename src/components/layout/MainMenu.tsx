@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faVenus, faTransgender, faShoppingBag } from '@fortawesome/free-solid-svg-icons'
 import { useCart } from '@/context/CartContext'
+import { useSiteConfig } from '@/context/SiteConfigContext'
 import { cn } from '@/lib/utils'
 
 interface Props {
@@ -13,6 +14,8 @@ interface Props {
 
 export default function MainMenu({ className, hideCart = false }: Props) {
   const { itemCount, openCart } = useCart()
+  const { failover } = useSiteConfig()
+  const commerceDisabled = Boolean(failover?.commerceDisabled)
 
   return (
     <div id="main-menu" className={cn(className, 'flex me-3 me-md-0 ms-md-3 gender-toggler flex-row-reverse')}>
@@ -30,7 +33,7 @@ export default function MainMenu({ className, hideCart = false }: Props) {
       >
         <FontAwesomeIcon icon={faVenus} />
       </Link>
-      {!hideCart && itemCount > 0 && (
+      {!hideCart && !commerceDisabled && itemCount > 0 && (
         <button
           type="button"
           onClick={openCart}

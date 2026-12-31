@@ -10,7 +10,11 @@ export async function POST(req: NextRequest) {
       password?: string
     }
 
-    const result = await wpCommerceFetch<{ user?: AuthUser; message?: string }>('/auth/login', {
+    const result = await wpCommerceFetch<{
+      user?: AuthUser
+      wpSsoUrl?: string | null
+      message?: string
+    }>('/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -27,7 +31,14 @@ export async function POST(req: NextRequest) {
     }
 
     const user = result.data.user
-    const res = NextResponse.json({ user, needsPasswordSetup: false }, { status: 200 })
+    const res = NextResponse.json(
+      {
+        user,
+        wpSsoUrl: result.data.wpSsoUrl ?? null,
+        needsPasswordSetup: false,
+      },
+      { status: 200 }
+    )
     setSessionCookie(
       res,
       { uid: user.id, email: user.email, needsPasswordSetup: false },
