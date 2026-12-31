@@ -273,16 +273,16 @@ export default function AuthDrawer() {
                 <form onSubmit={handleLogin} className="space-y-4">
                   <div>
                     <label htmlFor="auth-login-email" className="mb-1.5 block text-xs font-medium">
-                      Correo electrónico
+                      Correo electrónico o usuario
                     </label>
                     <input
                       id="auth-login-email"
-                      type="email"
+                      type="text"
                       required
-                      autoComplete="email"
+                      autoComplete="username"
                       value={emailValue}
                       onChange={(e) => setEmailDraft(e.target.value)}
-                      placeholder="tu@correo.com"
+                      placeholder="tu@correo.com o usuario"
                       className="w-full rounded-lg border border-white/20 bg-black/25 px-3.5 py-2.5 text-sm text-white placeholder:text-white/45 focus:border-(--brand-form-focus) focus:outline-none"
                     />
                   </div>

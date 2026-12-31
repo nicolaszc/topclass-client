@@ -24,6 +24,15 @@ export async function POST(req: NextRequest) {
     })
 
     if (!result.ok || !result.data?.user) {
+      if (result.status >= 500) {
+        return NextResponse.json(
+          {
+            message:
+              'Error interno del servidor de autenticación (HTTP 500). Revisa wp-config.php o el log de PHP.',
+          },
+          { status: result.status }
+        )
+      }
       return NextResponse.json(
         result.data ?? { message: 'Correo o contraseña incorrectos.' },
         { status: result.status || 401 }
