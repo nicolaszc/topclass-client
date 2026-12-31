@@ -13,9 +13,14 @@ import { useRouter, usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import type { Provider } from '@/interfaces/provider'
 import type { CategoryFacet } from '@/lib/searchFilters'
-import { normalizeSearchText } from '@/lib/searchFilters'
+import { formatActiveSearchContext, normalizeSearchText } from '@/lib/searchFilters'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCircleArrowDown, faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
+import {
+  faCircleArrowDown,
+  faMagnifyingGlass,
+  faSliders,
+  faXmark,
+} from '@fortawesome/free-solid-svg-icons'
 import { useUI } from '@/context/UIContext'
 import { useSearch } from '@/context/SearchContext'
 
@@ -23,6 +28,9 @@ interface Props {
   variant?: 'header' | 'mobile' | 'floating'
   className?: string
   ProvidersSearch?: React.ReactNode
+  filtersOpen?: boolean
+  onToggleFilters?: () => void
+  onCloseFilters?: () => void
 }
 
 type PredictiveSuggestions = {
@@ -83,7 +91,7 @@ type SuggestionsContentProps = {
   totalLocations: number
   totalProviders: number
   suggestions: PredictiveSuggestions
-  onPickCategory: (slug: string) => void
+  onPickCategory: (cat: CategoryFacet) => void
   onPickLocation: (l: string) => void
   onPickProvider: (slug: string) => void
   onSubmit: () => void
@@ -108,7 +116,7 @@ const SuggestionsContent = React.memo(function SuggestionsContent({
     <div
       className={cn(
         'theme-search-shadow md:flex md:justify-center md:py-2 md:px-10',
-        isMobile && 'text-white bg-(--brand-cta)/10 backdrop-blur'
+        isMobile && 'text-white'
       )}
     >
       {/* Categorías */}
@@ -125,7 +133,7 @@ const SuggestionsContent = React.memo(function SuggestionsContent({
           {suggestions.categories.map((cat) => (
             <div
               key={cat.slug}
-              onClick={() => onPickCategory(cat.slug)}
+              onClick={() => onPickCategory(cat)}
               className="px-6 py-2 cursor-pointer md:hover:bg-(--brand-bg-light-deep)/10 md:dark:hover:bg-white/10 flex items-center justify-between gap-4"
             >
               <span>{cat.label}</span>
@@ -192,18 +200,33 @@ const SuggestionsContent = React.memo(function SuggestionsContent({
 })
 
 const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
-  ({ variant = 'header', className }, ref) => {
+  (
+    {
+      variant = 'header',
+      className,
+      filtersOpen = false,
+      onToggleFilters,
+      onCloseFilters,
+    },
+    ref
+  ) => {
     const router = useRouter()
     const pathname = usePathname()
     const [term, setTerm] = useState('')
     const [query, setQuery] = useState('')
+    const [suggestionsDismissed, setSuggestionsDismissed] = useState(false)
     const { state, actions } = useUI()
     const {
       providers,
+      filters,
       facets,
+      hasActiveFilters,
+      hasFacetFilters,
       setQuery: applySearchQuery,
+      clearQuery,
       toggleCategory,
       toggleLocation,
+      navigateToSearch,
     } = useSearch()
     const isMobile = state.isMobile
 
@@ -211,9 +234,14 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
 
     const containerStyles = {
       header: 'hidden md:flex justify-center items-center text-sm',
-      mobile: 'flex w-full max-w-full min-w-0',
+      mobile: 'flex w-full max-w-full min-w-0 items-center',
       floating: 'flex w-full items-center',
     }
+
+    const activeSearchContext = useMemo(
+      () => formatActiveSearchContext(filters.q, facets),
+      [filters.q, facets]
+    )
 
     useEffect(() => {
       const id = window.setTimeout(() => setQuery(term), 120)
@@ -269,14 +297,17 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
     const totalProviders = suggestions.providers.length
     const totalResults = totalCategories + totalLocations + totalProviders
     const hasResults = totalResults > 0
+    const showSuggestions =
+      hasResults && !suggestionsDismissed && !(isMobile && filtersOpen)
 
     const isHeaderVariant = variant === 'header'
+    const isMobileVariant = variant === 'mobile'
     const { setSearchResultsOpen } = actions
 
     useEffect(() => {
       if (!isHeaderVariant || isMobile) return
-      setSearchResultsOpen(hasResults)
-    }, [isHeaderVariant, isMobile, hasResults, setSearchResultsOpen])
+      setSearchResultsOpen(showSuggestions)
+    }, [isHeaderVariant, isMobile, showSuggestions, setSearchResultsOpen])
 
     useEffect(() => {
       if (!isHeaderVariant) return
@@ -286,6 +317,7 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
     const clearTerm = useCallback(() => {
       setTerm('')
       setQuery('')
+      setSuggestionsDismissed(false)
       setSearchResultsOpen(false)
       actions.requestMobileSearch('close')
     }, [actions, setSearchResultsOpen])
@@ -293,6 +325,9 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
     const handleSearch = () => {
       const clean = term.trim()
       if (!clean) {
+        if (hasActiveFilters) {
+          navigateToSearch()
+        }
         clearTerm()
         return
       }
@@ -314,22 +349,34 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
     }, [pathname, clearTerm])
 
     const vh = state.vvh ?? state.viewport.height
-    const listRef = useIOSBoundaryScrollLock(state.mobileSearchOpen)
+    const listRef = useIOSBoundaryScrollLock(state.mobileSearchOpen && !filtersOpen)
 
     const onPickCategory = useCallback(
-      (slug: string) => {
-        toggleCategory(slug, { navigate: true })
+      (cat: CategoryFacet) => {
+        if (isMobileVariant) {
+          setTerm(cat.label)
+          setQuery(cat.label)
+          setSuggestionsDismissed(true)
+          return
+        }
+        toggleCategory(cat.slug, { navigate: true })
         clearTerm()
       },
-      [toggleCategory, clearTerm]
+      [isMobileVariant, toggleCategory, clearTerm]
     )
 
     const onPickLocation = useCallback(
       (loc: string) => {
+        if (isMobileVariant) {
+          setTerm(loc)
+          setQuery(loc)
+          setSuggestionsDismissed(true)
+          return
+        }
         toggleLocation(loc, { navigate: true })
         clearTerm()
       },
-      [toggleLocation, clearTerm]
+      [isMobileVariant, toggleLocation, clearTerm]
     )
 
     const onPickProvider = useCallback(
@@ -339,6 +386,26 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
       },
       [router, clearTerm]
     )
+
+    const inputPlaceholder = activeSearchContext
+      ? activeSearchContext.full
+      : '¿Qué modelo buscas?'
+
+    const showDesktopClearQuery =
+      !isMobile && !term && Boolean(activeSearchContext)
+
+    const showMobileActiveTerm = Boolean(
+      isMobile && state.mobileSearchOpen && !filtersOpen && activeSearchContext
+    )
+    const showMobileReactivateHint = Boolean(
+      isMobile &&
+        state.mobileSearchOpen &&
+        !filtersOpen &&
+        state.autoSearchSuppressed &&
+        showSuggestions
+    )
+    const hasMobileBoxContent =
+      showSuggestions || showMobileActiveTerm || showMobileReactivateHint
 
     return (
       <>
@@ -352,7 +419,12 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
           onClick={(e) => e.stopPropagation()}
           onPointerDown={(e) => e.stopPropagation()}
         >
-          <div className="relative basis-2/3">
+          <div
+            className={cn(
+              'relative',
+              isMobileVariant ? 'flex-1 min-w-0' : 'basis-2/3'
+            )}
+          >
             <input
               ref={inputRef}
               type="text"
@@ -365,14 +437,38 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
               spellCheck={false}
               data-lpignore="true"
               data-form-type="other"
-              onChange={(e) => setTerm(e.target.value)}
+              onChange={(e) => {
+                const val = e.target.value
+                setTerm(val)
+                setSuggestionsDismissed(false)
+                if (isMobileVariant && val.length > 0 && filtersOpen) {
+                  onCloseFilters?.()
+                }
+              }}
               onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-              placeholder="¿Qué modelo buscas?"
+              placeholder={inputPlaceholder}
               className={cn(
-                'input rounded-r-none search-input text-[16px] placeholder:text-sm pt-2 pb-2.25 md:text-sm md:py-2 h-10 md:h-auto'
+                'input rounded-r-none search-input text-[16px] placeholder:text-sm pt-2 pb-2.25 md:text-sm md:py-2 h-10 md:h-auto',
+                activeSearchContext && 'placeholder:text-(--brand-cta) placeholder:font-medium',
+                showDesktopClearQuery && 'pr-8'
               )}
               onPointerDownCapture={(e) => e.stopPropagation()}
             />
+
+            {showDesktopClearQuery && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  clearQuery({ navigate: true })
+                }}
+                aria-label="Borrar término de búsqueda"
+                title="Borrar término de búsqueda"
+                className="absolute right-2 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-full text-(--brand-text-dark)/60 hover:text-(--brand-cta) hover:bg-black/5 transition cursor-pointer"
+              >
+                <FontAwesomeIcon icon={faXmark} className="text-xs" />
+              </button>
+            )}
 
             {isMobile && (
               <button
@@ -395,29 +491,56 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
             onClick={handleSearch}
             aria-label="Buscar"
             className={cn(
-              'px-6 py-2 cta-bg rounded-r-full rounded-l-none basis-1/3 cursor-pointer'
+              'py-2 cta-bg rounded-r-full rounded-l-none cursor-pointer flex items-center justify-center',
+              isMobileVariant ? 'px-4 shrink-0 h-10' : 'px-6 basis-1/3'
             )}
           >
-            {!isMobile && <FontAwesomeIcon icon={faMagnifyingGlass} />}
-            {isMobile && <span>Buscar</span>}
+            <FontAwesomeIcon icon={faMagnifyingGlass} />
           </button>
+
+          {isMobileVariant && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                if (!filtersOpen) {
+                  setSuggestionsDismissed(true)
+                }
+                onToggleFilters?.()
+              }}
+              aria-label={filtersOpen ? 'Cerrar filtros' : 'Abrir filtros'}
+              aria-pressed={filtersOpen}
+              className={cn(
+                'relative ms-2.5 flex h-10 w-9 shrink-0 items-center justify-center text-lg transition-colors cursor-pointer',
+                filtersOpen || hasFacetFilters
+                  ? 'text-(--brand-cta)'
+                  : 'text-(--brand-cta)/75 dark:text-white/80'
+              )}
+            >
+              <FontAwesomeIcon icon={faSliders} />
+              {hasFacetFilters && (
+                <span className="absolute top-1.5 right-1 h-2 w-2 rounded-full bg-(--brand-cta) ring-2 ring-(--brand-bg-light) dark:ring-(--brand-surface-dark)" />
+              )}
+            </button>
+          )}
 
           <div
             className={cn(
               'search-results-box absolute left-0 z-3 md:pb-0 w-full',
               'top-full md:rounded-b-lg',
               totalResults === 1 && 'to-300%',
-              hasResults && 'pb-10',
+              showSuggestions && 'pb-10',
+              isMobile && !hasMobileBoxContent && 'pointer-events-none',
               variant === 'header' &&
                 'bg-linear-to-b gradient via-none left-1/2 -translate-x-1/2 transition-all duration-300 w-auto'
             )}
             style={{
-              height: hasResults && vh && isMobile ? `${vh}px` : undefined,
+              height: showSuggestions && vh && isMobile ? `${vh}px` : undefined,
             }}
             ref={listRef}
           >
             <SuggestionsContent
-              hasResults={hasResults}
+              hasResults={showSuggestions}
               totalLocations={totalLocations}
               totalProviders={totalProviders}
               suggestions={suggestions}
@@ -427,7 +550,30 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
               onSubmit={handleSearch}
             />
 
-            {isMobile && state.mobileSearchOpen && state.autoSearchSuppressed && hasResults && (
+            {showMobileActiveTerm && activeSearchContext && (
+              <div className="px-6 py-4 flex items-center justify-between gap-3 text-sm text-white border-t border-white/15">
+                <div className="min-w-0 truncate">
+                  <span className="text-white/65">Término en búsqueda: </span>
+                  <span className="font-medium text-white">
+                    {activeSearchContext.full}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    clearQuery({ navigate: true })
+                  }}
+                  aria-label="Borrar término de búsqueda"
+                  className="inline-flex items-center gap-1.5 shrink-0 rounded-full bg-white/12 px-3 py-1 text-xs text-white hover:bg-white/22 transition cursor-pointer"
+                >
+                  <FontAwesomeIcon icon={faXmark} className="text-[11px]" />
+                  <span>Borrar</span>
+                </button>
+              </div>
+            )}
+
+            {showMobileReactivateHint && (
               <p className="text-sm text-center text-white py-6">
                 ¿Quieres reactivar el hint de búsqueda? →{' '}
                 <button
@@ -444,7 +590,7 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
             )}
           </div>
         </div>
-        {!isMobile && hasResults && (
+        {!isMobile && showSuggestions && (
           <div className={cn('search-overlay z-20')} onClick={clearTerm}>
             <div className="overlay-bg"></div>
           </div>

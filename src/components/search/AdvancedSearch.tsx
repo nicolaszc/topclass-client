@@ -1,10 +1,11 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { cn } from '@/lib/utils'
 import type { ProvidersSearchHandle } from '@/components/search/ProvidersSearch'
 import { useUI } from '@/context/UIContext'
 import { useSearch } from '@/context/SearchContext'
+import { formatActiveSearchContext } from '@/lib/searchFilters'
 import ProviderCategories from '@/components/showcase/ProviderCategories'
 import PriceRangeSlider from '@/components/search/PriceRangeSlider'
 import SectionTitle from '@/components/ui/SectionTitle'
@@ -21,13 +22,20 @@ export default function AdvancedSearch({ className }: Props) {
     facets,
     filters,
     filteredProviders,
-    hasActiveFilters,
+    hasFacetFilters,
+    clearQuery,
     toggleLocation,
     setPriceRange,
-    resetFilters,
+    clearFacets,
   } = useSearch()
   const searchRef = useRef<ProvidersSearchHandle>(null)
   const panelRef = useRef<HTMLDivElement>(null)
+
+  const activeSearchContext = useMemo(
+    () => formatActiveSearchContext(filters.q, facets),
+    [filters.q, facets]
+  )
+  const hasActiveQuery = Boolean(activeSearchContext)
 
   useEffect(() => {
     if (state.isMobile) return
@@ -51,7 +59,7 @@ export default function AdvancedSearch({ className }: Props) {
       window.removeEventListener('resize', measure)
       actions.setAdvancedSearchHeight(0)
     }
-  }, [state.isMobile, actions, facets.categories.length, facets.locations.length])
+  }, [state.isMobile, actions, facets.categories.length, facets.locations.length, hasActiveQuery])
 
   // Solo desktop
   if (state.isMobile) return null
@@ -90,6 +98,26 @@ export default function AdvancedSearch({ className }: Props) {
         </button>
 
         <section className="advanced-search relative z-1 mx-auto max-w-7xl px-6">
+          {activeSearchContext && (
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/15 text-sm text-white">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="text-white/70">Término en búsqueda:</span>
+                <span className="font-medium text-white truncate">
+                  {activeSearchContext.full}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => clearQuery({ navigate: true })}
+                aria-label="Borrar término de búsqueda"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1 text-xs text-white hover:bg-white/22 transition cursor-pointer"
+              >
+                <FontAwesomeIcon icon={faXmark} className="text-[10px]" />
+                <span>Borrar búsqueda</span>
+              </button>
+            </div>
+          )}
+
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
             {/* Categorías (desde WP Admin) */}
             <div className="md:col-span-4 flex flex-col items-start">
@@ -148,10 +176,10 @@ export default function AdvancedSearch({ className }: Props) {
                   {filteredProviders.length === 1 ? 'modelo coincide' : 'modelos coinciden'}
                 </span>
 
-                {hasActiveFilters && (
+                {hasFacetFilters && (
                   <button
                     type="button"
-                    onClick={() => resetFilters({ navigate: true })}
+                    onClick={() => clearFacets({ navigate: true })}
                     className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1.5 text-white hover:bg-white/22 transition cursor-pointer"
                   >
                     <FontAwesomeIcon icon={faRotateLeft} className="text-[10px]" />
