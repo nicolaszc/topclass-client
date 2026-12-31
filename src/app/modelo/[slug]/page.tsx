@@ -8,7 +8,9 @@ import {
   fetchProvidersSummary,
   fetchSiteConfig,
   isSlugHidden,
+  resolveSiteOrigin,
 } from '@/lib/api'
+import { buildProfileJsonLd, buildProfileMetadata } from '@/lib/seo'
 
 interface Props {
   params: Promise<{
@@ -16,56 +18,30 @@ interface Props {
   }>
 }
 
-function stripHtml(html: string): string {
-  return html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const [siteConfig, provider] = await Promise.all([
+  const [origin, siteConfig, provider] = await Promise.all([
+    resolveSiteOrigin(),
     fetchSiteConfig(),
     fetchProviderBySlug(slug),
   ])
 
   if (isSlugHidden(slug, siteConfig.visibility.hiddenSlugs) || !provider) {
-    return { title: 'Perfil no encontrado – TopClass' }
+    return {
+      title: 'Perfil no encontrado',
+      robots: { index: false, follow: false },
+    }
   }
 
-  const plainDesc = stripHtml(provider.description || '').slice(0, 160)
-  const title = `${provider.name} – TopClass`
-  const description = plainDesc || `Conoce a ${provider.name} en ${provider.location}.`
-  const ogImageUrl = `/api/og?type=profile&slug=${encodeURIComponent(provider.slug)}`
-
-  return {
-    title,
-    description,
-    openGraph: {
-      type: 'profile',
-      locale: 'es_CL',
-      url: `/modelo/${provider.slug}`,
-      title,
-      description,
-      images: [
-        {
-          url: ogImageUrl,
-          width: 1200,
-          height: 630,
-          alt: provider.name,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [ogImageUrl],
-    },
-  }
+  return buildProfileMetadata(origin, siteConfig, provider)
 }
 
 export default async function ProviderPage({ params }: Props) {
   const { slug } = await params
-  const siteConfig = await fetchSiteConfig()
+  const [origin, siteConfig] = await Promise.all([
+    resolveSiteOrigin(),
+    fetchSiteConfig(),
+  ])
   const hiddenSlugs = siteConfig.visibility.hiddenSlugs
 
   if (isSlugHidden(slug, hiddenSlugs)) {
@@ -91,13 +67,20 @@ export default async function ProviderPage({ params }: Props) {
   const relatedProviders = [...featured, ...nonFeatured].slice(0, 7)
 
   const media = mediaPayload?.media ?? { public: [], private: [] }
+  const jsonLd = buildProfileJsonLd(origin, siteConfig, provider)
 
   return (
-    <ProviderProfile
-      provider={provider}
-      media={media}
-      relatedProviders={relatedProviders}
-      initialComments={initialComments}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <ProviderProfile
+        provider={provider}
+        media={media}
+        relatedProviders={relatedProviders}
+        initialComments={initialComments}
+      />
+    </>
   )
 }

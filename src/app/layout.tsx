@@ -17,6 +17,7 @@ import {
   isSlugHidden,
   resolveSiteOrigin,
 } from '@/lib/api'
+import { buildHomeMetadata, buildWebsiteJsonLd } from '@/lib/seo'
 import { config } from '@fortawesome/fontawesome-svg-core'
 
 import '@fortawesome/fontawesome-svg-core/styles.css'
@@ -28,50 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
     resolveSiteOrigin(),
     fetchSiteConfig(),
   ])
-  const siteTitle = `${siteConfig.branding.brandText} ${siteConfig.branding.subBrandText} – Adult Entertainment Network`.trim()
-  const description =
-    'Escorts y venta de contenido Trans en Chile: anuncios de chicas trans con fotos, videos exclusivos y los servicios de cada anunciante. Encuentra tu cita en TopClassClub.'
-  const ogImageUrl = '/api/og?type=home'
-
-  return {
-    metadataBase: new URL(origin),
-    title: siteTitle,
-    description,
-    icons: {
-      icon: [
-        {
-          url: '/icon-light.svg',
-          media: '(prefers-color-scheme: light)',
-        },
-        {
-          url: '/icon-dark.svg',
-          media: '(prefers-color-scheme: dark)',
-        },
-      ],
-    },
-    openGraph: {
-      type: 'website',
-      locale: 'es_CL',
-      url: origin,
-      siteName: `${siteConfig.branding.brandText} ${siteConfig.branding.subBrandText}`.trim(),
-      title: siteTitle,
-      description,
-      images: [
-        {
-          url: ogImageUrl,
-          width: 1200,
-          height: 630,
-          alt: siteTitle,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: siteTitle,
-      description,
-      images: [ogImageUrl],
-    },
-  }
+  return buildHomeMetadata(origin, siteConfig)
 }
 
 export const viewport: Viewport = {
@@ -85,7 +43,8 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  const [siteConfig, providersRaw] = await Promise.all([
+  const [origin, siteConfig, providersRaw] = await Promise.all([
+    resolveSiteOrigin(),
     fetchSiteConfig(),
     fetchProvidersSummary(),
   ])
@@ -96,6 +55,7 @@ export default async function RootLayout({
 
   const htmlFontClasses = getHtmlFontClasses(siteConfig.typography)
   const themeCss = buildThemeCss(siteConfig.theme, siteConfig.typography)
+  const jsonLd = buildWebsiteJsonLd(origin, siteConfig)
 
   return (
     <html lang="es" className={htmlFontClasses}>
@@ -110,6 +70,10 @@ export default async function RootLayout({
             dangerouslySetInnerHTML={{ __html: siteConfig.customCss }}
           />
         ) : null}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
       <body className="font-sans min-h-screen flex flex-col relative">
         <SiteConfigProvider config={siteConfig}>

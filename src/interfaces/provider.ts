@@ -53,4 +53,6 @@ export interface Provider {
   rank?: 0 | 1 | 2 | 3
   description: string
   profile?: ProviderProfile
+  seoTitle?: string | null
+  seoDescription?: string | null
 }

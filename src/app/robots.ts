@@ -1,6 +1,21 @@
 import type { MetadataRoute } from 'next'
+import { resolveSiteOrigin } from '@/lib/api'
+import { isDevOrigin } from '@/lib/seo'
 
-export default function robots(): MetadataRoute.Robots {
+export const dynamic = 'force-dynamic'
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const origin = await resolveSiteOrigin()
+
+  if (isDevOrigin(origin)) {
+    return {
+      rules: {
+        userAgent: '*',
+        disallow: '/',
+      },
+    }
+  }
+
   return {
     rules: {
       userAgent: '*',
@@ -10,6 +25,8 @@ export default function robots(): MetadataRoute.Robots {
         '/auth',
         '/checkout',
         '/confirmar-servicio',
+        '/activar-perfil',
+        '/campana-optin',
         '/gracias',
         '/pendiente',
         '/error',
@@ -18,10 +35,11 @@ export default function robots(): MetadataRoute.Robots {
         '/api/mercadopago',
         '/api/checkout',
         '/api/service-confirm',
+        '/api/campaigns',
         '/api/auth',
         '/api/stream',
       ],
     },
-    sitemap: 'https://topclassclub.com/sitemap.xml',
+    sitemap: `${origin}/sitemap.xml`,
   }
 }

@@ -120,6 +120,14 @@ export interface SiteVisibilityConfig {
   hiddenSlugs: string[]
 }
 
+export interface SiteSeoConfig {
+  homeTitle: string
+  homeDescription: string
+  profileTitleTemplate: string
+  profileDescriptionTemplate: string
+  keywords: string
+}
+
 export interface SiteConfig {
   site: SiteMetaConfig
   branding: SiteBrandingConfig
@@ -132,6 +140,7 @@ export interface SiteConfig {
   customJs: string
   integrations: SiteIntegrationsConfig
   visibility: SiteVisibilityConfig
+  seo: SiteSeoConfig
 }
 
 /** @deprecated Use SiteConfig instead */
@@ -214,6 +223,15 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     hiddenSlugs: Array.isArray(defaultThemeJson.visibility?.hiddenSlugs)
       ? defaultThemeJson.visibility.hiddenSlugs
       : [],
+  },
+  seo: {
+    homeTitle: '{{marca}} {{submarca}} – Adult Entertainment Network',
+    homeDescription:
+      'Explora perfiles verificados, fotos, videos exclusivos y servicios en {{marca}} {{submarca}}.',
+    profileTitleTemplate: '{{nombre}} en {{comuna}} – {{marca}} {{submarca}}',
+    profileDescriptionTemplate:
+      'Conoce a {{nombre}} en {{comuna}}. Fotos, videos exclusivos y servicios en {{marca}} {{submarca}}.',
+    keywords: '',
   },
 }
 
@@ -406,6 +424,10 @@ export function mergeSiteConfig(remote?: unknown): SiteConfig {
     data.visibility && typeof data.visibility === 'object'
       ? (data.visibility as Record<string, unknown>)
       : {}
+  const remoteSeo =
+    data.seo && typeof data.seo === 'object'
+      ? (data.seo as Record<string, unknown>)
+      : {}
 
   const enabledFonts = Array.isArray(remoteTypo.enabled)
     ? remoteTypo.enabled.filter(isFontKey).slice(0, 3)
@@ -507,6 +529,29 @@ export function mergeSiteConfig(remote?: unknown): SiteConfig {
     },
     visibility: {
       hiddenSlugs: sanitizeHiddenSlugs(remoteVisibility.hiddenSlugs),
+    },
+    seo: {
+      homeTitle:
+        typeof remoteSeo.homeTitle === 'string' && remoteSeo.homeTitle.trim() !== ''
+          ? remoteSeo.homeTitle.trim()
+          : DEFAULT_SITE_CONFIG.seo.homeTitle,
+      homeDescription:
+        typeof remoteSeo.homeDescription === 'string' &&
+        remoteSeo.homeDescription.trim() !== ''
+          ? remoteSeo.homeDescription.trim()
+          : DEFAULT_SITE_CONFIG.seo.homeDescription,
+      profileTitleTemplate:
+        typeof remoteSeo.profileTitleTemplate === 'string' &&
+        remoteSeo.profileTitleTemplate.trim() !== ''
+          ? remoteSeo.profileTitleTemplate.trim()
+          : DEFAULT_SITE_CONFIG.seo.profileTitleTemplate,
+      profileDescriptionTemplate:
+        typeof remoteSeo.profileDescriptionTemplate === 'string' &&
+        remoteSeo.profileDescriptionTemplate.trim() !== ''
+          ? remoteSeo.profileDescriptionTemplate.trim()
+          : DEFAULT_SITE_CONFIG.seo.profileDescriptionTemplate,
+      keywords:
+        typeof remoteSeo.keywords === 'string' ? remoteSeo.keywords.trim() : '',
     },
   }
 }
