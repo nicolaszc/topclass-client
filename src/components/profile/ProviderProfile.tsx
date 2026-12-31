@@ -218,7 +218,7 @@ export default function ProviderProfile({
 
   return (
     <>
-      <section className={cn('mx-auto max-w-7xl px-4 md:px-6 relative z-1', `profile-${provider.slug}`)}>
+      <section className={cn('mx-auto max-w-7xl px-3 md:px-0 relative z-1 mt-6', `profile-${provider.slug}`)}>
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start pt-12">
           {/* ----- Left Sticky Column: Identity, CTAs, Details, Bio & Map ----- */}
           <div ref={infoRef} className="md:col-span-5 md:sticky space-y-12">
@@ -369,7 +369,7 @@ export default function ProviderProfile({
             {/* Sobre mí */}
             {description && (
               <div
-                className="space-y-4 leading-relaxed text-white"
+                className="space-y-4 leading-6 text-sm text-white [&_p]:mb-5"
                 dangerouslySetInnerHTML={{ __html: description }}
               />
             )}
@@ -403,7 +403,7 @@ export default function ProviderProfile({
         </div>
       </section>
 
-      <section id="comments" className="mx-auto max-w-7xl px-4 md:px-6 relative z-1 pt-12">
+      <section id="comments" className="mx-auto max-w-7xl px-3 md:px-0 relative z-1 pt-12 mt-6">
         <ProviderComments
           providerSlug={slug}
           providerName={name}

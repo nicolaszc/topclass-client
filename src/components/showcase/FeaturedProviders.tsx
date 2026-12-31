@@ -101,7 +101,7 @@ export default function FeaturedProviders({
 
   return (
     <>
-      <div className={cn(context === 'section' ? 'mx-auto max-w-7xl pt-10 px-3 md:px-6 overflow-x-auto scrollbar-hide' : '')}>
+      <div className={cn(context === 'section' ? 'mx-auto max-w-7xl pt-10 px-3 md:px-0 overflow-x-auto scrollbar-hide' : '')}>
         <div className="overflow-x-visible snap-x snap-mandatory">
           <AnimatePresence mode="wait">
             <motion.div

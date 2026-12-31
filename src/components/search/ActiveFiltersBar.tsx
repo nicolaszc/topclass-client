@@ -38,10 +38,11 @@ export default function ActiveFiltersBar({
     filters.maxPrice < facets.priceBounds.max
 
   return (
-    <div className="mb-5 flex w-full flex-wrap items-center justify-between gap-3 rounded-md bg-(--brand-glass-bg) glass-blur px-4 py-3 text-xs text-white">
+    <div className="mb-5 flex w-full flex-wrap items-center justify-between gap-3 rounded-md py-3 text-xs text-white">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium text-white/80">
-          {resultCount} {resultCount === 1 ? 'resultado' : 'resultados'}
+          {/* {resultCount} {resultCount === 1 ? 'resultado' : 'resultados'} */}
+          Filros aplicados:
         </span>
 
         {filters.q && (

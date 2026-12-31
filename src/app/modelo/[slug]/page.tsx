@@ -88,7 +88,7 @@ export default async function ProviderPage({ params }: Props) {
   )
   const featured = others.filter((p) => p.featured)
   const nonFeatured = others.filter((p) => !p.featured)
-  const relatedProviders = [...featured, ...nonFeatured].slice(0, 6)
+  const relatedProviders = [...featured, ...nonFeatured].slice(0, 7)
 
   const media = mediaPayload?.media ?? { public: [], private: [] }
 

@@ -119,7 +119,7 @@ export default function ProfileStickyBar({ data, isMobile }: Props) {
       )}
     >
       <div className={cn(!data.visible && 'overflow-hidden')}>
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-2.5">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 py-2.5">
           <div className="flex min-w-0 items-center gap-4">
             <span className="truncate text-lg md:text-xl font-semibold text-white leading-none">
               {data.name}

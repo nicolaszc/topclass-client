@@ -53,7 +53,7 @@ export default function ProvidersGrid({
   const hasMore = remaining > 1
 
   return (
-    <div className="mx-auto max-w-7xl px-3 md:px-6 pt-8 pb-16 flex flex-wrap">
+    <div className="mx-auto max-w-7xl px-3 md:px-0 pt-8 pb-16 flex flex-wrap">
       {title && (
         <SectionTitle
           className=""

@@ -36,7 +36,7 @@ export default function SearchResultsView({
   const heading = hasActiveFilters
     ? filters.q
       ? `Resultados para "${filters.q}"`
-      : 'Resultados filtrados'
+      : 'Resultados'
     : 'Todas las modelos'
 
   return (

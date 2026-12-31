@@ -108,7 +108,7 @@ export default function Footer({ minimal = false }: FooterProps) {
           </div>  
 
           <Link href="/">
-              <Logo className='scale-80 mb-8'/>
+              <Logo className='scale-90 mb-8'/>
           </Link>
 
           <FooterQr />
