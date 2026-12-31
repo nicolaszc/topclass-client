@@ -328,7 +328,7 @@ export default function MobileSearch({ className }: Props) {
                 )
                 }}
                 className={cn(
-                  "flex items-center justify-center absolute z-60 w-9 h-13 -top-6.5 end-0",
+                  "flex items-center justify-center absolute z-60 w-9 h-13 -top-6.5 inset-e-0",
                   peek ? "opacity-100 delay-100 duration-400" : "opacity-0 delay-100 duration-400 pointer-events-none"         
                 )}
                 aria-label="Dismiss hint"

@@ -86,7 +86,7 @@ export default function AdvancedSearch({ className }: Props) {
             actions.requestMobileSearch('close')
             searchRef.current?.clear()
           }}
-          className="flex items-center justify-center absolute z-60 w-9 h-13 -top-6.5 end-0 cursor-pointer"
+          className="flex items-center justify-center absolute z-60 w-9 h-13 -top-6.5 inset-e-0 cursor-pointer"
           aria-label="Cerrar filtros"
         >
           <div className="btn-close rounded-full w-6.5! h-6.5! overflow-hidden relative">
