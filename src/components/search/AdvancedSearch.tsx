@@ -110,7 +110,7 @@ export default function AdvancedSearch({ className }: Props) {
                 type="button"
                 onClick={() => clearQuery({ navigate: true })}
                 aria-label="Borrar término de búsqueda"
-                className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1 text-xs text-white hover:bg-white/22 transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-(--brand-glass-active-bg) hover:bg-(--brand-glass-hover-bg) px-3 py-1 text-xs text-white transition cursor-pointer"
               >
                 <FontAwesomeIcon icon={faXmark} className="text-[10px]" />
                 <span>Borrar búsqueda</span>
@@ -180,7 +180,7 @@ export default function AdvancedSearch({ className }: Props) {
                   <button
                     type="button"
                     onClick={() => clearFacets({ navigate: true })}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1.5 text-white hover:bg-white/22 transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-(--brand-glass-active-bg) hover:bg-(--brand-glass-hover-bg) px-3 py-1.5 text-white transition cursor-pointer"
                   >
                     <FontAwesomeIcon icon={faRotateLeft} className="text-[10px]" />
                     <span>Limpiar filtros</span>

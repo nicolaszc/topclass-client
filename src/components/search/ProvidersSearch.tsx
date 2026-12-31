@@ -514,15 +514,13 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
               aria-label={filtersOpen ? 'Cerrar filtros' : 'Abrir filtros'}
               aria-pressed={filtersOpen}
               className={cn(
-                'relative ms-2.5 flex h-10 w-9 shrink-0 items-center justify-center text-lg transition-colors cursor-pointer',
-                filtersOpen || hasFacetFilters
-                  ? 'text-(--brand-cta)'
-                  : 'text-(--brand-cta)/75 dark:text-white/80'
+                'relative ms-2.5 flex h-10 w-9 shrink-0 items-center justify-center text-[22px] text-white transition-opacity cursor-pointer',
+                filtersOpen ? 'opacity-100' : 'opacity-90 hover:opacity-100'
               )}
             >
               <FontAwesomeIcon icon={faSliders} />
               {hasFacetFilters && (
-                <span className="absolute top-1.5 right-1 h-2 w-2 rounded-full bg-(--brand-cta) ring-2 ring-(--brand-bg-light) dark:ring-(--brand-surface-dark)" />
+                <span className="absolute top-1 right-0.5 h-2 w-2 rounded-full bg-(--brand-cta) ring-2 ring-white/80" />
               )}
             </button>
           )}
@@ -571,7 +569,7 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
                         e.stopPropagation()
                         clearQuery({ navigate: true })
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-white hover:bg-white/25 transition cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-(--brand-glass-active-bg) hover:bg-(--brand-glass-hover-bg) px-3 py-1 text-white transition cursor-pointer"
                     >
                       <span>{activeSearchContext.full}</span>
                       <FontAwesomeIcon icon={faXmark} className="text-[10px] opacity-80" />
@@ -615,7 +613,7 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
                         e.stopPropagation()
                         setPriceRange(null, null, { navigate: pathname === '/search' })
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-white hover:bg-white/25 transition cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-(--brand-glass-active-bg) hover:bg-(--brand-glass-hover-bg) px-3 py-1 text-white transition cursor-pointer"
                     >
                       <span>
                         Precio: ${formatPrice(filters.minPrice ?? facets.priceBounds.min)} – $

@@ -52,11 +52,11 @@ export default function PriceRangeSlider({
   return (
     <div className="w-full space-y-3">
       <div className="flex items-center justify-between text-xs text-white/85">
-        <span className="rounded-md bg-white/10 px-2 py-1 font-medium tabular-nums">
+        <span className="rounded-md bg-(--brand-glass-active-bg) px-2 py-1 font-medium tabular-nums">
           ${formatPrice(localMin)}
         </span>
         <span className="text-white/40">—</span>
-        <span className="rounded-md bg-white/10 px-2 py-1 font-medium tabular-nums">
+        <span className="rounded-md bg-(--brand-glass-active-bg) px-2 py-1 font-medium tabular-nums">
           ${formatPrice(localMax)}
         </span>
       </div>

@@ -197,7 +197,7 @@ export default function MobileSearch({ className }: Props) {
                     type="button"
                     onClick={() => clearQuery({ navigate: true })}
                     aria-label="Borrar término de búsqueda"
-                    className="inline-flex items-center gap-1 shrink-0 rounded-full bg-white/12 px-2.5 py-1 text-[11px] text-white hover:bg-white/22 transition cursor-pointer"
+                    className="inline-flex items-center gap-1 shrink-0 rounded-full bg-(--brand-glass-active-bg) hover:bg-(--brand-glass-hover-bg) px-2.5 py-1 text-[11px] text-white transition cursor-pointer"
                   >
                     <FontAwesomeIcon icon={faXmark} className="text-[10px]" />
                     <span>Borrar</span>
@@ -268,7 +268,7 @@ export default function MobileSearch({ className }: Props) {
                   <button
                     type="button"
                     onClick={() => clearFacets({ navigate: true })}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-4 py-2 text-xs text-white cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-(--brand-glass-active-bg) hover:bg-(--brand-glass-hover-bg) px-4 py-2 text-xs text-white transition cursor-pointer"
                   >
                     <FontAwesomeIcon icon={faRotateLeft} className="text-[10px]" />
                     <span>Limpiar filtros</span>
@@ -378,15 +378,12 @@ export default function MobileSearch({ className }: Props) {
 
               <div
                 className={cn(
-                  "relative ms-2.5 flex h-10 w-9 shrink-0 items-center justify-center text-lg",
-                  hasFacetFilters
-                    ? "text-(--brand-cta)"
-                    : "text-(--brand-cta)/75 dark:text-white/80"
+                  "relative ms-2.5 flex h-10 w-9 shrink-0 items-center justify-center text-[22px] text-white"
                 )}
               >
                 <FontAwesomeIcon icon={faSliders} />
                 {hasFacetFilters && (
-                  <span className="absolute top-1.5 right-1 h-2 w-2 rounded-full bg-(--brand-cta)" />
+                  <span className="absolute top-1 right-0.5 h-2 w-2 rounded-full bg-(--brand-cta) ring-2 ring-white/80" />
                 )}
               </div>
             </div>
