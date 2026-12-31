@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import ServiceConfirmView from '@/components/checkout/ServiceConfirmView'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Confirmar servicio – TopClassClub',
   robots: { index: false, follow: false },

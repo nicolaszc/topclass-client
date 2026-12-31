@@ -10,7 +10,7 @@ import React, {
   useRef,
 } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
-import { cn } from '@/lib/utils'
+import { cn, formatPrice } from '@/lib/utils'
 import type { Provider } from '@/interfaces/provider'
 import type { CategoryFacet } from '@/lib/searchFilters'
 import { formatActiveSearchContext, normalizeSearchText } from '@/lib/searchFilters'
@@ -220,12 +220,14 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
       providers,
       filters,
       facets,
+      filteredProviders,
       hasActiveFilters,
       hasFacetFilters,
       setQuery: applySearchQuery,
       clearQuery,
       toggleCategory,
       toggleLocation,
+      setPriceRange,
       navigateToSearch,
     } = useSearch()
     const isMobile = state.isMobile
@@ -354,29 +356,39 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
     const onPickCategory = useCallback(
       (cat: CategoryFacet) => {
         if (isMobileVariant) {
-          setTerm(cat.label)
-          setQuery(cat.label)
+          const alreadySelected = filters.categories.includes(cat.slug.toLowerCase())
+          if (!alreadySelected) {
+            toggleCategory(cat.slug, { navigate: pathname === '/search' })
+          }
+          setTerm('')
+          setQuery('')
           setSuggestionsDismissed(true)
           return
         }
         toggleCategory(cat.slug, { navigate: true })
         clearTerm()
       },
-      [isMobileVariant, toggleCategory, clearTerm]
+      [isMobileVariant, filters.categories, pathname, toggleCategory, clearTerm]
     )
 
     const onPickLocation = useCallback(
       (loc: string) => {
         if (isMobileVariant) {
-          setTerm(loc)
-          setQuery(loc)
+          const alreadySelected = filters.locations.some(
+            (l) => l.toLowerCase() === loc.toLowerCase()
+          )
+          if (!alreadySelected) {
+            toggleLocation(loc, { navigate: pathname === '/search' })
+          }
+          setTerm('')
+          setQuery('')
           setSuggestionsDismissed(true)
           return
         }
         toggleLocation(loc, { navigate: true })
         clearTerm()
       },
-      [isMobileVariant, toggleLocation, clearTerm]
+      [isMobileVariant, filters.locations, pathname, toggleLocation, clearTerm]
     )
 
     const onPickProvider = useCallback(
@@ -387,15 +399,23 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
       [router, clearTerm]
     )
 
-    const inputPlaceholder = activeSearchContext
-      ? activeSearchContext.full
-      : '¿Qué modelo buscas?'
+    const hasMinPrice =
+      typeof filters.minPrice === 'number' && filters.minPrice > facets.priceBounds.min
+    const hasMaxPrice =
+      typeof filters.maxPrice === 'number' &&
+      facets.priceBounds.max > 0 &&
+      filters.maxPrice < facets.priceBounds.max
+    const hasPriceFilter = hasMinPrice || hasMaxPrice
 
-    const showDesktopClearQuery =
-      !isMobile && !term && Boolean(activeSearchContext)
+    const labelForCategory = useCallback(
+      (slug: string) =>
+        facets.categories.find((c) => c.slug.toLowerCase() === slug.toLowerCase())
+          ?.label ?? slug,
+      [facets.categories]
+    )
 
-    const showMobileActiveTerm = Boolean(
-      isMobile && state.mobileSearchOpen && !filtersOpen && activeSearchContext
+    const showMobileActiveSummary = Boolean(
+      isMobile && state.mobileSearchOpen && !filtersOpen && hasActiveFilters
     )
     const showMobileReactivateHint = Boolean(
       isMobile &&
@@ -405,7 +425,7 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
         showSuggestions
     )
     const hasMobileBoxContent =
-      showSuggestions || showMobileActiveTerm || showMobileReactivateHint
+      showSuggestions || showMobileActiveSummary || showMobileReactivateHint
 
     return (
       <>
@@ -446,29 +466,12 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
                 }
               }}
               onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-              placeholder={inputPlaceholder}
+              placeholder="¿Qué modelo buscas?"
               className={cn(
-                'input rounded-r-none search-input text-[16px] placeholder:text-sm pt-2 pb-2.25 md:text-sm md:py-2 h-10 md:h-auto',
-                activeSearchContext && 'placeholder:text-(--brand-cta) placeholder:font-medium',
-                showDesktopClearQuery && 'pr-8'
+                'input rounded-r-none search-input text-[16px] placeholder:text-sm pt-2 pb-2.25 md:text-sm md:py-2 h-10 md:h-auto'
               )}
               onPointerDownCapture={(e) => e.stopPropagation()}
             />
-
-            {showDesktopClearQuery && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  clearQuery({ navigate: true })
-                }}
-                aria-label="Borrar término de búsqueda"
-                title="Borrar término de búsqueda"
-                className="absolute right-2 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-full text-(--brand-text-dark)/60 hover:text-(--brand-cta) hover:bg-black/5 transition cursor-pointer"
-              >
-                <FontAwesomeIcon icon={faXmark} className="text-xs" />
-              </button>
-            )}
 
             {isMobile && (
               <button
@@ -550,26 +553,78 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
               onSubmit={handleSearch}
             />
 
-            {showMobileActiveTerm && activeSearchContext && (
-              <div className="px-6 py-4 flex items-center justify-between gap-3 text-sm text-white border-t border-white/15">
-                <div className="min-w-0 truncate">
-                  <span className="text-white/65">Término en búsqueda: </span>
-                  <span className="font-medium text-white">
-                    {activeSearchContext.full}
+            {showMobileActiveSummary && (
+              <div className="px-6 py-4 space-y-2.5 text-xs text-white border-t border-white/15">
+                <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-white/65">
+                  <span>Búsqueda activa</span>
+                  <span>
+                    {filteredProviders.length}{' '}
+                    {filteredProviders.length === 1 ? 'resultado' : 'resultados'}
                   </span>
                 </div>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    clearQuery({ navigate: true })
-                  }}
-                  aria-label="Borrar término de búsqueda"
-                  className="inline-flex items-center gap-1.5 shrink-0 rounded-full bg-white/12 px-3 py-1 text-xs text-white hover:bg-white/22 transition cursor-pointer"
-                >
-                  <FontAwesomeIcon icon={faXmark} className="text-[11px]" />
-                  <span>Borrar</span>
-                </button>
+
+                <div className="flex flex-wrap gap-2">
+                  {activeSearchContext && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        clearQuery({ navigate: true })
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-white hover:bg-white/25 transition cursor-pointer"
+                    >
+                      <span>{activeSearchContext.full}</span>
+                      <FontAwesomeIcon icon={faXmark} className="text-[10px] opacity-80" />
+                    </button>
+                  )}
+
+                  {filters.categories.map((slug) => (
+                    <button
+                      key={slug}
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        toggleCategory(slug, { navigate: pathname === '/search' })
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-(--brand-cta) px-3 py-1 font-medium text-white transition cursor-pointer"
+                    >
+                      <span>Categoría: {labelForCategory(slug)}</span>
+                      <FontAwesomeIcon icon={faXmark} className="text-[10px]" />
+                    </button>
+                  ))}
+
+                  {filters.locations.map((loc) => (
+                    <button
+                      key={loc}
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        toggleLocation(loc, { navigate: pathname === '/search' })
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-(--brand-cta)/85 px-3 py-1 font-medium text-white transition cursor-pointer"
+                    >
+                      <span>Comuna: {loc}</span>
+                      <FontAwesomeIcon icon={faXmark} className="text-[10px]" />
+                    </button>
+                  ))}
+
+                  {hasPriceFilter && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        setPriceRange(null, null, { navigate: pathname === '/search' })
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-white hover:bg-white/25 transition cursor-pointer"
+                    >
+                      <span>
+                        Precio: ${formatPrice(filters.minPrice ?? facets.priceBounds.min)} – $
+                        {formatPrice(filters.maxPrice ?? facets.priceBounds.max)}
+                      </span>
+                      <FontAwesomeIcon icon={faXmark} className="text-[10px] opacity-80" />
+                    </button>
+                  )}
+                </div>
               </div>
             )}
 

@@ -368,9 +368,7 @@ export default function MobileSearch({ className }: Props) {
             )}
             >
               <div className={cn("input relative rounded-r-none search-input flex-1 min-w-0 h-10 text-sm pt-2.5 pb-1.75 pr-8 bg-white/40 dark:bg-white/20 backdrop-blur truncate")}>
-                <span className={cn(activeSearchContext ? "text-(--brand-cta) font-medium" : "text-black/60")}>
-                  {activeSearchContext ? activeSearchContext.full : "¿Qué modelo buscas?"}
-                </span>
+                <span className="text-black/60">¿Qué modelo buscas?</span>
                 <FontAwesomeIcon icon={faCircleArrowUp} className="absolute right-0 top-1/2 -translate-y-1/2 px-2 text-[20px]"/>
               </div>
 

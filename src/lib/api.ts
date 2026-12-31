@@ -7,6 +7,7 @@ import { DEFAULT_SITE_CONFIG, mergeSiteConfig, type SiteConfig } from '@/lib/the
 
 const DEFAULT_REVALIDATE_SECONDS = 60
 const SITE_CONFIG_REVALIDATE_SECONDS = 300
+const API_FETCH_TIMEOUT_MS = 4500
 
 export async function resolveSiteOrigin(): Promise<string> {
   try {
@@ -89,6 +90,7 @@ export async function fetchProvidersSummary(): Promise<Provider[]> {
   try {
     const res = await fetch(url, {
       next: { revalidate: DEFAULT_REVALIDATE_SECONDS },
+      signal: AbortSignal.timeout(API_FETCH_TIMEOUT_MS),
     })
     if (!res.ok) {
       console.error(`fetchProvidersSummary failed (${res.status}) for ${url}`)
@@ -112,6 +114,7 @@ export async function fetchProviders(): Promise<Provider[]> {
   try {
     const res = await fetch(url, {
       next: { revalidate: DEFAULT_REVALIDATE_SECONDS },
+      signal: AbortSignal.timeout(API_FETCH_TIMEOUT_MS),
     })
     if (!res.ok) {
       console.error(`fetchProviders failed (${res.status}) for ${url}`)
@@ -135,6 +138,7 @@ export async function fetchProviderBySlug(slug: string): Promise<Provider | null
   try {
     const res = await fetch(url, {
       next: { revalidate: DEFAULT_REVALIDATE_SECONDS },
+      signal: AbortSignal.timeout(API_FETCH_TIMEOUT_MS),
     })
     if (!res.ok) {
       if (res.status !== 404) {
@@ -160,6 +164,7 @@ export async function fetchProviderMediaBySlug(slug: string): Promise<ProviderMe
   try {
     const res = await fetch(url, {
       next: { revalidate: DEFAULT_REVALIDATE_SECONDS },
+      signal: AbortSignal.timeout(API_FETCH_TIMEOUT_MS),
     })
     if (!res.ok) {
       if (res.status !== 404) {
@@ -187,6 +192,7 @@ export async function fetchProviderCommentsBySlug(
   try {
     const res = await fetch(url, {
       next: { revalidate: 30 },
+      signal: AbortSignal.timeout(API_FETCH_TIMEOUT_MS),
     })
     if (!res.ok) {
       if (res.status !== 404) {
@@ -209,6 +215,7 @@ export async function fetchMoods(): Promise<MoodsPayload | null> {
   try {
     const res = await fetch(url, {
       next: { revalidate: DEFAULT_REVALIDATE_SECONDS },
+      signal: AbortSignal.timeout(API_FETCH_TIMEOUT_MS),
     })
     if (!res.ok) {
       if (res.status !== 404) {
@@ -231,6 +238,7 @@ export async function fetchHeroBanners(): Promise<HeroBannersPayload | null> {
   try {
     const res = await fetch(url, {
       next: { revalidate: DEFAULT_REVALIDATE_SECONDS },
+      signal: AbortSignal.timeout(API_FETCH_TIMEOUT_MS),
     })
     if (!res.ok) {
       if (res.status !== 404) {
