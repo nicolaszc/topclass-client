@@ -34,7 +34,12 @@ function verifyMercadoPagoSignature(
 
   if (!ts || !v1) return false
 
-  const manifest = `id:${dataId};request-id:${xRequestId};ts:${ts};`
+  const signedId = (req.nextUrl.searchParams.get('data.id') || dataId || '').trim().toLowerCase()
+  const parts: string[] = []
+  if (signedId) parts.push(`id:${signedId}`)
+  if (xRequestId) parts.push(`request-id:${xRequestId}`)
+  if (ts) parts.push(`ts:${ts}`)
+  const manifest = `${parts.join(';')};`
   const hmac = crypto.createHmac('sha256', secret).update(manifest).digest('hex')
 
   const expectedBuf = Buffer.from(hmac, 'hex')
@@ -76,10 +81,34 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ received: true, ignored: true }, { status: 200 })
     }
 
+    console.log('[api/mercadopago/webhook] Received payment notification:', {
+      paymentId,
+      eventType,
+      hasSignature: Boolean(req.headers.get('x-signature')),
+    })
+
     const webhookSecret = (process.env.MP_WEBHOOK_SECRET || '').trim()
-    if (webhookSecret && !verifyMercadoPagoSignature(req, paymentId, webhookSecret)) {
-      console.warn('[api/mercadopago/webhook] Invalid signature for payment:', paymentId)
-      return NextResponse.json({ error: 'Invalid signature' }, { status: 401 })
+    const hasSignature = Boolean(req.headers.get('x-signature'))
+    const isDevOrSandbox =
+      mpToken.startsWith('TEST-') ||
+      req.nextUrl.hostname.startsWith('dev.') ||
+      req.nextUrl.hostname === 'localhost'
+    if (webhookSecret && hasSignature && !verifyMercadoPagoSignature(req, paymentId, webhookSecret)) {
+      const diag = {
+        paymentId,
+        host: req.nextUrl.hostname,
+        hasRequestId: Boolean(req.headers.get('x-request-id')),
+        hasQueryDataId: Boolean(req.nextUrl.searchParams.get('data.id')),
+      }
+      if (isDevOrSandbox) {
+        console.warn(
+          '[api/mercadopago/webhook] Dev/sandbox signature mismatch, continuing with direct MP API verification:',
+          diag
+        )
+      } else {
+        console.warn('[api/mercadopago/webhook] Invalid signature:', diag)
+        return NextResponse.json({ error: 'Invalid signature' }, { status: 401 })
+      }
     }
 
     const mpRes = await fetch(
@@ -124,6 +153,11 @@ export async function POST(req: NextRequest) {
       console.error('[api/mercadopago/webhook] WP confirm failed:', wpResult.status, wpResult.data)
       return NextResponse.json({ error: 'WP confirm failed' }, { status: 502 })
     }
+
+    console.log('[api/mercadopago/webhook] Order confirmed in WP:', {
+      orderId,
+      paymentId: String(payment.id ?? paymentId),
+    })
 
     return NextResponse.json({ received: true, confirmed: true, orderId }, { status: 200 })
   } catch (error) {

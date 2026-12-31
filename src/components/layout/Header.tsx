@@ -13,7 +13,11 @@ import Logo from '@/components/ui/Logo'
 import MainMenu from '@/components/layout/MainMenu'
 import ProfileStickyBar from '@/components/profile/ProfileStickyBar'
 
-export default function Header() {
+interface HeaderProps {
+  minimal?: boolean
+}
+
+export default function Header({ minimal = false }: HeaderProps) {
   const { state } = useUI()
   const { itemCount, openCart } = useCart()
   const [open, setOpen] = useState(false)
@@ -21,11 +25,26 @@ export default function Header() {
   const isDesktopSearchResultsOpen = !isMobile && state.searchResultsOpen
 
   useEffect(() => {
-    if (!isMobile) {
+    if (!isMobile || minimal) {
       const closeMenu = () => setOpen(false)
       closeMenu()
     }
-  }, [isMobile])
+  }, [isMobile, minimal])
+
+  if (minimal) {
+    return (
+      <header
+        data-header-sentinel
+        className="bg-(--brand-bg-light) dark:bg-(--brand-bg-dark) sticky w-full top-0 isolate z-40"
+      >
+        <div className="mx-auto max-w-screen px-3 md:px-10 h-20 md:h-22.5 flex items-center justify-center bg-(--brand-bg-light) dark:bg-(--brand-bg-dark) relative z-20">
+          <div aria-label="TopClassClub">
+            <Logo className="scale-95" />
+          </div>
+        </div>
+      </header>
+    )
+  }
 
   return (
     <>

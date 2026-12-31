@@ -153,16 +153,7 @@ export default function CheckoutView() {
   return (
     <section className="mx-auto max-w-5xl px-4 py-10 md:px-6 md:py-14 text-white">
       <div className="mb-8 flex items-center justify-between gap-4">
-        <div>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-white/70 transition hover:text-white"
-          >
-            <FontAwesomeIcon icon={faArrowLeft} className="text-[10px]" />
-            <span>Seguir explorando</span>
-          </Link>
-          <h1 className="mt-2 text-2xl md:text-3xl font-semibold">Finalizar compra</h1>
-        </div>
+        <h1 className="text-2xl md:text-3xl font-semibold">Finalizar compra</h1>
         <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-(--brand-glass-bg) px-3.5 py-1.5 text-xs text-white/85 glass-blur">
           <FontAwesomeIcon icon={faShieldHalved} className="text-(--brand-accent)" />
           <span>Pago protegido por Mercado Pago</span>

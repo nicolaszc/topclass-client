@@ -27,34 +27,37 @@ const DOCK_INTERSECT_RULES: IntersectRule[] = [
 export default function LayoutShell({ children }: { children: React.ReactNode }) {
   const { state } = useUI()
   const { hasOpenedOnce, itemCount } = useCart()
-  const pathname = usePathname();
+  const pathname = usePathname()
+  const isCheckoutTunnel =
+    pathname === '/checkout' || pathname.startsWith('/checkout/')
+
   return (
     <>
-      {pathname == '/' &&  (
+      {pathname == '/' && (
         <Hero intersect={HERO_INTERSECT_RULES} />
       )}
 
-      <Header />
+      <Header minimal={isCheckoutTunnel} />
 
       <main className="flex-1 relative">
         <div className="glass-blur relative z-1">
           {children}
-          <Footer />
+          <Footer minimal={isCheckoutTunnel} />
         </div>
         <BackgroundAnimationsLayer slot="main" />
       </main>
 
       <BackgroundAnimationsLayer slot="body" />
-      
-      <Dock intersect={DOCK_INTERSECT_RULES} />
 
-      {pathname == '/' &&  (
+      {!isCheckoutTunnel && <Dock intersect={DOCK_INTERSECT_RULES} />}
+
+      {pathname == '/' && (
         <HomeTabs />
       )}
 
-      {state.isMobile ? <MobileSearch /> : <AdvancedSearch />}
+      {!isCheckoutTunnel && (state.isMobile ? <MobileSearch /> : <AdvancedSearch />)}
       {state.mapModal && <ProviderMapModal />}
-      {(hasOpenedOnce || itemCount > 0) && <FastCartDrawer />}
+      {!isCheckoutTunnel && (hasOpenedOnce || itemCount > 0) && <FastCartDrawer />}
 
     </>
   )

@@ -15,7 +15,21 @@ import FooterSilhouette from '@/components/layout/FooterSilhouette'
 import FooterQr from '@/components/layout/FooterQr'
 import { cn } from '@/lib/utils'
 import Logo from '@/components/ui/Logo'
-export default function Footer() {
+interface FooterProps {
+  minimal?: boolean
+}
+
+export default function Footer({ minimal = false }: FooterProps) {
+  if (minimal) {
+    return (
+      <footer className="relative z-1 py-6 px-6 text-center" data-footer>
+        <small className="text-white/80 text-xs font-normal">
+          © {new Date().getFullYear()} TopClassClub - trans.topclassclub.com
+        </small>
+      </footer>
+    )
+  }
+
   return (
     <footer className="relative z-1" data-footer>
 

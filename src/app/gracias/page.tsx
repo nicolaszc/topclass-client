@@ -14,6 +14,8 @@ function GraciasContent() {
   const { clearCart } = useCart()
   const orderId = searchParams.get('order') || ''
   const orderKey = searchParams.get('key') || ''
+  const paymentId =
+    searchParams.get('payment_id') || searchParams.get('collection_id') || ''
 
   const [order, setOrder] = useState<OrderStatusPayload | null>(null)
   const [loading, setLoading] = useState(Boolean(orderId && orderKey))
@@ -54,12 +56,40 @@ function GraciasContent() {
       }
     }
 
-    void fetchStatus(0)
+    const verifyThenPoll = async () => {
+      if (paymentId) {
+        try {
+          const verifyRes = await fetch('/api/checkout/verify-return', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ orderId, orderKey, paymentId }),
+            cache: 'no-store',
+          })
+          if (cancelled) return
+          if (verifyRes.ok) {
+            const data = (await verifyRes.json()) as OrderStatusPayload
+            setOrder(data)
+            if (data.isPaid) {
+              setLoading(false)
+              return
+            }
+          }
+        } catch {
+          // Fall through to status polling if verify-return fails transiently.
+        }
+      }
+
+      if (!cancelled) {
+        await fetchStatus(0)
+      }
+    }
+
+    void verifyThenPoll()
     return () => {
       cancelled = true
       if (timer) clearTimeout(timer)
     }
-  }, [orderId, orderKey])
+  }, [orderId, orderKey, paymentId])
 
   return (
     <section className="mx-auto max-w-xl px-4 py-14 text-white">
