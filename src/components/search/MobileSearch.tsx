@@ -220,7 +220,7 @@ export default function MobileSearch({ className }: Props) {
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-white/70 mb-3">
                     Ubicaciones
                   </h3>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="grid grid-cols-3 gap-2 w-full">
                     {facets.locations.map((loc) => {
                       const isActive = filters.locations.some(
                         (l) => l.toLowerCase() === loc.toLowerCase()
@@ -234,7 +234,7 @@ export default function MobileSearch({ className }: Props) {
                             toggleLocation(loc, { navigate: pathname === "/search" })
                           }
                           className={cn(
-                            "px-3.5 py-1.5 rounded-full text-xs transition cursor-pointer",
+                            "w-full px-2.5 py-1.5 rounded-full text-xs text-center truncate transition cursor-pointer",
                             isActive
                               ? "bg-(--brand-cta) text-white font-medium ring-2 ring-white shadow-md"
                               : "bg-(--brand-cta)/75 hover:bg-(--brand-cta) text-white font-light"
@@ -263,7 +263,7 @@ export default function MobileSearch({ className }: Props) {
                 />
               </div>
 
-              <div className="flex items-center justify-between gap-3 pt-4 border-t border-white/15">
+              <div className="flex items-center justify-between gap-3 pt-2">
                 {hasFacetFilters ? (
                   <button
                     type="button"

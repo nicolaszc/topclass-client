@@ -495,7 +495,7 @@ const ProvidersSearch = forwardRef<ProvidersSearchHandle, Props>(
             aria-label="Buscar"
             className={cn(
               'py-2 cta-bg rounded-r-full rounded-l-none cursor-pointer flex items-center justify-center',
-              isMobileVariant ? 'px-4 shrink-0 h-10' : 'px-6 basis-1/3'
+              isMobileVariant ? 'px-4 shrink-0 h-10' : 'px-6 basis-1/3 h-9'
             )}
           >
             <FontAwesomeIcon icon={faMagnifyingGlass} />

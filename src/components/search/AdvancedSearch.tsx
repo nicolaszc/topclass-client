@@ -118,7 +118,7 @@ export default function AdvancedSearch({ className }: Props) {
             </div>
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
             {/* Categorías (desde WP Admin) */}
             <div className="md:col-span-4 flex flex-col items-start">
               <SectionTitle title="Categorías" className="text-white mb-4!" />
@@ -131,7 +131,7 @@ export default function AdvancedSearch({ className }: Props) {
               {facets.locations.length === 0 ? (
                 <p className="text-xs text-white/60">Sin ubicaciones activas.</p>
               ) : (
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-3 gap-2 w-full">
                   {facets.locations.map((loc) => {
                     const isActive = filters.locations.some(
                       (l) => l.toLowerCase() === loc.toLowerCase()
@@ -143,7 +143,7 @@ export default function AdvancedSearch({ className }: Props) {
                         aria-pressed={isActive}
                         onClick={() => toggleLocation(loc, { navigate: true })}
                         className={cn(
-                          'px-3.5 py-1.5 rounded-full text-xs transition cursor-pointer',
+                          'w-full px-2.5 py-1.5 rounded-full text-xs text-center truncate transition cursor-pointer',
                           isActive
                             ? 'bg-(--brand-cta) text-white font-medium ring-2 ring-white shadow-md'
                             : 'bg-(--brand-cta)/75 hover:bg-(--brand-cta) text-white font-light'
@@ -170,7 +170,7 @@ export default function AdvancedSearch({ className }: Props) {
                 }
               />
 
-              <div className="mt-6 flex w-full items-center justify-between gap-3 pt-4 border-t border-white/15 text-xs text-white/85">
+              <div className="mt-4 flex w-full items-center justify-between gap-3 text-xs text-white/85">
                 <span>
                   <strong className="text-white">{filteredProviders.length}</strong>{' '}
                   {filteredProviders.length === 1 ? 'modelo coincide' : 'modelos coinciden'}

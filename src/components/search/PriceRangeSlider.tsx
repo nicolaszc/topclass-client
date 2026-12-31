@@ -55,7 +55,6 @@ export default function PriceRangeSlider({
         <span className="rounded-md bg-(--brand-glass-active-bg) px-2 py-1 font-medium tabular-nums">
           ${formatPrice(localMin)}
         </span>
-        <span className="text-white/40">—</span>
         <span className="rounded-md bg-(--brand-glass-active-bg) px-2 py-1 font-medium tabular-nums">
           ${formatPrice(localMax)}
         </span>
